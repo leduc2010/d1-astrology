@@ -1,4 +1,4 @@
-import { OrtusScreen, Reveal, useResumedOnly } from '@/core/ui';
+import { OrtusScreen, Reveal, useAdOpen, useResumedOnly } from '@/core/ui';
 import { ButtonStyle, OrtusColors, OrtusIcons, OrtusText, OrtusTopBar, OrtusWideButton } from '@/designsystem';
 import { useT } from '@/i18n';
 import { goBack, navigateToAddPartner, navigateToMatchResult } from '@/navigation/routes';
@@ -11,7 +11,7 @@ import { useMatchHomeModel } from './useMatchHomeModel';
 /** The match hub, wired to its model and the app's navigation. */
 export function MatchHomeScreen() {
   const model = useMatchHomeModel();
-  const onOpenResult = useResumedOnly(navigateToMatchResult);
+  const onOpenResult = useAdOpen(navigateToMatchResult);
   const onAddPartner = useResumedOnly(navigateToAddPartner);
   const onBack = useResumedOnly(goBack);
   return (

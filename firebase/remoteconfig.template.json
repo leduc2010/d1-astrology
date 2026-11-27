@@ -1,0 +1,139 @@
+{
+  "parameterGroups": {
+    "ads": {
+      "description": "Quảng cáo (rn-ads). Cùng tên khóa với Leansoft SDK.",
+      "parameters": {
+        "ads_enabled": {
+          "defaultValue": {
+            "value": "true"
+          },
+          "valueType": "BOOLEAN",
+          "description": "Bật/tắt toàn bộ quảng cáo (giống hien_qc)."
+        },
+        "ad_enable_placement": {
+          "defaultValue": {
+            "value": "{\"native_media_today\":true,\"native_media_calendar\":true,\"native_media_charts\":true,\"native_media_readings\":true,\"native_collap_chart\":true,\"native_collap_reading\":true,\"native_collap_day\":true,\"native_collap_match\":true,\"inter_open\":true,\"inter_back\":true,\"inter_match_result\":true,\"aoa_splash\":true,\"aoa_resume\":true,\"reward_chat\":true}"
+          },
+          "valueType": "JSON",
+          "description": "Bật/tắt từng vị trí: native_media_* (giữa trang các tab), native_collap_* (thu gọn ở đáy trang chi tiết), inter_open/back/match_result, aoa_splash/resume, reward_chat."
+        },
+        "ad_unit_id_placement": {
+          "defaultValue": {
+            "value": "{\"native_media_today\":\"ca-app-pub-3880979926430620/6238403929,ca-app-pub-3880979926430620/5723398608\",\"native_media_calendar\":\"ca-app-pub-3880979926430620/6238403929,ca-app-pub-3880979926430620/5723398608\",\"native_media_charts\":\"ca-app-pub-3880979926430620/6238403929,ca-app-pub-3880979926430620/5723398608\",\"native_media_readings\":\"ca-app-pub-3880979926430620/6238403929,ca-app-pub-3880979926430620/5723398608\",\"native_collap_chart\":\"ca-app-pub-3880979926430620/9169040785,ca-app-pub-3880979926430620/8603219529\",\"inter_back\":\"ca-app-pub-3880979926430620/6351305756,ca-app-pub-3880979926430620/4218745246\",\"inter_match_result\":\"ca-app-pub-3880979926430620/6351305756,ca-app-pub-3880979926430620/4218745246\",\"aoa_resume\":\"ca-app-pub-3880979926430620/8617155250,ca-app-pub-3880979926430620/6789068262\",\"reward_chat\":\"ca-app-pub-3880979926430620/5799420229,ca-app-pub-3880979926430620/2849823254\",\"native_collap_reading\":\"ca-app-pub-3880979926430620/9169040785,ca-app-pub-3880979926430620/8603219529\",\"native_collap_day\":\"ca-app-pub-3880979926430620/9169040785,ca-app-pub-3880979926430620/8603219529\",\"native_collap_match\":\"ca-app-pub-3880979926430620/9169040785,ca-app-pub-3880979926430620/8603219529\",\"inter_open\":\"ca-app-pub-3880979926430620/6351305756,ca-app-pub-3880979926430620/4218745246\",\"aoa_splash\":\"ca-app-pub-3880979926430620/8617155250,ca-app-pub-3880979926430620/6789068262\"}"
+          },
+          "valueType": "JSON",
+          "description": "Mã ad unit theo vị trí; nhiều mã cách nhau bằng dấu phẩy, thử lần lượt. Bản debug bỏ qua và dùng mã thử nghiệm của Google."
+        },
+        "inter_intervals": {
+          "defaultValue": {
+            "value": "20"
+          },
+          "valueType": "NUMBER",
+          "description": "Giây tối thiểu giữa hai quảng cáo toàn màn hình (interstitial / app open). Rewarded không bị giới hạn."
+        },
+        "inter_timeout": {
+          "defaultValue": {
+            "value": "10"
+          },
+          "valueType": "NUMBER",
+          "description": "Giây tối đa chờ interstitial tải khi chưa có sẵn (màn \"Đang tải quảng cáo\" hiện trong lúc chờ), 3–60."
+        },
+        "reward_timeout": {
+          "defaultValue": {
+            "value": "30"
+          },
+          "valueType": "NUMBER",
+          "description": "Giây chờ rewarded tải (3–60)."
+        },
+        "app_open_timeout": {
+          "defaultValue": {
+            "value": "15"
+          },
+          "valueType": "NUMBER",
+          "description": "Giây chờ app open tải (3–60)."
+        },
+        "native_timeout": {
+          "defaultValue": {
+            "value": "15"
+          },
+          "valueType": "NUMBER",
+          "description": "Giây chờ native tải (3–60)."
+        },
+        "native_reload_interval": {
+          "defaultValue": {
+            "value": "0"
+          },
+          "valueType": "NUMBER",
+          "description": "Giây giữa hai lần làm mới native khi đang hiện (0 = không làm mới)."
+        },
+        "time_reload_collap_ad": {
+          "defaultValue": {
+            "value": "30"
+          },
+          "valueType": "NUMBER",
+          "description": "Giây giữa hai lần làm mới native thu gọn (10–3600)."
+        },
+        "always_preload_native": {
+          "defaultValue": {
+            "value": "{\"native_media_today\":1,\"native_collap_chart\":1,\"native_collap_reading\":1}"
+          },
+          "valueType": "JSON",
+          "description": "Số native tải sẵn cho từng vị trí trước khi mở màn (0–3), để quảng cáo hiện ngay."
+        },
+        "aoa_resume_min_background": {
+          "defaultValue": {
+            "value": "30"
+          },
+          "valueType": "NUMBER",
+          "description": "Giây tối thiểu rời app trước khi aoa_resume được hiện khi quay lại."
+        }
+      }
+    },
+    "ask_ai": {
+      "description": "Hỏi AI: lượt hỏi và công tắc online.",
+      "parameters": {
+        "ask_free_per_day": {
+          "defaultValue": {
+            "value": "3"
+          },
+          "valueType": "NUMBER",
+          "description": "Câu hỏi miễn phí mỗi ngày (1–20)."
+        },
+        "ask_ads_per_day": {
+          "defaultValue": {
+            "value": "5"
+          },
+          "valueType": "NUMBER",
+          "description": "Câu hỏi thêm mỗi ngày nhờ xem rewarded (0–10); 0 khi reward_chat tắt."
+        },
+        "ask_premium_per_day": {
+          "defaultValue": {
+            "value": "30"
+          },
+          "valueType": "NUMBER",
+          "description": "Câu hỏi mỗi ngày cho Premium (1–100, không ít hơn gói Free)."
+        },
+        "ai_online_enabled": {
+          "defaultValue": {
+            "value": "true"
+          },
+          "valueType": "BOOLEAN",
+          "description": "Công tắc khẩn: false thì Hỏi AI trả lời offline từ bài đọc, không gọi proxy AI."
+        }
+      }
+    },
+    "premium": {
+      "description": "Gói Premium.",
+      "parameters": {
+        "premium_enabled": {
+          "defaultValue": {
+            "value": "true"
+          },
+          "valueType": "BOOLEAN",
+          "description": "Có bán Premium không (bản build cũng phải bật EXPO_PUBLIC_PREMIUM_ENABLED)."
+        }
+      }
+    }
+  },
+  "parameters": {}
+}

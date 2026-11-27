@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import {
   ButtonStyle,
@@ -39,6 +39,20 @@ export function PrivacyScreen() {
   );
   const [confirming, setConfirming] = useState(false);
   const onBack = useResumedOnly(goBack);
+  // Where the consent law applies (UMP says so), the owner can reopen the ad consent form.
+  const [adChoices, setAdChoices] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    services.ads.manager
+      .privacyOptionsRequired()
+      .then((required) => {
+        if (alive) setAdChoices(required);
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [services]);
 
   // A failed erase closes the sheet so its callout shows (Kotlin `LaunchedEffect(state.erase)`).
   const erase = () =>
@@ -88,7 +102,7 @@ export function PrivacyScreen() {
                 state.analytics,
                 (on) => void model.setAnalytics(on),
               )}
-              showDivider={services.askAi !== null}
+              showDivider={services.askAi !== null || adChoices}
             />
             {services.askAi !== null ? (
               <OrtusListRow
@@ -98,6 +112,17 @@ export function PrivacyScreen() {
                   state.aiConsent,
                   (on) => void model.setAiConsent(on),
                 )}
+                showDivider={adChoices}
+              />
+            ) : null}
+            {adChoices ? (
+              <OrtusListRow
+                title={t.tf("privacy_ad_choices_title")}
+                subtitle={t.tf("privacy_ad_choices_subtitle")}
+                trailing={RowTrailing.Chevron}
+                onPress={() =>
+                  void services.ads.manager.showPrivacyOptions().catch(() => undefined)
+                }
               />
             ) : null}
           </OrtusCard>

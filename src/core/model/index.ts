@@ -7,26 +7,48 @@
 export enum AdFormat {
   NATIVE = 'native',
   REWARDED = 'rewarded',
+  INTERSTITIAL = 'interstitial',
+  APP_OPEN = 'app_open',
 }
 
 /**
- * Every place an ad may appear. Remote config can switch these on or off but never adds one:
- * readings, Ask AI answers, matches and Today have no placement.
+ * Every place an ad may appear, named like the Leansoft SDK: `<format>[_variant]_<screen>`.
+ * Remote config can switch these on or off but never adds one. No ad sits inside onboarding, an
+ * Ask AI conversation or between tabs; content ads come after the reading and its disclaimer.
  */
 export enum AdPlacement {
-  CALENDAR_NATIVE = 'calendar_native',
-  DAY_NATIVE = 'day_native',
-  AI_REWARDED = 'ai_rewarded',
+  /** Native with media in the middle of the Today, Calendar, Charts and Readings tabs. */
+  NATIVE_MEDIA_TODAY = 'native_media_today',
+  NATIVE_MEDIA_CALENDAR = 'native_media_calendar',
+  NATIVE_MEDIA_CHARTS = 'native_media_charts',
+  NATIVE_MEDIA_READINGS = 'native_media_readings',
+  /** Collapsible natives floating at the bottom of the detail pages (one ad per page). */
+  NATIVE_COLLAP_CHART = 'native_collap_chart',
+  NATIVE_COLLAP_READING = 'native_collap_reading',
+  NATIVE_COLLAP_DAY = 'native_collap_day',
+  NATIVE_COLLAP_MATCH = 'native_collap_match',
+  /** Interstitial on opening a detail page (a chart, a reading, a day, a match). */
+  INTER_OPEN = 'inter_open',
+  /** Interstitial on leaving a chart, a reading or a day. */
+  INTER_BACK = 'inter_back',
+  /** Interstitial before a new match result. */
+  INTER_MATCH_RESULT = 'inter_match_result',
+  /** App-open ad right after the splash, from the second launch on. */
+  AOA_SPLASH = 'aoa_splash',
+  /** App-open ad on coming back to the app after a while. */
+  AOA_RESUME = 'aoa_resume',
+  /** Rewarded ad for an extra Ask AI question. */
+  REWARD_CHAT = 'reward_chat',
 }
 
-export const AD_PLACEMENTS: readonly AdPlacement[] = [
-  AdPlacement.CALENDAR_NATIVE,
-  AdPlacement.DAY_NATIVE,
-  AdPlacement.AI_REWARDED,
-];
+export const AD_PLACEMENTS: readonly AdPlacement[] = Object.values(AdPlacement);
 
+/** The format follows the placement's prefix (`native_`, `inter_`, `aoa_`, `reward_`). */
 export function adFormatOf(placement: AdPlacement): AdFormat {
-  return placement === AdPlacement.AI_REWARDED ? AdFormat.REWARDED : AdFormat.NATIVE;
+  if (placement.startsWith('reward_')) return AdFormat.REWARDED;
+  if (placement.startsWith('inter_')) return AdFormat.INTERSTITIAL;
+  if (placement.startsWith('aoa_')) return AdFormat.APP_OPEN;
+  return AdFormat.NATIVE;
 }
 
 /** Where the legal pages and support inbox live, set per build. A blank one hides its link. */
@@ -172,6 +194,14 @@ export enum WeekStart {
   SUNDAY = 'SUNDAY',
 }
 
+/** How the Vedic (Jyotish) chart is drawn. RN-only. */
+export enum VedicChartStyle {
+  /** Diamond layout, houses fixed (1st at the top): the common style in North India. */
+  NORTH = 'NORTH',
+  /** 4×4 grid, signs fixed (Pisces top-left): the common style in South India. */
+  SOUTH = 'SOUTH',
+}
+
 /** App-level preferences persisted on device. Consents default to off until answered. */
 export interface UserSettings {
   readonly soundEnabled: boolean;
@@ -191,6 +221,8 @@ export interface UserSettings {
   readonly aiConsent: boolean;
   /** Chosen app language code; null follows the device. RN-only: Android keeps this in per-app locales. */
   readonly language: string | null;
+  /** How the Vedic chart is drawn. RN-only. */
+  readonly vedicChartStyle: VedicChartStyle;
 }
 
 export const DEFAULT_SETTINGS: UserSettings = Object.freeze({
@@ -204,6 +236,7 @@ export const DEFAULT_SETTINGS: UserSettings = Object.freeze({
   showLunarInCalendar: true,
   aiConsent: false,
   language: null,
+  vedicChartStyle: VedicChartStyle.NORTH,
 });
 
 const MS_PER_DAY = 86_400_000;

@@ -45,7 +45,9 @@ export * from './pillarTile';
 export * from './peopleBits';
 export * from './strengthCard';
 export * from './hoursGrid';
-export * from './sampleNativeAd';
+export * from './placementNativeAd';
+export * from './adNavigation';
+export * from './adLoadingLayer';
 
 export * from './birth/birthDates';
 export * from './birth/birthPlaceText';

@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import type { StyleProp, TextStyle, ViewStyle } from 'react-native';
 
-import { OrtusScreen, PlaceholderSection, ReadingDisclaimer } from '@/core/ui';
+import { AdPlacement } from '@/core/model';
+import { CollapsibleNativeAd, OrtusScreen, PlaceholderSection, ReadingDisclaimer } from '@/core/ui';
 import { OrtusColors as c, OrtusText, OrtusTopBar } from '@/designsystem';
 import { useT } from '@/i18n';
 
@@ -24,7 +25,10 @@ export type ChartPageProps = {
 export function ChartPage({ title, state, onBack, children }: ChartPageProps) {
   const { tf } = useT();
   return (
-    <OrtusScreen header={<OrtusTopBar title={title} onBack={onBack} backAccessibilityLabel={tf('charts_back')} />}>
+    <OrtusScreen
+      header={<OrtusTopBar title={title} onBack={onBack} backAccessibilityLabel={tf('charts_back')} />}
+      bottomOverlay={state.kind === 'ready' ? <CollapsibleNativeAd placement={AdPlacement.NATIVE_COLLAP_CHART} /> : null}
+    >
       <ChartsStateContent state={state}>
         {(ready) => (
           <>

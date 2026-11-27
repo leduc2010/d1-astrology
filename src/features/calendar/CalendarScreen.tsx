@@ -20,9 +20,9 @@ import { AdPlacement } from "@/core/model";
 import {
   OrtusScreen,
   Reveal,
-  SampleNativeAd,
+  PlacementNativeAd,
+  useAdOpen,
   stemBranchName,
-  useResumedOnly,
 } from "@/core/ui";
 import {
   ButtonSize,
@@ -64,7 +64,7 @@ const PAGER_WINDOW = 3;
 /** The Calendar tab, wired to its model and the app's navigation. */
 export function CalendarScreen() {
   const { state, onMonthShown } = useCalendarModel();
-  const openDay = useResumedOnly(navigateToDay);
+  const openDay = useAdOpen(navigateToDay);
   return (
     <CalendarContent
       state={state}
@@ -207,10 +207,10 @@ export function CalendarContent({
         <Legend showLunar={state.showLunar} />
       </Reveal>
       <Reveal index={2}>
-        <UpcomingList days={state.upcoming} onOpenDay={onOpenDay} />
+        <PlacementNativeAd placement={AdPlacement.NATIVE_MEDIA_CALENDAR} />
       </Reveal>
       <Reveal index={3}>
-        <SampleNativeAd placement={AdPlacement.CALENDAR_NATIVE} />
+        <UpcomingList days={state.upcoming} onOpenDay={onOpenDay} />
       </Reveal>
     </OrtusScreen>
   );

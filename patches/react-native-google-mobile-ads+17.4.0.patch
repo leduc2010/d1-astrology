@@ -1,0 +1,15 @@
+diff --git a/node_modules/react-native-google-mobile-ads/android/src/main/java/io/invertase/googlemobileads/ReactNativeGoogleMobileAdsNativeAdClickOverlay.kt b/node_modules/react-native-google-mobile-ads/android/src/main/java/io/invertase/googlemobileads/ReactNativeGoogleMobileAdsNativeAdClickOverlay.kt
+--- a/node_modules/react-native-google-mobile-ads/android/src/main/java/io/invertase/googlemobileads/ReactNativeGoogleMobileAdsNativeAdClickOverlay.kt
++++ b/node_modules/react-native-google-mobile-ads/android/src/main/java/io/invertase/googlemobileads/ReactNativeGoogleMobileAdsNativeAdClickOverlay.kt
+@@ -59,7 +59,10 @@
+    */
+   @JvmStatic
+   fun prepareAssetViewForSdkOwnedClicks(assetView: View) {
+-    assetView.isClickable = false
++    // Ortus patch: a non-clickable asset view never becomes the touch target on RN 0.88
++    // (ReactViewGroup parents claim the gesture), so GMA's click listener never fired.
++    // Keep it clickable so the tap reaches the SDK's own OnClickListener.
++    assetView.isClickable = true
+     assetView.isFocusable = false
+   }
+ 

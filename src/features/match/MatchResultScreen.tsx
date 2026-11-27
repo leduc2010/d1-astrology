@@ -2,7 +2,8 @@ import { useIsFocused } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
-import { OrtusScreen, Reveal, useResumedOnly } from '@/core/ui';
+import { AdPlacement } from '@/core/model';
+import { CollapsibleNativeAd, OrtusScreen, Reveal, useResumedOnly } from '@/core/ui';
 import {
   asCard,
   ButtonStyle,
@@ -54,7 +55,10 @@ export function MatchResultContent({ state, onDelete, onGone, onBack }: MatchRes
   const title =
     state.kind === 'Ready' ? tf('match_pair_name', state.report.first.name, state.report.second.name) : tf('match_title');
   return (
-    <OrtusScreen header={<OrtusTopBar title={title} onBack={onBack} backAccessibilityLabel={tf('match_back')} />}>
+    <OrtusScreen
+      header={<OrtusTopBar title={title} onBack={onBack} backAccessibilityLabel={tf('match_back')} />}
+      bottomOverlay={state.kind === 'Ready' ? <CollapsibleNativeAd placement={AdPlacement.NATIVE_COLLAP_MATCH} /> : null}
+    >
       {state.kind === 'NoProfile' ? <MatchNotice isMissingProfile /> : null}
       {state.kind === 'Unavailable' ? <MatchNotice isMissingProfile={false} /> : null}
       {state.kind === 'Ready' ? <ReadyContent state={state} onDelete={onDelete} /> : null}

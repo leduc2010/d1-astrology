@@ -13,8 +13,8 @@ import {
   OrtusScreen,
   ReadingDisclaimer,
   Reveal,
-  SampleNativeAd,
-  useResumedOnly,
+  CollapsibleNativeAd,
+  useAdBack,
   visibleFestivals,
   weekdayText,
 } from "@/core/ui";
@@ -33,7 +33,6 @@ import {
 } from "@/designsystem";
 import { type CivilDate, isoDate } from "@/engine";
 import { useT } from "@/i18n";
-import { goBack } from "@/navigation/routes";
 import type { DayUiState } from "./dayModel";
 import { ClashCard, DayAdvice, DayFacts, PillarRow } from "./DaySections";
 import { useDayModel } from "./useDayModel";
@@ -41,7 +40,7 @@ import { useDayModel } from "./useDayModel";
 /** One day in full, opened from Today or the calendar; [start] null opens today. */
 export function DayScreen({ start }: { start: CivilDate | null }) {
   const { state, onShift } = useDayModel(start);
-  const back = useResumedOnly(goBack);
+  const back = useAdBack();
   return <DayContent state={state} onShift={onShift} onBack={back} />;
 }
 
@@ -62,6 +61,7 @@ export function DayContent({ state, onShift, onBack }: DayContentProps) {
           backAccessibilityLabel={t.tf("day_back")}
         />
       }
+      bottomOverlay={<CollapsibleNativeAd placement={AdPlacement.NATIVE_COLLAP_DAY} />}
     >
       <Reveal index={0}>
         <DayHero state={state} onShift={onShift} />
@@ -76,9 +76,6 @@ export function DayContent({ state, onShift, onBack }: DayContentProps) {
             now={state.nowHour}
           />
         </OrtusCard>
-      </Reveal>
-      <Reveal index={3}>
-        <SampleNativeAd placement={AdPlacement.DAY_NATIVE} />
       </Reveal>
       <Reveal index={4}>
         <DayFacts state={state} />

@@ -9,7 +9,7 @@ import { AiModel, type AiUiState } from './aiModel';
 
 /**
  * The Ask AI model for the screen (Kotlin `AiViewModel` + `AiNavigation` wiring): Premium from the
- * membership, limits from remote config, and the ad offer only while the `ai_rewarded` placement
+ * membership, limits from remote config, and the ad offer only while the `reward_chat` placement
  * may show.
  */
 export function useAiModel(): { state: AiUiState; model: AiModel } {
@@ -32,12 +32,14 @@ export function useAiModel(): { state: AiUiState; model: AiModel } {
   useEffect(() => model.start(), [model]);
 
   const premium = membership.kind === 'premium';
-  const adsOn = placements.has(AdPlacement.AI_REWARDED);
+  const adsOn = placements.has(AdPlacement.REWARD_CHAT);
   const limits = useMemo(
     () => (adsOn ? remote.askLimits : { ...remote.askLimits, adsPerDay: 0 }),
     [adsOn, remote.askLimits],
   );
   useEffect(() => model.setAllowance(premium, limits), [model, premium, limits]);
+
+  useEffect(() => model.setOnlineEnabled(remote.aiOnlineEnabled), [model, remote.aiOnlineEnabled]);
 
   const aiConsent = useSettings()?.aiConsent ?? false;
   useEffect(() => model.setAiConsent(aiConsent), [model, aiConsent]);

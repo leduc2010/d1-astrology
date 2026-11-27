@@ -22,5 +22,6 @@ export * from './time/solarTime';
 export * from './time/vietnamTimeZone';
 export * from './yearly/folkYear';
 export * from './yearly/yearOutlook';
+export * from './vedic';
 export * from './ziwei/brightness';
 export * from './ziwei/ziwei';

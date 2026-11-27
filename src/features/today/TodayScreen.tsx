@@ -1,12 +1,14 @@
 import { useState } from "react";
 import type { StyleProp, ViewStyle } from "react-native";
 
+import { AdPlacement } from "@/core/model";
 import {
   fullDateText,
   OrtusScreen,
+  PlacementNativeAd,
   ReadingDisclaimer,
   Reveal,
-  useResumedOnly,
+  useAdOpen,
 } from "@/core/ui";
 import {
   OrtusCard,
@@ -31,7 +33,7 @@ const openCharts = () => navigateToTab("charts");
 /** The Today tab, wired to its model and the app's navigation. */
 export function TodayScreen() {
   const state = useTodayModel();
-  const openDay = useResumedOnly(navigateToDay);
+  const openDay = useAdOpen(navigateToDay);
   return (
     <TodayContent
       state={state}
@@ -90,14 +92,18 @@ export function TodayContent({
           <Reveal index={2}>
             <PersonalGrid personal={personal} direction={state.goodDirection} />
           </Reveal>
+          {/* Spec §16.3 kept Today ad-free; the owner chose a native mid-page (2026-11-17), between
+              two content blocks, and remote config can switch it off. */}
+          <PlacementNativeAd placement={AdPlacement.NATIVE_MEDIA_TODAY} />
           {year ? (
             <Reveal index={3}>
               <YearCard year={year} onPress={() => setShowYear(true)} />
             </Reveal>
           ) : null}
         </>
-      ) : null}
-      {/* No ad here: spec §16.3 keeps native ads to the calendar pages, away from personal readings. */}
+      ) : (
+        <PlacementNativeAd placement={AdPlacement.NATIVE_MEDIA_TODAY} />
+      )}
       <Reveal index={4}>
         <TodayLinks onOpenDay={openDay} onOpenCharts={onOpenCharts} />
       </Reveal>

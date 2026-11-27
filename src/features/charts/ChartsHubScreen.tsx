@@ -1,7 +1,18 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { branchHan, elementColors, OrtusScreen, ReadingDisclaimer, Reveal, stemHan, useResumedOnly } from '@/core/ui';
+import { AdPlacement } from '@/core/model';
+import {
+  branchHan,
+  elementColors,
+  OrtusScreen,
+  PlacementNativeAd,
+  ReadingDisclaimer,
+  Reveal,
+  stemHan,
+  useAdOpen,
+  useResumedOnly,
+} from '@/core/ui';
 import {
   OrtusColors as c,
   OrtusCard,
@@ -20,6 +31,8 @@ import { useT } from '@/i18n';
 import { navigateToChart, navigateToMatch, navigateToReadings, type ChartKind } from '@/navigation/routes';
 
 import { balanceSummary, dayMasterText, moonAndRising, palaceHeadline, sunHeadline, ziWeiSummary } from './chartsText';
+import { VedicArt } from './components/VedicArt';
+import { vedicHeadline, vedicSummary } from './vedicText';
 import { NoProfileNotice, UnavailableNotice } from './components/ChartFrame';
 import { NatalArt } from './components/NatalArt';
 import { lifePalaceOf, type BirthCharts, type PillarColumn } from './model/chartViews';
@@ -29,7 +42,7 @@ import { useChartsModel } from './model/useChartsModel';
 /** The Charts tab, wired to its model and the app's navigation. */
 export function ChartsHubScreen() {
   const { state } = useChartsModel();
-  const openChart = useResumedOnly(navigateToChart);
+  const openChart = useAdOpen(navigateToChart);
   const openReadings = useResumedOnly(navigateToReadings);
   const openMatch = useResumedOnly(navigateToMatch);
   return <ChartsHubContent state={state} onOpenChart={openChart} onOpenReadings={openReadings} onOpenMatch={openMatch} />;
@@ -61,9 +74,13 @@ export function ChartsHubContent({ state, onOpenChart, onOpenReadings, onOpenMat
             <NatalEntry charts={state.charts} onOpen={() => onOpenChart('natal')} />
           </Reveal>
           <Reveal index={3}>
+            <VedicEntry charts={state.charts} onOpen={() => onOpenChart('vedic')} />
+          </Reveal>
+          <PlacementNativeAd placement={AdPlacement.NATIVE_MEDIA_CHARTS} />
+          <Reveal index={4}>
             <ExploreEntries onOpenReadings={onOpenReadings} onOpenMatch={onOpenMatch} />
           </Reveal>
-          <Reveal index={4}>
+          <Reveal index={5}>
             <ReadingDisclaimer />
           </Reveal>
         </>
@@ -115,6 +132,20 @@ function NatalEntry({ charts, onOpen }: EntryProps) {
       onPress={onOpen}
     >
       <NatalArt />
+    </ChartEntry>
+  );
+}
+
+function VedicEntry({ charts, onOpen }: EntryProps) {
+  const t = useT();
+  return (
+    <ChartEntry
+      label={t.tf('charts_vedic_label')}
+      title={vedicHeadline(t, charts.vedic)}
+      subtitle={vedicSummary(t, charts.vedic)}
+      onPress={onOpen}
+    >
+      <VedicArt />
     </ChartEntry>
   );
 }

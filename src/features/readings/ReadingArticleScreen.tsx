@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 
 import { factFor, topicName, type Topic } from '@/core/reading';
-import { Reveal, useResumedOnly } from '@/core/ui';
+import { AdPlacement } from '@/core/model';
+import { Reveal, useAdBack } from '@/core/ui';
 import { CalloutTone, OrtusCallout, OrtusIcons, OrtusLinkButton } from '@/designsystem';
 import { useT } from '@/i18n';
 import { goBack } from '@/navigation/routes';
@@ -23,7 +24,7 @@ export type ReadingArticleScreenProps = {
 export function ReadingArticleScreen({ topicKey, lensKey }: ReadingArticleScreenProps) {
   const topic = parseTopic(topicKey);
   const model = useReadingsModel();
-  const onBack = useResumedOnly(goBack);
+  const onBack = useAdBack();
   useEffect(() => {
     if (topic === null) goBack();
   }, [topic]);
@@ -56,7 +57,7 @@ export function ReadingArticleContent({ state, topic, lens, onFeedbackSent, onBa
   const [showFeedback, setShowFeedback] = useState(false);
   return (
     <>
-      <ReadingsPage title={topicName(t, topic)} state={state} onBack={onBack}>
+      <ReadingsPage title={topicName(t, topic)} state={state} onBack={onBack} collapPlacement={AdPlacement.NATIVE_COLLAP_READING}>
         {(ready) => {
           const reading = readingOf(ready, topic);
           const system = lensSystem(lens);

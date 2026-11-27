@@ -37,10 +37,10 @@ describe('RemoteValues', () => {
   test('only placements switched on with a real boolean show, and unknown keys are ignored', () => {
     const values = valuesOf({
       [RemoteKeys.AD_ENABLE_PLACEMENT]:
-        '{"calendar_native": false, "today_native": true, "day_native": "yes", "ai_rewarded": true}',
+        '{"native_media_calendar": false, "native_media_unknown": true, "native_media_calendar": "yes", "reward_chat": true}',
     });
 
-    expect(values.ads.enabled).toEqual(new Set([AdPlacement.AI_REWARDED]));
+    expect(values.ads.enabled).toEqual(new Set([AdPlacement.REWARD_CHAT]));
   });
 
   test('the master switch turns every ad off, and with it ad questions', () => {
@@ -51,7 +51,7 @@ describe('RemoteValues', () => {
   });
 
   test('no rewarded ad means no ad questions', () => {
-    const values = valuesOf({ [RemoteKeys.AD_ENABLE_PLACEMENT]: '{"calendar_native": true, "day_native": true}' });
+    const values = valuesOf({ [RemoteKeys.AD_ENABLE_PLACEMENT]: '{"native_media_calendar": true, "native_media_calendar": true}' });
 
     expect(values.askLimits.adsPerDay).toBe(0);
   });
@@ -59,18 +59,18 @@ describe('RemoteValues', () => {
   test('only well-formed unit IDs are kept', () => {
     const good = 'ca-app-pub-1234567890123456/1234567890';
     const values = valuesOf({
-      [RemoteKeys.AD_UNIT_ID_PLACEMENT]: `{"calendar_native": "${good}", "day_native": "ca-app-pub-123/456", "ai_rewarded": 7}`,
+      [RemoteKeys.AD_UNIT_ID_PLACEMENT]: `{"native_media_calendar": "${good}", "native_media_charts": "ca-app-pub-123/456", "reward_chat": 7}`,
     });
 
-    expect(values.ads.unitIds).toEqual({ [AdPlacement.CALENDAR_NATIVE]: good });
+    expect(values.ads.unitIds).toEqual({ [AdPlacement.NATIVE_MEDIA_CALENDAR]: good });
   });
 
   test('debug builds always load test IDs and release builds load nothing without a remote ID', () => {
-    const ads = adsConfig([AdPlacement.DAY_NATIVE]);
+    const ads = adsConfig([AdPlacement.NATIVE_MEDIA_CALENDAR]);
 
-    expect(unitIdFor(ads, AdPlacement.DAY_NATIVE, true)).toBe(TEST_UNIT_IDS.native);
-    expect(unitIdFor(ads, AdPlacement.DAY_NATIVE, false)).toBeNull();
-    expect(unitIdFor(ads, AdPlacement.CALENDAR_NATIVE, true)).toBeNull();
+    expect(unitIdFor(ads, AdPlacement.NATIVE_MEDIA_CALENDAR, true)).toBe(TEST_UNIT_IDS.native);
+    expect(unitIdFor(ads, AdPlacement.NATIVE_MEDIA_CALENDAR, false)).toBeNull();
+    expect(unitIdFor(ads, AdPlacement.NATIVE_MEDIA_CHARTS, true)).toBeNull();
   });
 
   test('premium never gets fewer questions than free, and fractions are not integers', () => {

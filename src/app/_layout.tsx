@@ -1,14 +1,16 @@
 import { Stack, usePathname, useSegments } from 'expo-router';
+import * as NavigationBar from 'expo-navigation-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { reloadAppAsync } from 'expo';
-import { useEffect, useMemo, useRef } from 'react';
-import { StyleSheet } from 'react-native';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AppState, Platform, StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import type { AdPlacement } from '@/core/model';
+import { AD_PLACEMENTS, AdPlacement } from '@/core/model';
 import {
+  appAdsConfig,
   EraseStatus,
   Membership,
   ServicesProvider,
@@ -18,9 +20,23 @@ import {
   useServices,
   useSettings,
 } from '@/core/data';
-import { applyConsent, screenNameOfSegments, screenViewEvent, useRemoteValues } from '@/core/telemetry';
-import { AdPlacementsProvider, PremiumOfferedProvider } from '@/core/ui';
+import {
+  adImpressionEvent,
+  applyConsent,
+  screenNameOfSegments,
+  screenViewEvent,
+  useRemoteValues,
+} from '@/core/telemetry';
+import {
+  AD_LOADING_MS,
+  AdLoadingLayer,
+  AdPlacementsProvider,
+  PremiumOfferedProvider,
+  setLeaveAppListener,
+} from '@/core/ui';
 import { DesignSystemProvider, StarfieldBackground, useOrtusFonts, useReducedMotion } from '@/designsystem';
+import { AppSplash } from '@/features/splash';
+import { AdsProvider, useAdManager, useAdsVersion, useAppOpenAfterSplash, useAppOpenOnResume } from 'rn-ads';
 import {
   applyLayoutDirection,
   getAppLanguageOverride,
@@ -34,9 +50,8 @@ import { SoundProvider } from '@/sound';
 
 /** Whether this build sells Premium at all (Kotlin `BuildConfig.PREMIUM_ENABLED`, off by default). */
 const PREMIUM_ENABLED = process.env.EXPO_PUBLIC_PREMIUM_ENABLED === 'true';
-const NO_PLACEMENTS: ReadonlySet<AdPlacement> = new Set();
 
-// Held until fonts, settings and the profile are read, so the first frame has the right start screen.
+// The native launch screen is held until the fonts are in, then the animated splash takes over.
 SplashScreen.preventAutoHideAsync().catch(() => {
   // Already hidden (fast refresh): nothing to hold.
 });
@@ -58,10 +73,17 @@ function AppRoot() {
   const [fontsLoaded, fontError] = useOrtusFonts();
   const settings = useSettings();
   const profile = usePrimaryProfile();
-  const { telemetry } = useServices();
+  const { telemetry, ads } = useServices();
   const remote = useRemoteValues(telemetry.remote);
   const membership = useMembership();
-  const ready = (fontsLoaded || fontError !== null) && settings !== undefined && profile !== undefined;
+  const fontsReady = fontsLoaded || fontError !== null;
+  // Settings and the profile are read before the app shows, so its first frame has the right start screen.
+  const ready = fontsReady && settings !== undefined && profile !== undefined;
+  const [splashDone, setSplashDone] = useState(false);
+  const hideLaunchScreen = useCallback(() => {
+    SplashScreen.hideAsync().catch(() => undefined);
+  }, []);
+  const finishSplash = useCallback(() => setSplashDone(true), []);
 
   // Before the first screen renders, so its strings are already in the chosen language.
   const chosen = settings?.language ?? null;
@@ -97,35 +119,123 @@ function AppRoot() {
     telemetry.remote.refresh().catch(() => undefined);
   }, [telemetry]);
 
-  // Premium members see no ad slots, nor does anyone before the store answers (no cold-start
-  // flash for a member). Remote config can switch slots off, never add one.
-  const placements = useMemo(
-    () => (membership === Membership.Free ? remote.ads.enabled : NO_PLACEMENTS),
-    [membership, remote.ads.enabled],
-  );
-
+  // Ads: remote config switches slots (never adds one); debug builds load Google's test units.
   useEffect(() => {
-    if (ready) SplashScreen.hideAsync().catch(() => undefined);
-  }, [ready]);
+    ads.manager.setConfig(appAdsConfig(remote.ads, __DEV__, ads.testUnitIds));
+  }, [ads, remote.ads]);
+  // Premium members get no ads, nor does anyone before the store answers (no cold-start flash).
+  useEffect(() => {
+    ads.manager.removeAllAds(membership !== Membership.Free);
+  }, [ads, membership]);
+  const personalizedAds = settings?.personalizedAds ?? false;
+  useEffect(() => {
+    ads.preferences.setPersonalized(personalizedAds);
+  }, [ads, personalizedAds]);
+  // Revenue goes to analytics, which sends nothing without the owner's consent.
+  useEffect(
+    () => ads.manager.onRevenue((revenue) => telemetry.analytics.log(adImpressionEvent(revenue))),
+    [ads, telemetry],
+  );
+  const adsVersion = useAdsVersion(ads.manager);
+  // Consent (UMP, where the law asks) and the SDK start while the splash plays (as the Leansoft
+  // splash does), so the first ads are loaded by the time it ends; only for someone who would see ads.
+  const wantsAds = ready && AD_PLACEMENTS.some((p) => ads.manager.isEnabled(p));
+  useEffect(() => {
+    if (wantsAds) void ads.manager.start();
+  }, [ads, wantsAds, adsVersion]);
+  // The slots that may show now: configured, consented, not Premium.
+  const placements = useMemo(
+    () => new Set(adsVersion >= 0 ? AD_PLACEMENTS.filter((p) => ads.manager.canRequest(p)) : []),
+    [ads, adsVersion],
+  );
+  // Full-screen ads are loaded as soon as ads may load and kept ready (placements sharing units
+  // share one), so a show rarely has to wait.
+  useEffect(() => {
+    const m = ads.manager;
+    if (placements.has(AdPlacement.INTER_OPEN)) void m.preloadInter(AdPlacement.INTER_OPEN);
+    if (placements.has(AdPlacement.INTER_BACK)) void m.preloadInter(AdPlacement.INTER_BACK);
+    if (placements.has(AdPlacement.AOA_SPLASH)) void m.preloadAppOpen(AdPlacement.AOA_SPLASH);
+    if (placements.has(AdPlacement.REWARD_CHAT)) void m.preloadReward(AdPlacement.REWARD_CHAT);
+  }, [ads, placements]);
+  // Whether this launch is a return visit: decided once, before onboarding can change it.
+  const [returning, setReturning] = useState<boolean | null>(null);
+  const firstReturning = ready ? settings.onboardingCompleted && profile !== null : null;
+  // Set during render (React's derived-state pattern): it settles once and never changes.
+  if (returning === null && firstReturning !== null) setReturning(firstReturning);
 
-  if (!ready) return null;
-  // A restored install can say onboarding is done while no profile exists: ask again then.
-  const needsOnboarding = !settings.onboardingCompleted || profile === null;
+  // The wordmark needs the fonts; until then the native launch screen stays up.
+  if (!fontsReady) return null;
 
   return (
-    <DesignSystemProvider reducedMotion={settings.reducedMotion}>
-      <SoundProvider enabled={settings.soundEnabled}>
-        <StatusBar style="light" />
-        <StarfieldBackground style={styles.fill}>
-          <PremiumOfferedProvider value={PREMIUM_ENABLED && remote.premiumEnabled}>
-            <AdPlacementsProvider value={placements}>
-              <AppStack needsOnboarding={needsOnboarding} />
-            </AdPlacementsProvider>
-          </PremiumOfferedProvider>
-        </StarfieldBackground>
-      </SoundProvider>
-    </DesignSystemProvider>
+    <View style={styles.fill}>
+      <StatusBar style="light" />
+      <HiddenNavigationBar />
+      {/* Slots stay in place so the splash keeps running while the app mounts beneath it. */}
+      <View
+        style={styles.fill}
+        accessibilityElementsHidden={!splashDone}
+        importantForAccessibility={splashDone ? 'auto' : 'no-hide-descendants'}
+      >
+        {ready ? (
+          <DesignSystemProvider reducedMotion={settings.reducedMotion}>
+            <SoundProvider enabled={settings.soundEnabled}>
+              <StarfieldBackground style={styles.fill}>
+                <PremiumOfferedProvider value={PREMIUM_ENABLED && remote.premiumEnabled}>
+                  <AdsProvider manager={ads.manager}>
+                    <AdsLifecycle active={splashDone} returning={returning === true} />
+                    <AdPlacementsProvider value={placements}>
+                      {/* A restored install can say onboarding is done while no profile exists: ask again then. */}
+                      <AppStack needsOnboarding={!settings.onboardingCompleted || profile === null} />
+                    </AdPlacementsProvider>
+                    <AdLoadingLayer />
+                  </AdsProvider>
+                </PremiumOfferedProvider>
+              </StarfieldBackground>
+            </SoundProvider>
+          </DesignSystemProvider>
+        ) : null}
+      </View>
+      {splashDone ? null : (
+        <DesignSystemProvider reducedMotion={settings?.reducedMotion ?? false}>
+          <AppSplash ready={ready} onShown={hideLaunchScreen} onFinished={finishSplash} />
+        </DesignSystemProvider>
+      )}
+    </View>
   );
+}
+
+/**
+ * Android: the system navigation bar stays hidden in the app (a swipe from the bottom edge shows
+ * it for a moment). Full-screen ads and trips out of the app can bring it back, so it is hidden
+ * again whenever the app returns to the front.
+ */
+function HiddenNavigationBar() {
+  useEffect(() => {
+    if (Platform.OS !== 'android') return;
+    const hide = () => void NavigationBar.setVisibilityAsync('hidden').catch(() => undefined);
+    hide();
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') hide();
+    });
+    return () => subscription.remove();
+  }, []);
+  return null;
+}
+
+/**
+ * App-wide ad behaviour: the `aoa_splash` app-open ad as the splash ends (return visits only,
+ * and only one already loaded: nobody waits past the splash), the `aoa_resume` ad on coming back,
+ * and no resume ad after the owner left on purpose through a link.
+ */
+function AdsLifecycle({ active, returning }: { active: boolean; returning: boolean }) {
+  const manager = useAdManager();
+  useEffect(() => {
+    setLeaveAppListener(() => manager?.disableResumeOnce());
+    return () => setLeaveAppListener(null);
+  }, [manager]);
+  useAppOpenAfterSplash(AdPlacement.AOA_SPLASH, { active, returning });
+  useAppOpenOnResume(AdPlacement.AOA_RESUME, active, { loadingMs: AD_LOADING_MS });
+  return null;
 }
 
 function AppStack({ needsOnboarding }: { needsOnboarding: boolean }) {

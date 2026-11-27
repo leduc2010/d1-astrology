@@ -20,7 +20,34 @@ export interface ScreenViewEvent {
   readonly params: Readonly<Record<string, string>>;
 }
 
-export type AnalyticsEvent = ScreenViewEvent;
+/** Impression-level ad revenue: format, placement name, value and currency, nothing else. */
+export interface AdImpressionEvent {
+  readonly name: typeof AD_IMPRESSION;
+  readonly params: Readonly<Record<string, string | number>>;
+}
+
+export type AnalyticsEvent = ScreenViewEvent | AdImpressionEvent;
+
+export const AD_IMPRESSION = 'ad_impression';
+
+/** Firebase's `ad_impression` parameters for one paid impression. */
+export function adImpressionEvent(revenue: {
+  readonly placement: string;
+  readonly format: string;
+  readonly value: number;
+  readonly currency: string;
+}): AdImpressionEvent {
+  return Object.freeze({
+    name: AD_IMPRESSION,
+    params: Object.freeze({
+      ad_platform: 'admob',
+      ad_format: revenue.format,
+      ad_unit_name: revenue.placement,
+      value: revenue.value,
+      currency: revenue.currency,
+    }),
+  });
+}
 
 export const SCREEN_VIEW = 'screen_view';
 const SCREEN_NAME_PARAM = 'screen_name';

@@ -1,8 +1,9 @@
 import { useState } from 'react';
+import { AdPlacement } from '@/core/model';
 import { StyleSheet, View } from 'react-native';
 
 import { AgreementTag, factFor, topicHeadline, topicName, type TopicReading } from '@/core/reading';
-import { Reveal, usePremiumOffered, useResumedOnly } from '@/core/ui';
+import { PlacementNativeAd, Reveal, useAdOpen, usePremiumOffered, useResumedOnly } from '@/core/ui';
 import {
   CalloutTone,
   IconBox,
@@ -34,10 +35,10 @@ const HEADLINE_LINES = 3;
 /** The readings hub, wired to its model and the app's navigation. */
 export function ReadingsHubScreen() {
   const model = useReadingsModel();
-  const openReading = useResumedOnly((topic: TopicReading['topic'], lens: ReadingLens) =>
+  const openReading = useAdOpen((topic: TopicReading['topic'], lens: ReadingLens) =>
     navigateToReading(topicKey(topic), lens),
   );
-  const openTrio = useResumedOnly(navigateToTrio);
+  const openTrio = useAdOpen(navigateToTrio);
   const onBack = useResumedOnly(goBack);
   return (
     <ReadingsHubContent
@@ -88,6 +89,7 @@ export function ReadingsHubContent({ state, onSelectLens, onOpenReading, onOpenT
                 <TopicGrid ready={ready} onOpenReading={onOpenReading} />
               </Reveal>
             )}
+            <PlacementNativeAd placement={AdPlacement.NATIVE_MEDIA_READINGS} />
             <Reveal index={3}>
               <OrtusCard contentPadding={OrtusSpacing.none}>
                 <OrtusListRow

@@ -42,3 +42,9 @@ yarn-error.*
 
 # IDE
 .idea/
+
+# Firebase CLI
+firebase-debug.log
+.firebase/
+
+# rn-ads build output

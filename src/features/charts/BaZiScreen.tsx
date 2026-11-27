@@ -1,6 +1,5 @@
-import { Reveal, StrengthCard, useResumedOnly } from '@/core/ui';
+import { Reveal, StrengthCard, useAdBack } from '@/core/ui';
 import { useT } from '@/i18n';
-import { goBack } from '@/navigation/routes';
 
 import { BalanceCard, LuckCard } from './components/BaZiCards';
 import { ChartFootnote, ChartPage } from './components/ChartFrame';
@@ -11,7 +10,7 @@ import { useChartsModel } from './model/useChartsModel';
 /** The Bát Tự route, wired to its own charts model. */
 export function BaZiScreen() {
   const { state } = useChartsModel();
-  const back = useResumedOnly(goBack);
+  const back = useAdBack();
   return <BaZiContent state={state} onBack={back} />;
 }
 

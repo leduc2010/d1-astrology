@@ -1,23 +1,31 @@
 import type { Gender } from '@/core/model';
 import {
-  branchPlus,
-  DECADE,
-  hiddenStems,
-  trine,
   type Branch,
+  branchPlus,
   type Bureau,
   type CivilDate,
+  type DashaPeriod,
   type DayMasterStrength,
+  DECADE,
   type Element,
+  type Graha,
+  hiddenStems,
+  type Karaka,
   type LifeStage,
   type LuckPillar,
   type LunarDate,
+  type Mahadasha,
   type NatalChart,
   type PalaceRole,
   type Stem,
   type StemBranch,
   type TenGod,
   type Transformation,
+  trine,
+  type Varga,
+  type VargaChart,
+  type VedicChart,
+  type YogaMatch,
   type ZiWeiStar,
 } from '@/engine';
 
@@ -34,6 +42,8 @@ export interface BirthCharts {
   /** Null without a birth time: the hour places the Life palace. */
   readonly ziWei: ZiWeiView | null;
   readonly natal: NatalView;
+  /** Vedic (Jyotish) chart. RN-only. */
+  readonly vedic: VedicView;
 }
 
 /** Columns in the order the table shows them: hour, day, month, year. */
@@ -133,3 +143,20 @@ export interface NatalView {
 }
 
 export const isMoonCertain = (natal: NatalView): boolean => natal.moonSigns.length === 1;
+
+/** The Vedic chart and what its page reads off it. RN-only. */
+export interface VedicView {
+  readonly chart: VedicChart;
+  readonly hasTime: boolean;
+  /** D1, D9 and D10. */
+  readonly vargas: ReadonlyMap<Varga, VargaChart>;
+  readonly karakas: ReadonlyMap<Karaka, Graha>;
+  /** Sign of the upapada lagna; null without a birth time. */
+  readonly upapada: number | null;
+  /** The few yogas worth reading (at most three). */
+  readonly yogas: readonly YogaMatch[];
+  readonly dashas: readonly Mahadasha[];
+  /** The mahadasha and antardasha running today. */
+  readonly currentDasha: { readonly mahadasha: Mahadasha; readonly antardasha: DashaPeriod } | null;
+  readonly vargottama: readonly Graha[];
+}

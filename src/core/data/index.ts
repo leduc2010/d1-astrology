@@ -1,4 +1,5 @@
 // Public surface of core/data: storage-backed repositories, billing and ads seams, birth resolving.
+export { AdPreferences, appAdsConfig, createAppAds, PlacementRewardedAds, type AppAds } from './ads/appAds';
 export { StubRewardedAds, type RewardedAds } from './ads/rewardedAds';
 export {
   AskAiError,

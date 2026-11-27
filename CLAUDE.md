@@ -22,7 +22,9 @@ See also `AGENTS.md` (Expo rules).
   summary is derived from birth date/time, which the consent copy discloses. The model key lives only in the
   Worker's secrets. Without `EXPO_PUBLIC_AI_PROXY_URL` Ask AI answers offline. Proxy checks: `cd server/ai-proxy && npm test`.
 - RN-only strings go in `src/i18n/rn-strings.json` (all 14 locales); `npm run i18n:convert` merges them.
-- Content: disclaimers on reading/AI/match screens, no total compatibility %, no fear-based wording, no copied interpretation text.
+- Content: disclaimers on reading/AI/match screens, no total compatibility %, no copied interpretation text. Wording may be
+  direct and traditional (nghiệp, nợ nghiệp, hạn, tai ương, vận xấu, xung khắc are fine); only never predict a death, a
+  specific illness or an accident, and never give medical or investment advice.
 - Do not bundle Swiss Ephemeris code or data (AGPL).
 - Tests and emulator use made-up birth data only.
 
@@ -30,3 +32,6 @@ See also `AGENTS.md` (Expo rules).
 - One phase at a time; typecheck + lint + jest green before a local conventional commit. Never push.
 - After each phase: review the diff, fix HIGH, log deferred items in `docs/BUGS.md`.
 - Subagents: pass `model: "opus"` (the default subagent model fails).
+- Ads come from the `rn-ads` SDK: private repo `leduc2010/rn-ads` (local clone `~/DLAB/rn-ads`), a git dependency
+  pinned to a tag. Change the SDK there, `npm run check`, bump the version, commit, tag `v<version>` and push, then
+  here set `rn-ads` to `git+https://github.com/leduc2010/rn-ads.git#v<version>`, `npm install`, restart Metro with `--clear`.

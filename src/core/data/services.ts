@@ -1,7 +1,9 @@
 import { createContext, createElement, useContext, useState, type ReactNode } from 'react';
 
+import { AdPlacement } from '../model';
 import { createTelemetry, type Telemetry } from '../telemetry';
-import { StubRewardedAds, type RewardedAds } from './ads/rewardedAds';
+import { createAppAds, PlacementRewardedAds, type AppAds } from './ads/appAds';
+import type { RewardedAds } from './ads/rewardedAds';
 import { askAiFromEnv, type AskAi } from './ai/askAi';
 import { createAskUsageRepository, type AskUsageRepository } from './askUsageRepository';
 import type { Billing } from './billing/billing';
@@ -20,6 +22,8 @@ export interface AppServices {
   readonly partners: PartnerRepository;
   readonly askUsage: AskUsageRepository;
   readonly billing: Billing;
+  /** Placement-based ads (rn-ads over Google Mobile Ads) and the owner's ad choices. */
+  readonly ads: AppAds;
   readonly rewardedAds: RewardedAds;
   readonly eraser: DataEraser;
   /** Remote config, analytics and crash reports; no vendor SDK and never any birth data. */
@@ -31,6 +35,7 @@ export interface AppServices {
 /** Store-backed services can be swapped (a real store SDK, fakes in tests); repositories cannot. */
 export interface ServiceOverrides {
   readonly billing?: Billing;
+  readonly ads?: AppAds;
   readonly rewardedAds?: RewardedAds;
   readonly telemetry?: Telemetry;
   /** null forces the offline answers. */
@@ -45,13 +50,15 @@ export function createAppServices(
   const settings = createSettingsRepository(store);
   const profile = createProfileRepository(store);
   const partners = createPartnerRepository(store);
+  const ads = overrides.ads ?? createAppAds();
   return Object.freeze({
     settings,
     profile,
     partners,
     askUsage: createAskUsageRepository(store),
     billing: overrides.billing ?? new StubBilling(),
-    rewardedAds: overrides.rewardedAds ?? new StubRewardedAds(),
+    ads,
+    rewardedAds: overrides.rewardedAds ?? new PlacementRewardedAds(ads.manager, AdPlacement.REWARD_CHAT),
     eraser: new DataEraser(partners, profile, settings),
     telemetry: overrides.telemetry ?? createTelemetry(),
     askAi: overrides.askAi !== undefined ? overrides.askAi : askAiFromEnv(),

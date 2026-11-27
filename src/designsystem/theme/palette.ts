@@ -50,6 +50,12 @@ export const Palette = {
   AdTitle: "#E4E4E7",
   AdBody: "#A1A1AA",
   AdCaption: "#8A8A92",
+  /**
+   * RN-only: the ad call to action. A light neutral pill on the dark grey card: it stands out
+   * without any of the app's own button colours (gold, purple), so it is never taken for one.
+   */
+  AdCta: "#E4E4E7",
+  AdOnCta: "#18181B",
   White: "#FFFFFF",
 } as const;
 

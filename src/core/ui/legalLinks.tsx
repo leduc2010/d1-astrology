@@ -4,12 +4,15 @@ import { Linking, StyleSheet, View, type StyleProp, type ViewStyle } from 'react
 import { OrtusColors, OrtusLinkButton, OrtusSpacing } from '../../designsystem';
 import { useT } from '../../i18n';
 import { type AppLinks, hasLegal } from '../model';
+import { notifyLeavingApp } from './adNavigation';
 
 /**
  * Opens a web or mailto link. A phone with nothing to open it does nothing rather than crash:
  * there is no useful recovery, and the tap is simply ignored as on Android (`runCatching`).
  */
 export async function openLink(uri: string): Promise<boolean> {
+  // Coming back from the browser or mail app should not greet the owner with an app-open ad.
+  notifyLeavingApp();
   try {
     await Linking.openURL(uri);
     return true;

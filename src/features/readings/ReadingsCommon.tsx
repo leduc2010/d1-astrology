@@ -2,13 +2,18 @@ import type { ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 
 import { Topic } from '@/core/reading';
-import { OrtusScreen, PlaceholderSection, ReadingDisclaimer } from '@/core/ui';
+import type { AdPlacement } from '@/core/model';
+import { CollapsibleNativeAd, OrtusScreen, PlaceholderSection, PlacementNativeAd, ReadingDisclaimer } from '@/core/ui';
 import { OrtusIcons, OrtusTopBar, type OrtusIconComponent } from '@/designsystem';
 import { useT } from '@/i18n';
 
 import type { ReadingsReady, ReadingsUiState } from './readingsModel';
 
 export type ReadingsPageProps = {
+  /** A native ad in the page, after the disclaimer (list pages). */
+  adPlacement?: AdPlacement;
+  /** A collapsible native floating at the bottom of the page (article pages). */
+  collapPlacement?: AdPlacement;
   title: string;
   state: ReadingsUiState;
   onBack: () => void;
@@ -20,15 +25,21 @@ export type ReadingsPageProps = {
  * Frame shared by the readings pages: top bar, the state notices, and the disclaimer closing
  * every reading.
  */
-export function ReadingsPage({ title, state, onBack, children }: ReadingsPageProps) {
+export function ReadingsPage({ title, state, onBack, adPlacement, collapPlacement, children }: ReadingsPageProps) {
   const { tf } = useT();
   return (
-    <OrtusScreen header={<OrtusTopBar title={title} onBack={onBack} backAccessibilityLabel={tf('readings_back')} />}>
+    <OrtusScreen
+      header={<OrtusTopBar title={title} onBack={onBack} backAccessibilityLabel={tf('readings_back')} />}
+      bottomOverlay={
+        collapPlacement && state.kind === 'Ready' ? <CollapsibleNativeAd placement={collapPlacement} /> : null
+      }
+    >
       <ReadingsStateNotice state={state} />
       {state.kind === 'Ready' ? (
         <>
           {children(state)}
           <ReadingDisclaimer />
+          {adPlacement ? <PlacementNativeAd placement={adPlacement} /> : null}
         </>
       ) : null}
     </OrtusScreen>

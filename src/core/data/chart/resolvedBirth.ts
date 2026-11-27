@@ -18,6 +18,7 @@ import { civilDate, type CivilDate } from '../../../engine/time/civilDate';
 import { dayNumber, julianDate, toCivil } from '../../../engine/time/julianDay';
 import { trueSolarMinutes } from '../../../engine/time/solarTime';
 import { mod } from '../../../engine/util';
+import { vedicChart, type VedicChart } from '../../../engine/vedic/kundli';
 import { ziWeiChart, ziWeiInput, type ZiWeiChart } from '../../../engine/ziwei/ziwei';
 import { Gender, minutesOfDay, type BirthProfile } from '../../model';
 import { isSouthVietnam, utcOffsetMinutes } from '../place/birthZones';
@@ -141,6 +142,17 @@ export class ResolvedBirth {
     return this.cached('natal', () => {
       const { latitude, longitude } = this.profile.place;
       return natalChart(this.birthJulianDate(), this.profile.clock ? { latitude, longitude } : null);
+    });
+  }
+
+  /**
+   * Vedic (sidereal, Lahiri) chart. Like [natal], without a birth time the grahas are placed for
+   * noon and there is no lagna.
+   */
+  vedic(): VedicChart {
+    return this.cached('vedic', () => {
+      const { latitude, longitude } = this.profile.place;
+      return vedicChart(this.birthJulianDate(), this.profile.clock ? { latitude, longitude } : null);
     });
   }
 

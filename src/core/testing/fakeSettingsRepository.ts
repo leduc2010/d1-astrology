@@ -1,4 +1,4 @@
-import { DEFAULT_SETTINGS, type UserSettings, type WeekStart } from '../model';
+import { DEFAULT_SETTINGS, type UserSettings, type VedicChartStyle, type WeekStart } from '../model';
 import type { SettingsRepository } from '../data/settingsRepository';
 import { failIfSet, FakeRepository } from './fakeRepository';
 
@@ -42,6 +42,10 @@ export class FakeSettingsRepository extends FakeRepository<UserSettings> impleme
 
   setWeekStart(weekStart: WeekStart): Promise<void> {
     return this.write({ weekStart });
+  }
+
+  setVedicChartStyle(vedicChartStyle: VedicChartStyle): Promise<void> {
+    return this.write({ vedicChartStyle });
   }
 
   setShowLunarInCalendar(enabled: boolean): Promise<void> {

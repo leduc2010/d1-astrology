@@ -63,6 +63,9 @@ export const AdColors = {
   title: P.AdTitle,
   body: P.AdBody,
   caption: P.AdCaption,
+  /** The call to action stands out (higher tap-through) without the app's own gold. */
+  cta: P.AdCta,
+  onCta: P.AdOnCta,
 } as const;
 
 /** Semantic color roles (mirrors Kotlin `OrtusColors`); values equal the Kotlin ones. */

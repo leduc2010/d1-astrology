@@ -1,4 +1,4 @@
-import { DEFAULT_SETTINGS, WeekStart } from '../../model';
+import { DEFAULT_SETTINGS, VedicChartStyle, WeekStart } from '../../model';
 import { createSettingsRepository } from '../settingsRepository';
 import { MemoryKeyValueStore } from '../storage/keyValueStore';
 
@@ -49,6 +49,15 @@ describe('DataStoreSettingsRepository', () => {
     expect(settings.analyticsConsent).toBe(false);
     expect(settings.personalizedAds).toBe(true);
     expect(settings.weekStart).toBe(WeekStart.SUNDAY);
+  });
+
+  test('the Vedic chart style is kept and an unknown stored value falls back to North', async () => {
+    const repo = repository();
+    expect((await repo.load()).vedicChartStyle).toBe(VedicChartStyle.NORTH);
+
+    await repo.setVedicChartStyle(VedicChartStyle.SOUTH);
+
+    expect((await repo.load()).vedicChartStyle).toBe(VedicChartStyle.SOUTH);
   });
 
   test('clear brings back the defaults', async () => {

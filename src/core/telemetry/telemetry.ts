@@ -1,6 +1,7 @@
 import type { UserSettings } from '../model';
 import { type Analytics, NoOpAnalytics } from './analytics';
 import { type CrashReporter, NoOpCrashReporter } from './crashReporter';
+import { firebaseTelemetry } from './firebase';
 import { DefaultRemoteSettings, type RemoteSettings } from './remoteSettings';
 
 /** Remote config, analytics and crash reports, behind interfaces so the app never calls a vendor SDK. */
@@ -11,13 +12,15 @@ export interface Telemetry {
 }
 
 /**
- * The telemetry this build uses. No vendor SDK ships yet, so it is built-in defaults and no-ops;
- * the app works the same without one.
+ * The telemetry this build uses: Firebase Remote Config and Analytics where the native modules
+ * are present, otherwise built-in defaults and no-ops (tests, web); the app works the same either
+ * way. Crash reports have no vendor yet.
  */
 export function createTelemetry(): Telemetry {
+  const firebase = firebaseTelemetry(typeof __DEV__ !== 'undefined' && __DEV__);
   return Object.freeze({
-    remote: new DefaultRemoteSettings(),
-    analytics: NoOpAnalytics,
+    remote: firebase?.remote ?? new DefaultRemoteSettings(),
+    analytics: firebase?.analytics ?? NoOpAnalytics,
     crash: NoOpCrashReporter,
   });
 }

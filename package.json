@@ -1,12 +1,15 @@
 {
   "name": "ortus-destiny",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "expo-router/entry",
   "dependencies": {
     "@expo-google-fonts/be-vietnam-pro": "^0.4.1",
     "@expo-google-fonts/cormorant-garamond": "^0.4.1",
     "@expo-google-fonts/noto-serif-tc": "^0.4.5",
     "@react-native-async-storage/async-storage": "2.2.0",
+    "@react-native-firebase/analytics": "^27.1.1",
+    "@react-native-firebase/app": "^27.1.1",
+    "@react-native-firebase/remote-config": "^27.1.1",
     "@react-native-masked-view/masked-view": "0.3.2",
     "eslint-config-expo": "~58.0.4",
     "expo": "~58.0.22",
@@ -16,6 +19,7 @@
     "expo-haptics": "~58.0.7",
     "expo-linking": "~58.0.15",
     "expo-localization": "~58.0.5",
+    "expo-navigation-bar": "~58.0.4",
     "expo-router": "~58.0.29",
     "expo-splash-screen": "~58.0.12",
     "expo-status-bar": "~58.0.4",
@@ -24,11 +28,13 @@
     "react-i18next": "^17.1.11",
     "react-native": "0.88.1",
     "react-native-gesture-handler": "~3.3.0",
+    "react-native-google-mobile-ads": "^17.4.0",
     "react-native-reanimated": "4.7.1",
     "react-native-safe-area-context": "~5.10.1",
     "react-native-screens": "~4.30.1",
     "react-native-svg": "15.16.0",
-    "react-native-worklets": "0.13.0"
+    "react-native-worklets": "0.13.0",
+    "rn-ads": "git+https://github.com/leduc2010/rn-ads.git#v0.2.2"
   },
   "devDependencies": {
     "@react-native/jest-preset": "^0.88.1",
@@ -39,9 +45,11 @@
     "eslint-config-expo": "~58.0.4",
     "jest": "~30.5.2",
     "jest-expo": "~58.0.13",
+    "patch-package": "^8.0.1",
     "typescript": "~6.0.3"
   },
   "scripts": {
+    "postinstall": "patch-package",
     "start": "expo start",
     "android": "expo run:android",
     "ios": "expo run:ios",
@@ -62,6 +70,17 @@
     "setupFiles": [
       "<rootDir>/src/designsystem/testing/jest.setup.ts"
     ],
-    "resolver": "react-native-reanimated/jest/resolver"
+    "resolver": "react-native-reanimated/jest/resolver",
+    "transformIgnorePatterns": [
+      "/node_modules/(?!(.pnpm|react-native|@react-native|@react-native-community|expo|@expo|@expo-google-fonts|react-navigation|@react-navigation|@sentry/react-native|native-base|standard-navigation|rn-ads))",
+      "/node_modules/react-native-reanimated/plugin/",
+      "/node_modules/@react-native/babel-preset/"
+    ]
+  },
+  "reanimated": {
+    "staticFeatureFlags": {
+      "ANDROID_SYNCHRONOUSLY_UPDATE_UI_PROPS": true,
+      "IOS_SYNCHRONOUSLY_UPDATE_UI_PROPS": true
+    }
   }
 }

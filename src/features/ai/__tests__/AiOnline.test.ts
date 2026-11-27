@@ -317,6 +317,19 @@ test('historyOf skips failed replies and offline answers, keeps the newest turns
   expect(historyOf(messages).map((t) => t.content)).toEqual(['q2', 'a2', 'q3', 'a3', 'q4', 'a4']);
 });
 
+describe('remote kill switch', () => {
+  it('answers offline while ai_online_enabled is off, and online again once it is on', async () => {
+    const model = await startModel();
+    model.setOnlineEnabled(false);
+    expect(model.isOnline).toBe(false);
+    expect(model.onAsk('How is my career this year?')).toBe(true);
+    await settle();
+    expect(askAi.requests).toHaveLength(0);
+    model.setOnlineEnabled(true);
+    expect(model.isOnline).toBe(true);
+  });
+});
+
 describe('HttpAskAi', () => {
   const stream = (...chunks: string[]) =>
     new ReadableStream<Uint8Array>({

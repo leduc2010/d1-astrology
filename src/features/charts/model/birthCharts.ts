@@ -2,6 +2,17 @@ import { pillarsStrength, type ResolvedBirth } from '@/core/data';
 import { Gender, minutesOfDay } from '@/core/model';
 import {
   BRANCHES,
+  charaKarakas,
+  dashaAt,
+  Graha,
+  GRAHAS,
+  isVargottama,
+  julianDate,
+  topYogas,
+  upapadaSign,
+  Varga,
+  vargaChart,
+  vimshottari,
   cutBranches,
   decadePalace,
   decadeStartAge,
@@ -34,6 +45,7 @@ import {
   type PalaceView,
   type PillarColumn,
   type StarMark,
+  type VedicView,
   type ZiWeiView,
 } from './chartViews';
 
@@ -51,6 +63,27 @@ export function toCharts(birth: ResolvedBirth, today: CivilDate): BirthCharts {
     baZi: baZiView(birth, today),
     ziWei: ziWei ? ziWeiView(birth, ziWei, today) : null,
     natal: Object.freeze({ chart: birth.natal(), hasTime: profile.clock !== null, moonSigns: birth.moonSigns() }),
+    vedic: vedicView(birth, today),
+  });
+}
+
+/** Vargas shown on the Vedic page. */
+export const VEDIC_PAGE_VARGAS: readonly Varga[] = [Varga.D1, Varga.D9, Varga.D10];
+
+function vedicView(birth: ResolvedBirth, today: CivilDate): VedicView {
+  const chart = birth.vedic();
+  const moon = chart.grahas.get(Graha.MOON)!;
+  const dashas = vimshottari(moon.longitude, chart.jd);
+  return Object.freeze({
+    chart,
+    hasTime: birth.profile.clock !== null,
+    vargas: new Map(VEDIC_PAGE_VARGAS.map((v) => [v, vargaChart(chart, v)] as const)),
+    karakas: charaKarakas(chart),
+    upapada: upapadaSign(chart),
+    yogas: topYogas(chart),
+    dashas,
+    currentDasha: dashaAt(dashas, julianDate(today, 12)),
+    vargottama: GRAHAS.filter((g) => isVargottama(chart, g)),
   });
 }
 

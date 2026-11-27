@@ -181,9 +181,16 @@ export class AiModel {
     this.emit();
   }
 
-  /** True when this build answers online. */
+  /** Remote kill switch (`ai_online_enabled`): off answers from the offline readings instead. */
+  private onlineEnabled = true;
+
+  setOnlineEnabled(enabled: boolean): void {
+    this.onlineEnabled = enabled;
+  }
+
+  /** True when this build answers online and remote config allows it. */
   get isOnline(): boolean {
-    return this.deps.askAi != null;
+    return this.deps.askAi != null && this.onlineEnabled;
   }
 
   /**
@@ -215,7 +222,7 @@ export class AiModel {
       this.update((s) => ({ ...s, outOfQuestions: true }));
       return false;
     }
-    if (this.deps.askAi) {
+    if (this.deps.askAi && this.onlineEnabled) {
       if (!this.aiConsent) {
         // Kept in the composer until the owner agrees; nothing is sent or counted yet.
         this.update((s) => ({ ...s, pendingQuestion: question }));

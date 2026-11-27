@@ -1,4 +1,4 @@
-import { DEFAULT_SETTINGS, WeekStart, type UserSettings } from '../model';
+import { DEFAULT_SETTINGS, VedicChartStyle, WeekStart, type UserSettings } from '../model';
 import { PreferencesRepository, type ObservableRepository } from './state/repository';
 import { readBoolean, readString, writeBoolean, writeString } from './storage/codec';
 import type { KeyValueStore } from './storage/keyValueStore';
@@ -19,6 +19,8 @@ export interface SettingsRepository extends ObservableRepository<UserSettings> {
   setAiConsent(enabled: boolean): Promise<void>;
   /** The app language code, or null to follow the device. RN-only (Android uses per-app locales). */
   setLanguage(language: string | null): Promise<void>;
+  /** North or South Indian drawing of the Vedic chart. RN-only. */
+  setVedicChartStyle(style: VedicChartStyle): Promise<void>;
   /**
    * Forgets every setting, onboarding included. The app language is kept, as Android keeps it in
    * the system's per-app locale, which erasing the app's data does not touch.
@@ -40,9 +42,11 @@ const Keys = Object.freeze({
   SHOW_LUNAR: 'calendar_show_lunar',
   LANGUAGE: 'app_language',
   AI_CONSENT: 'consent_ai',
+  VEDIC_CHART_STYLE: 'vedic_chart_style',
 });
 
 const WEEK_STARTS: readonly WeekStart[] = [WeekStart.MONDAY, WeekStart.SUNDAY];
+const VEDIC_CHART_STYLES: readonly VedicChartStyle[] = [VedicChartStyle.NORTH, VedicChartStyle.SOUTH];
 
 class StoredSettingsRepository extends PreferencesRepository<UserSettings> implements SettingsRepository {
   setSoundEnabled(enabled: boolean): Promise<void> {
@@ -88,6 +92,10 @@ class StoredSettingsRepository extends PreferencesRepository<UserSettings> imple
     return this.edit((prefs) => writeString(prefs, Keys.WEEK_START, weekStart));
   }
 
+  setVedicChartStyle(style: VedicChartStyle): Promise<void> {
+    return this.edit((prefs) => writeString(prefs, Keys.VEDIC_CHART_STYLE, style));
+  }
+
   setLanguage(language: string | null): Promise<void> {
     return this.edit((prefs) => {
       if (language === null) prefs.delete(Keys.LANGUAGE);
@@ -106,6 +114,7 @@ class StoredSettingsRepository extends PreferencesRepository<UserSettings> imple
   protected decode(prefs: Prefs): UserSettings {
     const d = DEFAULT_SETTINGS;
     const weekStart = readString(prefs, Keys.WEEK_START);
+    const vedicStyle = readString(prefs, Keys.VEDIC_CHART_STYLE);
     return Object.freeze({
       soundEnabled: readBoolean(prefs, Keys.SOUND) ?? d.soundEnabled,
       reducedMotion: readBoolean(prefs, Keys.REDUCED_MOTION) ?? d.reducedMotion,
@@ -117,6 +126,7 @@ class StoredSettingsRepository extends PreferencesRepository<UserSettings> imple
       showLunarInCalendar: readBoolean(prefs, Keys.SHOW_LUNAR) ?? d.showLunarInCalendar,
       aiConsent: readBoolean(prefs, Keys.AI_CONSENT) ?? d.aiConsent,
       language: readString(prefs, Keys.LANGUAGE) ?? d.language,
+      vedicChartStyle: VEDIC_CHART_STYLES.find((s) => s === vedicStyle) ?? d.vedicChartStyle,
     });
   }
 

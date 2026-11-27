@@ -1,4 +1,7 @@
 export {
+  AD_IMPRESSION,
+  type AdImpressionEvent,
+  adImpressionEvent,
   type Analytics,
   type AnalyticsEvent,
   NoOpAnalytics,
@@ -15,6 +18,7 @@ export { DefaultRemoteSettings, type RemoteSettings, useRemoteValues } from './r
 export {
   type AdsConfig,
   adsConfig,
+  type AdsTiming,
   DEFAULT_REMOTE_VALUES,
   type RemoteSource,
   type RemoteValues,

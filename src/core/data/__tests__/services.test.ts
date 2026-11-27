@@ -3,6 +3,7 @@ import { FakeBilling, grantOnSuccess } from '../../testing/fakeBilling';
 import { Membership, PurchaseResult } from '../billing/billing';
 import { StubBilling } from '../billing/stubBilling';
 import { EraseStatus } from '../dataEraser';
+import { PlacementRewardedAds } from '../ads/appAds';
 import { createAppServices } from '../services';
 import { MemoryKeyValueStore } from '../storage/keyValueStore';
 
@@ -10,7 +11,9 @@ describe('createAppServices', () => {
   test('defaults to stubs and wires the eraser to the same stores', async () => {
     const services = createAppServices(new MemoryKeyValueStore());
     expect(services.billing).toBeInstanceOf(StubBilling);
-    await expect(services.rewardedAds.show()).resolves.toBe(true);
+    // The rewarded placement is real now: before consent (and with no SDK under Jest) it earns nothing.
+    expect(services.rewardedAds).toBeInstanceOf(PlacementRewardedAds);
+    await expect(services.rewardedAds.show()).resolves.toBe(false);
 
     await services.settings.setOnboardingCompleted(true);
     await services.eraser.eraseAll();

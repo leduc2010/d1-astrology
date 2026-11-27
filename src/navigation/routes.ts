@@ -21,6 +21,7 @@ export const Paths = {
   bazi: '/chart/bazi',
   ziwei: '/chart/ziwei',
   natal: '/chart/natal',
+  vedic: '/chart/vedic',
   readings: '/readings',
   reading: '/readings/[topic]',
   trio: '/readings/trio',
@@ -38,7 +39,7 @@ export const Paths = {
 export const TABS = ['today', 'calendar', 'charts', 'ai', 'me'] as const;
 export type Tab = (typeof TABS)[number];
 
-export type ChartKind = 'bazi' | 'ziwei' | 'natal';
+export type ChartKind = 'bazi' | 'ziwei' | 'natal' | 'vedic';
 
 /** One copy of each tab; Back from any tab returns to Today (handled by the tab layout). */
 export function navigateToTab(tab: Tab): void {

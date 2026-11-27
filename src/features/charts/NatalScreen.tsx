@@ -1,10 +1,9 @@
 import { useState } from 'react';
 
-import { Reveal, useResumedOnly } from '@/core/ui';
+import { Reveal, useAdBack } from '@/core/ui';
 import { OrtusColors as c, OrtusCard, OrtusText } from '@/designsystem';
 import type { Planet } from '@/engine';
 import { useT } from '@/i18n';
-import { goBack } from '@/navigation/routes';
 
 import { moonAndRising, sunHeadline } from './chartsText';
 import { ChartFootnote, ChartPage, type ReadyCharts } from './components/ChartFrame';
@@ -17,7 +16,7 @@ import { useChartsModel } from './model/useChartsModel';
 /** The natal chart route, wired to its own charts model. */
 export function NatalScreen() {
   const { state } = useChartsModel();
-  const back = useResumedOnly(goBack);
+  const back = useAdBack();
   return <NatalContent state={state} onBack={back} />;
 }
 

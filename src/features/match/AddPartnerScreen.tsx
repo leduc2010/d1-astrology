@@ -1,6 +1,7 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 
-import { OrtusScreen, Reveal, useResumedOnly } from '@/core/ui';
+import { AdPlacement } from '@/core/model';
+import { OrtusScreen, Reveal, useInterThen, useResumedOnly } from '@/core/ui';
 import {
   CalloutTone,
   OrtusCallout,
@@ -20,7 +21,10 @@ import { useAddPartnerModel, type AddPartnerActions } from './useAddPartnerModel
 export function AddPartnerScreen() {
   const { state, actions } = useAddPartnerModel();
   const onBack = useResumedOnly(goBack);
-  return <AddPartnerContent state={state} actions={actions} onSaved={navigateToSavedPartner} onBack={onBack} />;
+  // The new match result opens after the interstitial, when one is already loaded.
+  const interThen = useInterThen(AdPlacement.INTER_MATCH_RESULT);
+  const onSaved = useCallback((id: number) => interThen(() => navigateToSavedPartner(id)), [interThen]);
+  return <AddPartnerContent state={state} actions={actions} onSaved={onSaved} onBack={onBack} />;
 }
 
 export type AddPartnerContentProps = {
