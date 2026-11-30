@@ -155,6 +155,8 @@ export interface VedicView {
   readonly upapada: number | null;
   /** The few yogas worth reading (at most three). */
   readonly yogas: readonly YogaMatch[];
+  /** Every yoga and dosha found (the AI reading checks the doshas among them). */
+  readonly allYogas: readonly YogaMatch[];
   readonly dashas: readonly Mahadasha[];
   /** The mahadasha and antardasha running today. */
   readonly currentDasha: { readonly mahadasha: Mahadasha; readonly antardasha: DashaPeriod } | null;

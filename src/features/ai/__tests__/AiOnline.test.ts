@@ -1,6 +1,6 @@
 import { AskAiError, epochDayOf, HttpAskAi, type AskAi, type AskAiRequest } from '@/core/data';
 import { DEFAULT_ASK_LIMITS } from '@/core/model';
-import { Readings, readingCharts } from '@/core/reading';
+import { detailBody, Readings, readingCharts } from '@/core/reading';
 import { resolveBirth } from '@/core/data';
 import { currentUiText } from '@/core/ui';
 import { FakeAskUsageRepository, FakeProfileRepository, TestProfiles } from '@/core/testing';
@@ -110,6 +110,13 @@ describe('chart summary', () => {
     expect(text).not.toContain(String(date.year));
     expect(text).not.toContain(place.name);
     expect(text).not.toMatch(/\b12:00\b/);
+  });
+
+  it('sends chart data, not the written readings', () => {
+    expect(text).not.toMatch(/^Overall: /m);
+    expect(text).not.toMatch(/Systems agreeing/);
+    const reading = Readings.all(charts)[0]!;
+    for (const detail of reading.details) expect(text).not.toContain(detailBody(t, detail));
   });
 
   it('fits the proxy limit', () => {

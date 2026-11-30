@@ -8,12 +8,9 @@ import {
   type ZiWeiChart,
 } from '@/engine';
 import {
-  detailBody,
-  detailLabel,
   factLine,
   ReadingSystem,
   systemName,
-  topicHeadline,
   topicName,
   type ReadingCharts,
   type TopicReading,
@@ -30,8 +27,10 @@ import {
 } from '@/core/ui';
 
 /**
- * The chart summary Ask AI sends to the proxy: what the device already worked out, in the app
- * language so the model can quote names the owner sees on screen. It holds no name or birth place
+ * The chart summary Ask AI sends to the proxy: chart data only (placements and, per topic, the
+ * facts it rests on), never the app's written interpretations, so the model answers the question
+ * from the data instead of retelling a reading. In the app language so the model can quote names
+ * the owner sees on screen. It holds no name or birth place
  * and no literal date or clock time; tests check that. It is computed from the birth date and
  * time, so a determined reader could work them back out: the consent sheet says so.
  */
@@ -72,10 +71,9 @@ function palaces(t: UiText, ziWei: ZiWeiChart): string[] {
   });
 }
 
+/** A topic's chart facts (which star, pillar or planet speaks to it); no headline or written reading. */
 function topicSection(t: UiText, reading: TopicReading): string {
-  const lines = [`# ${topicName(t, reading.topic)}`, `Overall: ${topicHeadline(t, reading.topic, reading.tone)}`];
-  lines.push(`Systems agreeing: ${reading.agreement} of ${reading.available}`);
+  const lines = [`# ${topicName(t, reading.topic)}`];
   for (const fact of reading.facts) lines.push(`- ${systemName(t, fact.system)}: ${factLine(t, fact)}`);
-  for (const detail of reading.details) lines.push(`- ${detailLabel(t, detail)}: ${detailBody(t, detail)}`);
   return lines.join('\n');
 }

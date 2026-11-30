@@ -9,7 +9,15 @@ export {
   type AskAiFailure,
   type AskAiRequest,
   type AskAiTurn,
+  type VedicAi,
+  type VedicReadingKind,
+  type VedicReadingRequest,
 } from './ai/askAi';
+export {
+  createVedicReadingRepository,
+  MAX_VEDIC_READINGS,
+  type VedicReadingRepository,
+} from './vedicReadingRepository';
 export {
   ASK_USAGE_FILE,
   askUsage,

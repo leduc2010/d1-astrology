@@ -53,6 +53,10 @@ test('the system prompt names the answer language and keeps the content rules', 
   assert.match(prompt, /compatibility score or percentage/);
   assert.match(systemPrompt('xx'), /Answer in English/);
   assert.match(prompt, /never use Markdown/);
+  assert.match(prompt, /background context/);
+  assert.match(prompt, /do not recap or list/);
+  assert.match(prompt, /never more than 120 words unless the person asks/);
+  assert.doesNotMatch(prompt, /80 to 180 words/);
   assert.match(prompt, /"mình"/);
   assert.doesNotMatch(systemPrompt('en'), /"mình"/);
 });

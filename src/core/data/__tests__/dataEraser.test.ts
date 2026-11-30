@@ -16,6 +16,19 @@ const setup = async () => {
 };
 
 describe('DataEraser', () => {
+  test('clears the stores derived from birth data too, before the settings', async () => {
+    const { partners, profile, settings } = await setup();
+    const order: string[] = [];
+    const derived = { clear: async () => void order.push('vedic') };
+    const clearSettings = settings.clear.bind(settings);
+    settings.clear = async () => {
+      order.push('settings');
+      await clearSettings();
+    };
+    await new DataEraser(partners, profile, settings, [derived]).eraseAll();
+    expect(order).toEqual(['vedic', 'settings']);
+  });
+
   test('erases partners, profile and settings, then reports done', async () => {
     const { partners, profile, settings, eraser } = await setup();
     expect(eraser.status.current()).toBe(EraseStatus.Idle);

@@ -22,3 +22,8 @@ simple = { limit = 20, period = 60 }
 
 [observability]
 enabled = true
+
+# Run next to Google Cloud in the US. Left at the nearest data center, Vietnamese traffic lands in
+# Hong Kong, where the Gemini API refuses calls (400, user location not supported).
+[placement]
+region = "gcp:us-east4"

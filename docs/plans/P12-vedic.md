@@ -174,7 +174,7 @@ Dùng lại proxy `server/ai-proxy`.
 | P12.2 ✅ | Engine: bộ luật cách cục và dosha, chọn top 3, kèm test từng luật | 1–2 ngày |
 | P12.3 ✅ | UI: màn Vệ Đà, lá số Bắc/Nam Ấn (SVG), bảng hành tinh, Nakshatra, Dasha, thẻ dấu ấn, tấm thuật ngữ | 3–4 ngày |
 | P12.4 ✅ | Nội dung tĩnh tiếng Anh và tiếng Việt, rồi dịch 12 ngôn ngữ còn lại; chạy kiểm tra i18n | 2 ngày |
-| P12.5 | AI: endpoint `/v1/vedic` trên Worker kèm test, lưu kết quả, phân quyền Pro, quảng cáo, đo lường, cấu hình từ xa | 2–3 ngày |
+| P12.5 ✅ | AI: endpoint `/v1/vedic` trên Worker kèm test, lưu kết quả, phân quyền Pro, quảng cáo, đo lường, cấu hình từ xa | 2–3 ngày |
 | P12.6 | Thêm D7, D24; rà soát chéo bằng reviewer; chạy thử trên máy ảo; ghi lỗi còn lại vào BUGS.md | 1–2 ngày |
 
 ## Tham khảo

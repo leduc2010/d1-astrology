@@ -34,6 +34,22 @@ export interface AskAi {
   ask(request: AskAiRequest, onText: (chunk: string) => void, signal: AbortSignal): Promise<void>;
 }
 
+/** Which Vedic reading to write (see server/ai-proxy/src/vedic.ts). RN-only. */
+export type VedicReadingKind = 'overview' | 'love' | 'career' | 'karma' | 'nakshatra';
+
+export type VedicReadingRequest = {
+  readonly kind: VedicReadingKind;
+  readonly language: string;
+  /** Vedic chart facts as plain text (see features/charts/vedicChartFacts): no name, place, date or time. */
+  readonly chart: string;
+};
+
+/** The online Vedic reading seam: the same proxy, POST /v1/vedic. */
+export interface VedicAi {
+  /** Streams the reading to [onText]; rejects like [AskAi.ask]. */
+  readVedic(request: VedicReadingRequest, onText: (chunk: string) => void, signal: AbortSignal): Promise<void>;
+}
+
 type StreamingFetch = (
   url: string,
   init: { method: string; headers: Record<string, string>; body: string; signal: AbortSignal },
@@ -42,8 +58,8 @@ type StreamingFetch = (
 /** No byte from the proxy for this long (first byte or between chunks) counts as a failure. */
 export const ASK_AI_IDLE_MS = 30_000;
 
-/** Calls the proxy's POST /v1/ask and reads its plain-text stream. */
-export class HttpAskAi implements AskAi {
+/** Calls the proxy's POST /v1/ask (and /v1/vedic) and reads its plain-text stream. */
+export class HttpAskAi implements AskAi, VedicAi {
   constructor(
     private readonly baseUrl: string,
     private readonly appKey: string,
@@ -51,7 +67,15 @@ export class HttpAskAi implements AskAi {
     private readonly idleMs: number = ASK_AI_IDLE_MS,
   ) {}
 
-  async ask(request: AskAiRequest, onText: (chunk: string) => void, signal: AbortSignal): Promise<void> {
+  ask(request: AskAiRequest, onText: (chunk: string) => void, signal: AbortSignal): Promise<void> {
+    return this.post('/v1/ask', request, onText, signal);
+  }
+
+  readVedic(request: VedicReadingRequest, onText: (chunk: string) => void, signal: AbortSignal): Promise<void> {
+    return this.post('/v1/vedic', request, onText, signal);
+  }
+
+  private async post(path: string, body: object, onText: (chunk: string) => void, signal: AbortSignal): Promise<void> {
     // Our own controller: aborted by the caller's signal or by a stalled connection.
     const inner = new AbortController();
     const onAbort = () => inner.abort();
@@ -63,7 +87,7 @@ export class HttpAskAi implements AskAi {
     };
     arm();
     try {
-      await this.stream(request, onText, inner.signal, arm);
+      await this.stream(path, body, onText, inner.signal, arm);
     } catch (e) {
       if (signal.aborted) throw e;
       throw e instanceof AskAiError ? e : new AskAiError('failed');
@@ -74,15 +98,16 @@ export class HttpAskAi implements AskAi {
   }
 
   private async stream(
-    request: AskAiRequest,
+    path: string,
+    body: object,
     onText: (chunk: string) => void,
     signal: AbortSignal,
     onProgress: () => void,
   ): Promise<void> {
-    const response = await this.fetcher(`${this.baseUrl.replace(/\/$/, '')}/v1/ask`, {
+    const response = await this.fetcher(`${this.baseUrl.replace(/\/$/, '')}${path}`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-app-key': this.appKey },
-      body: JSON.stringify(request),
+      body: JSON.stringify(body),
       signal,
     });
     if (response.status === 429) throw new AskAiError('busy');
@@ -117,7 +142,7 @@ export class HttpAskAi implements AskAi {
  * The proxy from the build's EXPO_PUBLIC_AI_PROXY_URL (and optional EXPO_PUBLIC_AI_APP_KEY), or
  * null when the build has none: Ask AI then answers offline from the owner's readings.
  */
-export function askAiFromEnv(): AskAi | null {
+export function askAiFromEnv(): (AskAi & VedicAi) | null {
   const url = process.env.EXPO_PUBLIC_AI_PROXY_URL;
   if (!url) return null;
   return new HttpAskAi(url, process.env.EXPO_PUBLIC_AI_APP_KEY ?? '');

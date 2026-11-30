@@ -12,7 +12,7 @@ export const LIMITS = Object.freeze({
   contextChars: 16_000,
   historyTurns: 8,
   turnChars: 2_000,
-  /** Room for a 180-word answer in any of the 14 languages plus a little reasoning. */
+  /** Room for a 120-word answer (more when asked) in any of the 14 languages plus a little reasoning. */
   maxOutputTokens: 1_200,
 });
 
@@ -27,7 +27,7 @@ export type AskRequest = {
 
 export type ChatMessage = { readonly role: 'system' | 'user' | 'assistant'; readonly content: string };
 
-const LANGUAGE = /^[a-z]{2,3}(-[A-Z]{2})?$/;
+export const LANGUAGE = /^[a-z]{2,3}(-[A-Z]{2})?$/;
 
 /** The app's language codes and the name the model is told to answer in. */
 const LANGUAGE_NAMES: Readonly<Record<string, string>> = {
@@ -48,7 +48,7 @@ const LANGUAGE_NAMES: Readonly<Record<string, string>> = {
 };
 
 /** How the guide speaks, where the language has a choice the app already made. */
-const PRONOUNS: Readonly<Record<string, string>> = {
+export const PRONOUNS: Readonly<Record<string, string>> = {
   vi: 'In Vietnamese, call yourself "mình" and the person "bạn", never "tôi".',
 };
 
@@ -90,11 +90,16 @@ export function systemPrompt(language: string): string {
     '',
     `Answer in ${languageName(language)}, whatever language the question is in.`,
     '',
-    'Ground every answer in the chart facts below. Name the system and placement you draw on in plain words',
-    '(for example "your Life palace holds Ju Men"), and say so when the systems disagree. Do not invent placements',
-    'that are not in the facts. If the facts do not cover the question, say what the chart can and cannot speak to.',
+    'Answer the question itself, directly, in the first sentence. The chart facts are background context: use',
+    'them to shape the answer, but do not recap or list the person\'s placements, palaces, pillars or planets, and',
+    'do not repeat an analysis already given earlier in the conversation, unless the person asks for it (for',
+    'example "why?", "explain my chart", "which star?"). Mention at most one placement, in a few words, and only',
+    'when it is the reason for the answer. Do not invent placements that are not in the facts. If the facts do not',
+    'cover the question, say so in one sentence.',
     '',
-    'Style: warm, calm and concrete; 80 to 180 words; short paragraphs, or up to four lines starting with "• ".',
+    'Style: warm, calm and concrete. Match the length to the question: a simple question gets two to four',
+    'sentences; never more than 120 words unless the person asks for detail. No preamble, no restating the',
+    'question, no closing summary. Short paragraphs, or up to three lines starting with "• ".',
     'The app shows plain text: never use Markdown (no asterisks, no bold, no headings, no tables).',
     'Explain any traditional term in a few words the first time you use it.',
     ...(PRONOUNS[language] ? [PRONOUNS[language]] : []),

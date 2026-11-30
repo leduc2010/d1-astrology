@@ -39,6 +39,8 @@ export enum AdPlacement {
   AOA_RESUME = 'aoa_resume',
   /** Rewarded ad for an extra Ask AI question. */
   REWARD_CHAT = 'reward_chat',
+  /** Rewarded ad that unlocks a Vedic reading (partner, career or karma) for this chart. RN-only. */
+  REWARD_VEDIC = 'reward_vedic',
 }
 
 export const AD_PLACEMENTS: readonly AdPlacement[] = Object.values(AdPlacement);

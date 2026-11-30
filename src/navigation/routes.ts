@@ -22,6 +22,7 @@ export const Paths = {
   ziwei: '/chart/ziwei',
   natal: '/chart/natal',
   vedic: '/chart/vedic',
+  vedicReading: '/chart/vedic-reading/[kind]',
   readings: '/readings',
   reading: '/readings/[topic]',
   trio: '/readings/trio',
@@ -59,6 +60,11 @@ export function navigateToReadings(): void {
 }
 
 /** [topic] and [lens] are enum key names (e.g. "CAREER", "COMBINED"); the screen parses them. */
+/** One AI reading of the Vedic page. RN-only. */
+export function navigateToVedicReading(kind: string): void {
+  router.push({ pathname: Paths.vedicReading, params: { kind } });
+}
+
 export function navigateToReading(topic: string, lens: string): void {
   router.push({ pathname: Paths.reading, params: { topic, lens } });
 }

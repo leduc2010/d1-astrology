@@ -25,6 +25,8 @@ export class DataEraser {
     private readonly partnerRepository: PartnerRepository,
     private readonly profileRepository: ProfileRepository,
     private readonly settingsRepository: SettingsRepository,
+    /** Other stores derived from the owner's birth data (Vedic readings), cleared before the settings. */
+    private readonly derived: readonly { clear(): Promise<void> }[] = [],
   ) {}
 
   /**
@@ -44,6 +46,7 @@ export class DataEraser {
     try {
       await this.partnerRepository.clear();
       await this.profileRepository.clear();
+      for (const store of this.derived) await store.clear();
       await this.settingsRepository.clear();
       return EraseStatus.Done;
     } catch {

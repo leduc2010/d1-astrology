@@ -2,10 +2,12 @@
  * Ask AI proxy (Cloudflare Worker). Holds the model API key so it never ships in the app,
  * applies the house rules, rate-limits per client and streams the answer back as plain text.
  *
- * POST /v1/ask  { question, language, chart, history }  ->  200 text/plain (streamed)
+ * POST /v1/ask    { question, language, chart, history }  ->  200 text/plain (streamed)
+ * POST /v1/vedic  { kind, language, chart }               ->  200 text/plain (streamed)
  * Errors: 400 bad request, 401 wrong app key, 413 too large, 429 rate limited, 502 provider failed.
  */
-import { BadRequest, chatMessages, LIMITS, parseAskRequest } from './prompt.ts';
+import { BadRequest, chatMessages, LIMITS, parseAskRequest, type ChatMessage } from './prompt.ts';
+import { parseVedicRequest, VEDIC_LIMITS, vedicMessages } from './vedic.ts';
 import { sseToText } from './upstream.ts';
 
 /** Cloudflare's rate limiting binding (wrangler.toml `[[ratelimits]]`). */
@@ -26,7 +28,7 @@ export type Env = {
 
 const MAX_BODY_BYTES = 64_000;
 /** The whole provider call, stream included. */
-const PROVIDER_TIMEOUT_MS = 60_000;
+const PROVIDER_TIMEOUT_MS = 90_000;
 
 const plain = (status: number, text: string): Response =>
   new Response(text, { status, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
@@ -34,7 +36,8 @@ const plain = (status: number, text: string): Response =>
 export async function handle(request: Request, env: Env, fetcher: typeof fetch = fetch): Promise<Response> {
   const url = new URL(request.url);
   if (url.pathname === '/health') return plain(200, 'ok');
-  if (url.pathname !== '/v1/ask') return plain(404, 'not found');
+  const route = ROUTES[url.pathname];
+  if (!route) return plain(404, 'not found');
   if (request.method !== 'POST') return plain(405, 'method');
   if (env.APP_KEY && request.headers.get('x-app-key') !== env.APP_KEY) return plain(401, 'key');
 
@@ -44,9 +47,9 @@ export async function handle(request: Request, env: Env, fetcher: typeof fetch =
   if (Number(request.headers.get('content-length') ?? 0) > MAX_BODY_BYTES) return plain(413, 'too large');
   const raw = await request.text();
   if (new TextEncoder().encode(raw).byteLength > MAX_BODY_BYTES) return plain(413, 'too large');
-  let ask;
+  let call: Completion;
   try {
-    ask = parseAskRequest(JSON.parse(raw));
+    call = route(JSON.parse(raw));
   } catch (e) {
     return plain(400, e instanceof BadRequest ? e.message : 'json');
   }
@@ -58,10 +61,10 @@ export async function handle(request: Request, env: Env, fetcher: typeof fetch =
       headers: { 'content-type': 'application/json', authorization: `Bearer ${env.AI_API_KEY}` },
       body: JSON.stringify({
         model: env.AI_MODEL,
-        messages: chatMessages(ask),
+        messages: call.messages,
         stream: true,
         temperature: 0.7,
-        max_tokens: LIMITS.maxOutputTokens,
+        max_tokens: call.maxTokens,
         ...(env.AI_REASONING_EFFORT ? { reasoning_effort: env.AI_REASONING_EFFORT } : {}),
       }),
       signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS),
@@ -80,6 +83,15 @@ export async function handle(request: Request, env: Env, fetcher: typeof fetch =
     headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' },
   });
 }
+
+/** What a route asks the provider for. */
+type Completion = { readonly messages: ChatMessage[]; readonly maxTokens: number };
+
+/** Each POST route checks its body and builds its completion (throws [BadRequest]). */
+const ROUTES: Readonly<Record<string, (body: unknown) => Completion>> = {
+  '/v1/ask': (body) => ({ messages: chatMessages(parseAskRequest(body)), maxTokens: LIMITS.maxOutputTokens }),
+  '/v1/vedic': (body) => ({ messages: vedicMessages(parseVedicRequest(body)), maxTokens: VEDIC_LIMITS.maxOutputTokens }),
+};
 
 export default {
   fetch: (request: Request, env: Env): Promise<Response> => handle(request, env),

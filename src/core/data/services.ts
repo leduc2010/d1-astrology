@@ -4,7 +4,7 @@ import { AdPlacement } from '../model';
 import { createTelemetry, type Telemetry } from '../telemetry';
 import { createAppAds, PlacementRewardedAds, type AppAds } from './ads/appAds';
 import type { RewardedAds } from './ads/rewardedAds';
-import { askAiFromEnv, type AskAi } from './ai/askAi';
+import { askAiFromEnv, type AskAi, type VedicAi } from './ai/askAi';
 import { createAskUsageRepository, type AskUsageRepository } from './askUsageRepository';
 import type { Billing } from './billing/billing';
 import { StubBilling } from './billing/stubBilling';
@@ -12,6 +12,7 @@ import { DataEraser } from './dataEraser';
 import { createPartnerRepository, type PartnerRepository } from './partnerRepository';
 import { createProfileRepository, type ProfileRepository } from './profileRepository';
 import { createSettingsRepository, type SettingsRepository } from './settingsRepository';
+import { createVedicReadingRepository, type VedicReadingRepository } from './vedicReadingRepository';
 import { createAsyncStorageStore } from './storage/asyncStorageStore';
 import type { KeyValueStore } from './storage/keyValueStore';
 
@@ -30,6 +31,12 @@ export interface AppServices {
   readonly telemetry: Telemetry;
   /** The online Ask AI proxy, or null when the build has none (Ask AI answers offline). */
   readonly askAi: AskAi | null;
+  /** The same proxy's Vedic readings, or null without one. RN-only. */
+  readonly vedicAi: VedicAi | null;
+  /** Vedic readings kept on the device and the ones unlocked with an ad. RN-only. */
+  readonly vedicReadings: VedicReadingRepository;
+  /** Rewarded ad that unlocks a Vedic reading. RN-only. */
+  readonly vedicRewardedAds: RewardedAds;
 }
 
 /** Store-backed services can be swapped (a real store SDK, fakes in tests); repositories cannot. */
@@ -40,6 +47,9 @@ export interface ServiceOverrides {
   readonly telemetry?: Telemetry;
   /** null forces the offline answers. */
   readonly askAi?: AskAi | null;
+  /** null: no online Vedic readings. */
+  readonly vedicAi?: VedicAi | null;
+  readonly vedicRewardedAds?: RewardedAds;
 }
 
 /** Builds every service over one [store], AsyncStorage by default. Call once per app. */
@@ -51,6 +61,8 @@ export function createAppServices(
   const profile = createProfileRepository(store);
   const partners = createPartnerRepository(store);
   const ads = overrides.ads ?? createAppAds();
+  const proxy = askAiFromEnv();
+  const vedicReadings = createVedicReadingRepository(store);
   return Object.freeze({
     settings,
     profile,
@@ -59,9 +71,12 @@ export function createAppServices(
     billing: overrides.billing ?? new StubBilling(),
     ads,
     rewardedAds: overrides.rewardedAds ?? new PlacementRewardedAds(ads.manager, AdPlacement.REWARD_CHAT),
-    eraser: new DataEraser(partners, profile, settings),
+    eraser: new DataEraser(partners, profile, settings, [vedicReadings]),
     telemetry: overrides.telemetry ?? createTelemetry(),
-    askAi: overrides.askAi !== undefined ? overrides.askAi : askAiFromEnv(),
+    askAi: overrides.askAi !== undefined ? overrides.askAi : proxy,
+    vedicAi: overrides.vedicAi !== undefined ? overrides.vedicAi : proxy,
+    vedicReadings,
+    vedicRewardedAds: overrides.vedicRewardedAds ?? new PlacementRewardedAds(ads.manager, AdPlacement.REWARD_VEDIC),
   });
 }
 

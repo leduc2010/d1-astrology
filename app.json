@@ -57,7 +57,8 @@
           "hidden": true,
           "style": "light"
         }
-      ]
+      ],
+      "./plugins/withReleaseShrinking"
     ],
     "scheme": "ortusdestiny",
     "backgroundColor": "#0B0820",
