@@ -9,11 +9,16 @@ export {
   type AskAiFailure,
   type AskAiRequest,
   type AskAiTurn,
+  type MatchAi,
+  type MatchBond,
+  type MatchReadingKind,
+  type MatchReadingRequest,
   type VedicAi,
   type VedicReadingKind,
   type VedicReadingRequest,
 } from './ai/askAi';
 export {
+  createMatchReadingRepository,
   createVedicReadingRepository,
   MAX_VEDIC_READINGS,
   type VedicReadingRepository,

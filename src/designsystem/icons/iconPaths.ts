@@ -64,6 +64,10 @@ export const OrtusIconPaths = {
     paths: ['M12 15V4 M7.5 8.5L12 4l4.5 4.5', 'M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13'],
   },
   Plus: { paths: ['M12 5v14 M5 12h14'] },
+  /** RN-only: delete a saved person (match result header). */
+  Trash: {
+    paths: ['M4.5 7h15', 'M9.5 7V4.5h5V7', 'M6.5 7l.9 12a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4l.9-12', 'M10 11v5.5 M14 11v5.5'],
+  },
   Phone: {
     paths: ['M6 4h3l1.5 4.5-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A15 15 0 0 1 4 6a2 2 0 0 1 2-2Z'],
   },

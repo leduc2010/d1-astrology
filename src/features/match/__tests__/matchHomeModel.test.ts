@@ -2,14 +2,14 @@ import { Relationship } from '@/core/model';
 import { FakePartnerRepository, FakeProfileRepository } from '@/core/testing';
 
 import { matchHomeUiState, ownerLoadOf, partnerSummariesOf, type MatchHomeUiState } from '../matchHomeModel';
-import { OTHER, OUT_OF_RANGE, OWNER } from '../testing/matchTestData';
+import { OTHER, OUT_OF_RANGE, OWNER, TODAY } from '../testing/matchTestData';
 
 /** Recomputes the state from the fakes, as the Kotlin flows did on every change. */
 function home(profiles: FakeProfileRepository, partners: FakePartnerRepository) {
   let chosen: number | null = null;
   return {
     get state(): MatchHomeUiState {
-      return matchHomeUiState(ownerLoadOf(profiles.current()), partnerSummariesOf(partners.current()), chosen);
+      return matchHomeUiState(ownerLoadOf(profiles.current()), partnerSummariesOf(partners.current(), profiles.current(), TODAY), chosen);
     },
     onSelect(id: number) {
       chosen = id;

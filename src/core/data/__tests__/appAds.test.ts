@@ -73,6 +73,6 @@ describe('placements', () => {
       const prefix = { native: 'native_', rewarded: 'reward_', interstitial: 'inter_', app_open: 'aoa_' }[format];
       expect(placement.startsWith(prefix)).toBe(true);
     }
-    expect(AD_PLACEMENTS).toHaveLength(15);
+    expect(AD_PLACEMENTS).toHaveLength(17);
   });
 });

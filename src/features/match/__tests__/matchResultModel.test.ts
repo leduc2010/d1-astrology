@@ -8,14 +8,14 @@ import {
   partnerById,
   type MatchResultUiState,
 } from '../matchResultModel';
-import { OTHER, OUT_OF_RANGE, OWNER } from '../testing/matchTestData';
+import { OTHER, OUT_OF_RANGE, OWNER, TODAY } from '../testing/matchTestData';
 
 /** Recomputes the state from the fakes, as the Kotlin flows did on every change. */
 function result(profiles: FakeProfileRepository, partners: FakePartnerRepository, id: number) {
   let deleteFailed = false;
   return {
     get state(): MatchResultUiState {
-      const load = matchResultLoadOf(profiles.current(), partnerById(partners.current(), id));
+      const load = matchResultLoadOf(profiles.current(), partnerById(partners.current(), id), TODAY);
       return matchResultUiState(load, deleteFailed);
     },
     async onDelete() {
@@ -48,9 +48,9 @@ describe('MatchResultViewModel', () => {
 
     const state = result(profiles, partners, id).state;
     if (state.kind !== 'Ready') throw new Error(`expected Ready, got ${state.kind}`);
-    expect(state.report.first.name).toBe('Lan');
-    expect(state.report.second.name).toBe('Minh');
-    expect(state.report.axes.length).toBeGreaterThan(0);
+    expect(state.reading.first.name).toBe('Lan');
+    expect(state.reading.second.name).toBe('Minh');
+    expect(state.reading.dimensions.dimensions).toHaveLength(5);
   });
 
   test('an unknown id is gone', () => {

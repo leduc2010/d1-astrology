@@ -22,6 +22,8 @@ export enum AdPlacement {
   NATIVE_MEDIA_CALENDAR = 'native_media_calendar',
   NATIVE_MEDIA_CHARTS = 'native_media_charts',
   NATIVE_MEDIA_READINGS = 'native_media_readings',
+  /** Mid-page on the match result. RN-only (P13). */
+  NATIVE_MEDIA_MATCH = 'native_media_match',
   /** Collapsible natives floating at the bottom of the detail pages (one ad per page). */
   NATIVE_COLLAP_CHART = 'native_collap_chart',
   NATIVE_COLLAP_READING = 'native_collap_reading',
@@ -41,6 +43,8 @@ export enum AdPlacement {
   REWARD_CHAT = 'reward_chat',
   /** Rewarded ad that unlocks a Vedic reading (partner, career or karma) for this chart. RN-only. */
   REWARD_VEDIC = 'reward_vedic',
+  /** Rewarded ad that unlocks a match reading (love, conflict or future) for this pair. RN-only. */
+  REWARD_MATCH = 'reward_match',
 }
 
 export const AD_PLACEMENTS: readonly AdPlacement[] = Object.values(AdPlacement);
@@ -149,6 +153,8 @@ export enum Relationship {
   SPOUSE = 'SPOUSE',
   FRIEND = 'FRIEND',
   COLLEAGUE = 'COLLEAGUE',
+  /** RN-only (P13). */
+  FAMILY = 'FAMILY',
 }
 
 export const RELATIONSHIPS: readonly Relationship[] = [
@@ -156,6 +162,7 @@ export const RELATIONSHIPS: readonly Relationship[] = [
   Relationship.SPOUSE,
   Relationship.FRIEND,
   Relationship.COLLEAGUE,
+  Relationship.FAMILY,
 ];
 
 /**
@@ -221,6 +228,11 @@ export interface UserSettings {
    * proxy. RN-only: the Kotlin app has no online AI. Off until the owner agrees.
    */
   readonly aiConsent: boolean;
+  /**
+   * Match readings may also send a summary of the other person's chart (as "B", never their name or
+   * birth details). Asked on the first match reading; only counts together with [aiConsent]. RN-only.
+   */
+  readonly matchAiConsent: boolean;
   /** Chosen app language code; null follows the device. RN-only: Android keeps this in per-app locales. */
   readonly language: string | null;
   /** How the Vedic chart is drawn. RN-only. */
@@ -237,6 +249,7 @@ export const DEFAULT_SETTINGS: UserSettings = Object.freeze({
   weekStart: WeekStart.MONDAY,
   showLunarInCalendar: true,
   aiConsent: false,
+  matchAiConsent: false,
   language: null,
   vedicChartStyle: VedicChartStyle.NORTH,
 });

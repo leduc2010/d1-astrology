@@ -12,4 +12,6 @@ export const OrtusAlpha = {
   SPINNER_TRACK: 0.25,
   /** Fill behind status icons. */
   STATUS_FILL: 0.16,
+  /** Fill of the match radar's shape. RN-only. */
+  RADAR_FILL: 0.35,
 } as const;

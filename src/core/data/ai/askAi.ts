@@ -50,6 +50,26 @@ export interface VedicAi {
   readVedic(request: VedicReadingRequest, onText: (chunk: string) => void, signal: AbortSignal): Promise<void>;
 }
 
+/** Which match reading to write (see server/ai-proxy/src/match.ts). RN-only. */
+export type MatchReadingKind = 'portrait' | 'love' | 'conflict' | 'future';
+
+/** The bond as the proxy names it. */
+export type MatchBond = 'partner' | 'spouse' | 'friend' | 'colleague' | 'family';
+
+export type MatchReadingRequest = {
+  readonly kind: MatchReadingKind;
+  readonly language: string;
+  readonly relationship: MatchBond;
+  /** The pair's findings as plain text (see features/match/matchFacts): A and B, no names, places, dates or times. */
+  readonly facts: string;
+};
+
+/** The online match reading seam: the same proxy, POST /v1/match. */
+export interface MatchAi {
+  /** Streams the reading to [onText]; rejects like [AskAi.ask]. */
+  readMatch(request: MatchReadingRequest, onText: (chunk: string) => void, signal: AbortSignal): Promise<void>;
+}
+
 type StreamingFetch = (
   url: string,
   init: { method: string; headers: Record<string, string>; body: string; signal: AbortSignal },
@@ -58,8 +78,8 @@ type StreamingFetch = (
 /** No byte from the proxy for this long (first byte or between chunks) counts as a failure. */
 export const ASK_AI_IDLE_MS = 30_000;
 
-/** Calls the proxy's POST /v1/ask (and /v1/vedic) and reads its plain-text stream. */
-export class HttpAskAi implements AskAi, VedicAi {
+/** Calls the proxy's POST /v1/ask (and /v1/vedic, /v1/match) and reads its plain-text stream. */
+export class HttpAskAi implements AskAi, VedicAi, MatchAi {
   constructor(
     private readonly baseUrl: string,
     private readonly appKey: string,
@@ -73,6 +93,10 @@ export class HttpAskAi implements AskAi, VedicAi {
 
   readVedic(request: VedicReadingRequest, onText: (chunk: string) => void, signal: AbortSignal): Promise<void> {
     return this.post('/v1/vedic', request, onText, signal);
+  }
+
+  readMatch(request: MatchReadingRequest, onText: (chunk: string) => void, signal: AbortSignal): Promise<void> {
+    return this.post('/v1/match', request, onText, signal);
   }
 
   private async post(path: string, body: object, onText: (chunk: string) => void, signal: AbortSignal): Promise<void> {
@@ -142,7 +166,7 @@ export class HttpAskAi implements AskAi, VedicAi {
  * The proxy from the build's EXPO_PUBLIC_AI_PROXY_URL (and optional EXPO_PUBLIC_AI_APP_KEY), or
  * null when the build has none: Ask AI then answers offline from the owner's readings.
  */
-export function askAiFromEnv(): (AskAi & VedicAi) | null {
+export function askAiFromEnv(): (AskAi & VedicAi & MatchAi) | null {
   const url = process.env.EXPO_PUBLIC_AI_PROXY_URL;
   if (!url) return null;
   return new HttpAskAi(url, process.env.EXPO_PUBLIC_AI_APP_KEY ?? '');

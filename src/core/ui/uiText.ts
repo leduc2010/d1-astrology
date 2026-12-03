@@ -1,4 +1,4 @@
-import { type FormatArg, getAppLanguage, type Helpers, ta, tf, tp } from '../../i18n';
+import { type FormatArg, getAppLanguage, type Helpers, i18n, makeHelpers, ta, tf, tp } from '../../i18n';
 
 /**
  * What every text helper in core/ui and core/reading takes as its first argument: the i18n
@@ -10,6 +10,12 @@ export type UiText = Helpers & { readonly language: string };
 /** The global helpers in the current app language, for code outside a component. */
 export function currentUiText(): UiText {
   return { tf, tp, ta, language: getAppLanguage() };
+}
+
+/** Helpers fixed to [language] whatever the app speaks, e.g. English facts for the AI proxy. */
+export function uiTextIn(language: string): UiText {
+  const t = i18n.getFixedT(language);
+  return { ...makeHelpers((key, options) => t(key, options)), language };
 }
 
 /** Item `index` of a string array; empty if the locale's array is short. */

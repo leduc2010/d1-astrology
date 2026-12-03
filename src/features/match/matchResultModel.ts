@@ -1,7 +1,9 @@
 import { resolveBirth, type PartnerRepository } from '@/core/data';
 import type { BirthProfile, Partner } from '@/core/model';
+import type { CivilDate } from '@/engine';
 
-import { matchReportOf, type MatchReport } from './matchReport';
+import { matchPairKey } from './matchFacts';
+import { matchReadingOf, type MatchReading } from './matchReading';
 
 export type MatchResultUiState =
   | { readonly kind: 'Loading' }
@@ -14,14 +16,16 @@ export type MatchResultUiState =
   | {
       readonly kind: 'Ready';
       readonly partner: Partner;
-      readonly report: MatchReport;
+      readonly reading: MatchReading;
+      /** Opaque id of the pair's kept AI readings and unlocks. */
+      readonly pairKey: string;
       readonly deleteFailed: boolean;
     };
 
-/** The report part of S07-03, worked out once per pair (the delete notice is kept apart). */
+/** The reading part of S07-03, worked out once per pair (the delete notice is kept apart). */
 export type MatchResultLoad =
   | { readonly kind: 'Loading' | 'NoProfile' | 'Unavailable' | 'Gone' }
-  | { readonly kind: 'Ready'; readonly partner: Partner; readonly report: MatchReport };
+  | { readonly kind: 'Ready'; readonly partner: Partner; readonly reading: MatchReading; readonly pairKey: string };
 
 export const partnerById = (partners: readonly Partner[] | undefined, id: number): Partner | null | undefined =>
   partners === undefined ? undefined : (partners.find((it) => it.id === id) ?? null);
@@ -29,12 +33,15 @@ export const partnerById = (partners: readonly Partner[] | undefined, id: number
 export function matchResultLoadOf(
   owner: BirthProfile | null | undefined,
   other: Partner | null | undefined,
+  today: CivilDate,
 ): MatchResultLoad {
   if (owner === undefined || other === undefined) return { kind: 'Loading' };
   if (owner === null) return { kind: 'NoProfile' };
   if (other === null) return { kind: 'Gone' };
   try {
-    return Object.freeze({ kind: 'Ready', partner: other, report: matchReportOf(resolveBirth(owner), resolveBirth(other.profile)) });
+    const reading = matchReadingOf(resolveBirth(owner), resolveBirth(other.profile), other.relationship, today);
+    const pairKey = matchPairKey(owner, other.profile, other.relationship);
+    return Object.freeze({ kind: 'Ready', partner: other, reading, pairKey });
   } catch {
     return { kind: 'Unavailable' };
   }

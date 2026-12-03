@@ -17,6 +17,8 @@ export interface SettingsRepository extends ObservableRepository<UserSettings> {
   setShowLunarInCalendar(enabled: boolean): Promise<void>;
   /** Ask AI may send the question and a chart summary to the AI proxy. RN-only. */
   setAiConsent(enabled: boolean): Promise<void>;
+  /** Match readings may also send a summary of the other person's chart. RN-only (P13). */
+  setMatchAiConsent(enabled: boolean): Promise<void>;
   /** The app language code, or null to follow the device. RN-only (Android uses per-app locales). */
   setLanguage(language: string | null): Promise<void>;
   /** North or South Indian drawing of the Vedic chart. RN-only. */
@@ -42,6 +44,7 @@ const Keys = Object.freeze({
   SHOW_LUNAR: 'calendar_show_lunar',
   LANGUAGE: 'app_language',
   AI_CONSENT: 'consent_ai',
+  MATCH_AI_CONSENT: 'consent_ai_match',
   VEDIC_CHART_STYLE: 'vedic_chart_style',
 });
 
@@ -79,6 +82,10 @@ class StoredSettingsRepository extends PreferencesRepository<UserSettings> imple
 
   setAiConsent(enabled: boolean): Promise<void> {
     return this.setFlag(Keys.AI_CONSENT, enabled);
+  }
+
+  setMatchAiConsent(enabled: boolean): Promise<void> {
+    return this.setFlag(Keys.MATCH_AI_CONSENT, enabled);
   }
 
   setConsents(personalizedTips: boolean, analytics: boolean): Promise<void> {
@@ -125,6 +132,7 @@ class StoredSettingsRepository extends PreferencesRepository<UserSettings> imple
       weekStart: WEEK_STARTS.find((w) => w === weekStart) ?? d.weekStart,
       showLunarInCalendar: readBoolean(prefs, Keys.SHOW_LUNAR) ?? d.showLunarInCalendar,
       aiConsent: readBoolean(prefs, Keys.AI_CONSENT) ?? d.aiConsent,
+      matchAiConsent: readBoolean(prefs, Keys.MATCH_AI_CONSENT) ?? d.matchAiConsent,
       language: readString(prefs, Keys.LANGUAGE) ?? d.language,
       vedicChartStyle: VEDIC_CHART_STYLES.find((s) => s === vedicStyle) ?? d.vedicChartStyle,
     });

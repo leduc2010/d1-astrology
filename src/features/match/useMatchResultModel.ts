@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 
-import { usePartners, usePrimaryProfile, useServices } from '@/core/data';
+import { civilOfEpochDay, usePartners, usePrimaryProfile, useServices } from '@/core/data';
+import { todayEpochDay } from '@/core/model';
 
 import {
   deletePartner,
@@ -22,7 +23,7 @@ export function useMatchResultModel(partnerId: number): MatchResultModel {
   const partners = usePartners();
   const [deleteFailed, setDeleteFailed] = useState(false);
   const other = useMemo(() => partnerById(partners, partnerId), [partners, partnerId]);
-  const load = useMemo(() => matchResultLoadOf(profile, other), [profile, other]);
+  const load = useMemo(() => matchResultLoadOf(profile, other, civilOfEpochDay(todayEpochDay())), [profile, other]);
   const state = useMemo(() => matchResultUiState(load, deleteFailed), [load, deleteFailed]);
   const onDelete = useCallback(() => {
     setDeleteFailed(false);

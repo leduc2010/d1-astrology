@@ -89,6 +89,12 @@ export const OrtusSizes = {
   matchSeal: 66,
   matchHeart: 42,
   pairAvatar: 30,
+  /** P13 five-dimension radar (labels sit inside this box). */
+  matchRadar: 300,
+  matchRadarLabel: 92,
+  /** The radar and seals on the share picture, which must fit a sheet with its buttons. */
+  matchRadarSmall: 240,
+  matchShareSeal: 48,
 } as const;
 
 /** Glow blur radii and offsets in dp (mirrors Kotlin `OrtusGlow`). */

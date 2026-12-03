@@ -1,7 +1,18 @@
 import { OrtusScreen, Reveal, useAdOpen, useResumedOnly } from '@/core/ui';
-import { ButtonStyle, OrtusColors, OrtusIcons, OrtusText, OrtusTopBar, OrtusWideButton } from '@/designsystem';
+import {
+  ButtonStyle,
+  OrtusCard,
+  OrtusColors,
+  OrtusIcons,
+  OrtusListRow,
+  OrtusSpacing,
+  OrtusText,
+  OrtusTopBar,
+  OrtusWideButton,
+  RowTrailing,
+} from '@/designsystem';
 import { useT } from '@/i18n';
-import { goBack, navigateToAddPartner, navigateToMatchResult } from '@/navigation/routes';
+import { goBack, navigateToAddPartner, navigateToMatchResult, navigateToQuickMatch } from '@/navigation/routes';
 
 import { MatchNotice } from './MatchCommon';
 import { PairCards, SavedPairs } from './MatchHomeParts';
@@ -14,8 +25,10 @@ export function MatchHomeScreen() {
   const onOpenResult = useAdOpen(navigateToMatchResult);
   const onAddPartner = useResumedOnly(navigateToAddPartner);
   const onBack = useResumedOnly(goBack);
+  const onQuick = useResumedOnly(navigateToQuickMatch);
   return (
     <MatchHomeContent
+      onQuick={onQuick}
       state={model.state}
       onOpenResult={onOpenResult}
       onSelect={model.onSelect}
@@ -31,14 +44,17 @@ export type MatchHomeContentProps = {
   onSelect: (id: number) => void;
   onAddPartner: () => void;
   onBack: () => void;
+  /** Opens the quick age match (birth years only); hidden when absent. */
+  onQuick?: () => void;
 };
 
 /** S07-01: the owner and the person picked to compare with, then everyone added before. */
-export function MatchHomeContent({ state, onOpenResult, onSelect, onAddPartner, onBack }: MatchHomeContentProps) {
+export function MatchHomeContent({ state, onOpenResult, onSelect, onAddPartner, onBack, onQuick }: MatchHomeContentProps) {
   const { tf } = useT();
   return (
     <OrtusScreen header={<OrtusTopBar title={tf('match_title')} onBack={onBack} backAccessibilityLabel={tf('match_back')} />}>
       {state.kind === 'NoProfile' ? <MatchNotice isMissingProfile /> : null}
+      {onQuick && (state.kind === 'NoProfile' || state.kind === 'Unavailable') ? <QuickMatchEntry onPress={onQuick} /> : null}
       {state.kind === 'Unavailable' ? <MatchNotice isMissingProfile={false} /> : null}
       {state.kind === 'Ready' ? (
         <>
@@ -70,8 +86,29 @@ export function MatchHomeContent({ state, onOpenResult, onSelect, onAddPartner, 
               leadingIcon={OrtusIcons.Plus}
             />
           </Reveal>
+          {onQuick ? (
+            <Reveal index={5}>
+              <QuickMatchEntry onPress={onQuick} />
+            </Reveal>
+          ) : null}
         </>
       ) : null}
     </OrtusScreen>
+  );
+}
+
+/** The free door to the quick age match: birth years only, no profile needed. */
+function QuickMatchEntry({ onPress }: { onPress: () => void }) {
+  const { tf } = useT();
+  return (
+    <OrtusCard contentPadding={OrtusSpacing.xs}>
+      <OrtusListRow
+        title={tf('match_quick_title')}
+        subtitle={tf('match_quick_entry_subtitle')}
+        icon={OrtusIcons.Sparkle}
+        trailing={RowTrailing.Chevron}
+        onPress={onPress}
+      />
+    </OrtusCard>
   );
 }

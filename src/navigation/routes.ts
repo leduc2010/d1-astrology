@@ -29,6 +29,8 @@ export const Paths = {
   match: '/match',
   addPartner: '/match/add',
   matchResult: '/match/[id]',
+  matchReading: '/match/reading/[id]/[kind]',
+  quickMatch: '/match/quick',
   profiles: '/me/profiles',
   privacy: '/me/privacy',
   paywall: '/premium/paywall',
@@ -83,6 +85,16 @@ export function navigateToAddPartner(): void {
 
 export function navigateToMatchResult(partnerId: number): void {
   router.push({ pathname: Paths.matchResult, params: { id: String(partnerId) } });
+}
+
+/** The quick age match by birth year. RN-only (P13). */
+export function navigateToQuickMatch(): void {
+  router.push(Paths.quickMatch);
+}
+
+/** One AI reading of a pair. RN-only (P13). */
+export function navigateToMatchReading(partnerId: number, kind: string): void {
+  router.push({ pathname: Paths.matchReading, params: { id: String(partnerId), kind } });
 }
 
 /** After saving someone: the result replaces the add screen, so Back skips the finished form. */

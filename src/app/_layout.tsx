@@ -157,6 +157,7 @@ function AppRoot() {
     if (placements.has(AdPlacement.AOA_SPLASH)) void m.preloadAppOpen(AdPlacement.AOA_SPLASH);
     if (placements.has(AdPlacement.REWARD_CHAT)) void m.preloadReward(AdPlacement.REWARD_CHAT);
     if (placements.has(AdPlacement.REWARD_VEDIC)) void m.preloadReward(AdPlacement.REWARD_VEDIC);
+    if (placements.has(AdPlacement.REWARD_MATCH)) void m.preloadReward(AdPlacement.REWARD_MATCH);
   }, [ads, placements]);
   // Whether this launch is a return visit: decided once, before onboarding can change it.
   const [returning, setReturning] = useState<boolean | null>(null);

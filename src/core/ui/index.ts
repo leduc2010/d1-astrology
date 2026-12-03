@@ -18,7 +18,7 @@
  * `useReveal`, `useWidestText`, `useOpenLink`, `usePremiumOffered`, `useAdPlacements`.
  */
 
-export { capitalized, currentUiText, fillTemplate, itemOf, type UiText } from './uiText';
+export { capitalized, currentUiText, fillTemplate, itemOf, uiTextIn, type UiText } from './uiText';
 
 export * from './ganZhiText';
 export * from './almanacText';

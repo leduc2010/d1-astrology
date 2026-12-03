@@ -4,9 +4,11 @@
  *
  * POST /v1/ask    { question, language, chart, history }  ->  200 text/plain (streamed)
  * POST /v1/vedic  { kind, language, chart }               ->  200 text/plain (streamed)
+ * POST /v1/match  { kind, language, relationship, facts } ->  200 text/plain (streamed)
  * Errors: 400 bad request, 401 wrong app key, 413 too large, 429 rate limited, 502 provider failed.
  */
 import { BadRequest, chatMessages, LIMITS, parseAskRequest, type ChatMessage } from './prompt.ts';
+import { MATCH_LIMITS, matchMessages, parseMatchRequest } from './match.ts';
 import { parseVedicRequest, VEDIC_LIMITS, vedicMessages } from './vedic.ts';
 import { sseToText } from './upstream.ts';
 
@@ -91,6 +93,7 @@ type Completion = { readonly messages: ChatMessage[]; readonly maxTokens: number
 const ROUTES: Readonly<Record<string, (body: unknown) => Completion>> = {
   '/v1/ask': (body) => ({ messages: chatMessages(parseAskRequest(body)), maxTokens: LIMITS.maxOutputTokens }),
   '/v1/vedic': (body) => ({ messages: vedicMessages(parseVedicRequest(body)), maxTokens: VEDIC_LIMITS.maxOutputTokens }),
+  '/v1/match': (body) => ({ messages: matchMessages(parseMatchRequest(body)), maxTokens: MATCH_LIMITS.maxOutputTokens }),
 };
 
 export default {

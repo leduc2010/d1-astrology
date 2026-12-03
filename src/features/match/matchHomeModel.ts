@@ -1,6 +1,8 @@
-import { resolveBirth } from '@/core/data';
+import { resolveBirth, type ResolvedBirth } from '@/core/data';
 import type { BirthProfile, Partner } from '@/core/model';
-import type { StemBranch } from '@/engine';
+import type { CivilDate, Dimension, DimensionLevel, Element, StemBranch } from '@/engine';
+
+import { matchReadingOf } from './matchReading';
 
 /** The owner's card: lunar year and sun sign (S07-01 "Ất Hợi · Sư Tử"). */
 export interface OwnerSummary {
@@ -9,10 +11,21 @@ export interface OwnerSummary {
   readonly sunLongitude: number;
 }
 
-/** Someone added for matching; [lunarYear] is null when their date is outside the supported range. */
+/** The couple label and the strongest dimension, shown on the saved-pairs list (P13). */
+export interface PairHighlight {
+  readonly couple: readonly [Element, Element];
+  readonly dimension: Dimension;
+  readonly level: DimensionLevel;
+}
+
+/**
+ * Someone added for matching; [lunarYear] is null when their date is outside the supported range,
+ * [highlight] when either chart cannot be read (or there is no owner profile).
+ */
 export interface PartnerSummary {
   readonly partner: Partner;
   readonly lunarYear: StemBranch | null;
+  readonly highlight: PairHighlight | null;
 }
 
 export type MatchHomeUiState =
@@ -44,16 +57,42 @@ export function ownerLoadOf(profile: BirthProfile | null | undefined): OwnerLoad
   }
 }
 
-function lunarYearOf(profile: BirthProfile): StemBranch | null {
+function resolved(profile: BirthProfile): ResolvedBirth | null {
   try {
-    return resolveBirth(profile).lunarYearPillar;
+    return resolveBirth(profile);
   } catch {
     return null;
   }
 }
 
-export const partnerSummariesOf = (partners: readonly Partner[]): readonly PartnerSummary[] =>
-  Object.freeze(partners.map((partner) => Object.freeze({ partner, lunarYear: lunarYearOf(partner.profile) })));
+function highlightOf(owner: ResolvedBirth, other: ResolvedBirth, partner: Partner, today: CivilDate): PairHighlight | null {
+  try {
+    const reading = matchReadingOf(owner, other, partner.relationship, today);
+    const spoken = reading.dimensions.dimensions.filter((d) => d.available > 0);
+    const best = spoken.reduce<(typeof spoken)[number] | null>((top, d) => (top === null || d.score > top.score ? d : top), null);
+    return best ? Object.freeze({ couple: reading.couple, dimension: best.dimension, level: best.level }) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function partnerSummariesOf(
+  partners: readonly Partner[],
+  owner: BirthProfile | null | undefined,
+  today: CivilDate,
+): readonly PartnerSummary[] {
+  const self = owner ? resolved(owner) : null;
+  return Object.freeze(
+    partners.map((partner) => {
+      const other = resolved(partner.profile);
+      return Object.freeze({
+        partner,
+        lunarYear: other?.lunarYearPillar ?? null,
+        highlight: self && other ? highlightOf(self, other, partner, today) : null,
+      });
+    }),
+  );
+}
 
 /** S07-01's state from the owner, everyone added, and the person the owner last chose (if any). */
 export function matchHomeUiState(

@@ -1,7 +1,7 @@
 import { act, render, screen } from '@testing-library/react-native';
 import { Text } from 'react-native';
 
-import { AskAiError, createVedicReadingRepository, type VedicAi } from '@/core/data';
+import { AskAiError, createVedicReadingRepository, type VedicAi, type VedicReadingKind } from '@/core/data';
 import { MemoryKeyValueStore } from '@/core/data/storage/keyValueStore';
 import { Gender } from '@/core/model';
 import { TestProfiles } from '@/core/testing';
@@ -9,7 +9,7 @@ import { civilDate } from '@/engine';
 
 import { chartsOf } from '../model/chartsModel';
 import { vedicChartFacts, vedicChartId } from '../vedicChartFacts';
-import { readingBlocks, useVedicReading, vedicReadingKey, type ReadingState } from '../vedicReadings';
+import { readingBlocks, useVedicReading, vedicReadingKey, vedicUnlockKey, type ReadingState } from '../vedicReadings';
 
 const today = civilDate(2026, 11, 30);
 const vedicOf = (p = TestProfiles.owner) => chartsOf(p, today)!.vedic;
@@ -55,8 +55,16 @@ describe('readingBlocks', () => {
   });
 });
 
-function Probe({ ai, repo }: { ai: VedicAi | null; repo: ReturnType<typeof createVedicReadingRepository> }) {
-  const { state } = useVedicReading(ai, repo, 'overview', 'vi', 'chart1', 'facts');
+type ProbeProps = {
+  ai: VedicAi | null;
+  repo: ReturnType<typeof createVedicReadingRepository>;
+  kind?: VedicReadingKind;
+  consent?: boolean;
+  premium?: boolean;
+};
+
+function Probe({ ai, repo, kind = 'overview', consent = true, premium = false }: ProbeProps) {
+  const { state } = useVedicReading(ai, repo, kind, 'vi', 'chart1', 'facts', { consent, premium });
   return <Text testID="state">{JSON.stringify(state satisfies ReadingState)}</Text>;
 }
 
@@ -98,5 +106,27 @@ describe('useVedicReading', () => {
     await act(async () => {});
     expect(stateOf()).toEqual({ status: 'failed', busy: true });
     expect(await repo.reading(vedicReadingKey('chart1', 'overview', 'vi'))).toBeNull();
+  });
+
+  test('a link straight to a reading writes nothing without consent, or a paid one without its unlock', async () => {
+    const repo = createVedicReadingRepository(new MemoryKeyValueStore());
+    const readVedic = jest.fn(async () => undefined);
+    await render(<Probe ai={{ readVedic }} repo={repo} consent={false} />);
+    await act(async () => {});
+    expect(stateOf()).toEqual({ status: 'locked' });
+
+    await screen.rerender(<Probe ai={{ readVedic }} repo={repo} kind="love" />);
+    await act(async () => {});
+    expect(stateOf()).toEqual({ status: 'locked' });
+    expect(readVedic).not.toHaveBeenCalled();
+
+    // Premium, or the unlock an ad left behind, opens it.
+    await screen.rerender(<Probe ai={{ readVedic }} repo={repo} kind="love" premium />);
+    await act(async () => {});
+    expect(readVedic).toHaveBeenCalledTimes(1);
+    await repo.unlock(vedicUnlockKey('chart1', 'career'));
+    await screen.rerender(<Probe ai={{ readVedic }} repo={repo} kind="career" />);
+    await act(async () => {});
+    expect(readVedic).toHaveBeenCalledTimes(2);
   });
 });

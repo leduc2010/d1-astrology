@@ -56,6 +56,10 @@ export class FakeSettingsRepository extends FakeRepository<UserSettings> impleme
     return this.write({ aiConsent: enabled });
   }
 
+  setMatchAiConsent(enabled: boolean): Promise<void> {
+    return this.write({ matchAiConsent: enabled });
+  }
+
   setLanguage(language: string | null): Promise<void> {
     return this.write({ language });
   }

@@ -34,9 +34,9 @@ export const REMOTE_DEFAULTS: Readonly<Record<RemoteKey, string>> = Object.freez
   [RemoteKeys.ASK_PREMIUM_PER_DAY]: '30',
   [RemoteKeys.ADS_ENABLED]: 'true',
   [RemoteKeys.AD_ENABLE_PLACEMENT]:
-    '{"native_media_today":true,"native_media_calendar":true,"native_media_charts":true,"native_media_readings":true,' +
+    '{"native_media_today":true,"native_media_calendar":true,"native_media_charts":true,"native_media_readings":true,"native_media_match":true,' +
     '"native_collap_chart":true,"native_collap_reading":true,"native_collap_day":true,"native_collap_match":true,' +
-    '"inter_open":true,"inter_back":true,"inter_match_result":true,"aoa_splash":true,"aoa_resume":true,"reward_chat":true,"reward_vedic":true}',
+    '"inter_open":true,"inter_back":true,"inter_match_result":true,"aoa_splash":true,"aoa_resume":true,"reward_chat":true,"reward_vedic":true,"reward_match":true}',
   // Empty: no unit ID ships in the repo, so release builds load nothing until remote config has one.
   [RemoteKeys.AD_UNIT_ID_PLACEMENT]: '{}',
   // A little calmer than Leansoft's 15 s: full-screen ads only at natural breaks.

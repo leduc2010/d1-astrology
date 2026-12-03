@@ -8,6 +8,7 @@ import {
   stemBranchName,
   YearSeal,
   zodiacSignName,
+  type UiText,
 } from '@/core/ui';
 import {
   IconBox,
@@ -27,6 +28,8 @@ import {
 import { useT } from '@/i18n';
 
 import type { MatchHomeUiState, OwnerSummary, PartnerSummary } from './matchHomeModel';
+import { isRomantic } from './matchReading';
+import { coupleLabel, dimensionLevelName, dimensionName } from './matchText';
 
 type Ready = Extract<MatchHomeUiState, { kind: 'Ready' }>;
 
@@ -127,11 +130,7 @@ export function SavedPairs({ state, onOpenResult, onSelect }: SavedPairsProps) {
               <OrtusListRow
                 key={partner.id}
                 title={t.tf('match_pair_name', state.owner.name, partner.profile.name)}
-                subtitle={t.tf(
-                  'match_detail',
-                  relationshipName(t, partner.relationship),
-                  solarDateText(civilDateOfEpochDay(partner.addedOnEpochDay), t.language, 'medium'),
-                )}
+                subtitle={pairSubtitle(t, person)}
                 leading={<PairAvatars owner={state.owner} person={person} />}
                 showDivider={index < newestFirst.length - 1}
                 onPress={() => {
@@ -145,6 +144,20 @@ export function SavedPairs({ state, onOpenResult, onSelect }: SavedPairsProps) {
       )}
     </View>
   );
+}
+
+/** "Partner · Fire meets Water · Communication: Very harmonious", or the date added when unread. */
+function pairSubtitle(t: UiText, person: PartnerSummary): string {
+  const partner = person.partner;
+  const relationship = relationshipName(t, partner.relationship);
+  const h = person.highlight;
+  if (!h) return t.tf('match_detail', relationship, solarDateText(civilDateOfEpochDay(partner.addedOnEpochDay), t.language, 'medium'));
+  const strongest = t.tf(
+    'match_home_strongest',
+    dimensionName(t, h.dimension, isRomantic(partner.relationship)),
+    dimensionLevelName(t, h.level),
+  );
+  return t.tf('match_detail', t.tf('match_detail', relationship, coupleLabel(t, h.couple)), strongest);
 }
 
 /** Two small overlapping seals: the owner's year and the other person's. */

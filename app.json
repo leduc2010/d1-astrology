@@ -58,7 +58,8 @@
           "style": "light"
         }
       ],
-      "./plugins/withReleaseShrinking"
+      "./plugins/withReleaseShrinking",
+      "expo-sharing"
     ],
     "scheme": "ortusdestiny",
     "backgroundColor": "#0B0820",

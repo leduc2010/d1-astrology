@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 
-import { usePartners, usePrimaryProfile } from '@/core/data';
+import { civilOfEpochDay, usePartners, usePrimaryProfile } from '@/core/data';
+import { todayEpochDay } from '@/core/model';
 
 import { matchHomeUiState, ownerLoadOf, partnerSummariesOf, type MatchHomeUiState } from './matchHomeModel';
 
@@ -15,7 +16,10 @@ export function useMatchHomeModel(): MatchHomeModel {
   const partners = usePartners();
   const [chosenId, setChosenId] = useState<number | null>(null);
   const owner = useMemo(() => ownerLoadOf(profile), [profile]);
-  const people = useMemo(() => (partners === undefined ? undefined : partnerSummariesOf(partners)), [partners]);
+  const people = useMemo(
+    () => (partners === undefined ? undefined : partnerSummariesOf(partners, profile, civilOfEpochDay(todayEpochDay()))),
+    [partners, profile],
+  );
   const state = useMemo(() => matchHomeUiState(owner, people, chosenId), [owner, people, chosenId]);
   return { state, onSelect: setChosenId };
 }

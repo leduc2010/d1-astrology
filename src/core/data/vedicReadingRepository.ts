@@ -56,3 +56,10 @@ class StoredVedicReadingRepository implements VedicReadingRepository {
 export function createVedicReadingRepository(store: KeyValueStore): VedicReadingRepository {
   return new StoredVedicReadingRepository(new PreferencesFile(store, VEDIC_READINGS_FILE));
 }
+
+/** Namespace for the match readings store (P13; same shape, keys are a hash of the pair's findings). */
+export const MATCH_READINGS_FILE = 'match_readings';
+
+export function createMatchReadingRepository(store: KeyValueStore): VedicReadingRepository {
+  return new StoredVedicReadingRepository(new PreferencesFile(store, MATCH_READINGS_FILE));
+}

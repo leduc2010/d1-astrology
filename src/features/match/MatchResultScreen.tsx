@@ -1,27 +1,32 @@
 import { useIsFocused } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { StyleSheet } from 'react-native';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
+import { useServices, type MatchReadingKind } from '@/core/data';
 import { AdPlacement } from '@/core/model';
-import { CollapsibleNativeAd, OrtusScreen, Reveal, useResumedOnly } from '@/core/ui';
+import { CollapsibleNativeAd, OrtusScreen, PlacementNativeAd, Reveal, useResumedOnly } from '@/core/ui';
 import {
-  asCard,
   ButtonStyle,
   CalloutTone,
   Disclaimer,
   OrtusBottomSheet,
   OrtusCallout,
-  OrtusCardRow,
   OrtusColors,
-  OrtusLinkButton,
+  OrtusIcons,
+  OrtusIconButton,
   OrtusTopBar,
   OrtusWideButton,
 } from '@/designsystem';
 import { useT } from '@/i18n';
-import { goBack } from '@/navigation/routes';
+import { AiConsentSheet } from '@/features/ai/AiSheets';
+import { useReadingsOpener, type ReadingsOpener } from '@/features/ai/storedReadings';
+import { goBack, navigateToMatchReading } from '@/navigation/routes';
 
 import { MatchNotice } from './MatchCommon';
-import { AstroCard, BaZiCard, FolkCard, PointsCard, SealsHeader } from './MatchResultParts';
+import { matchReadingKeys, useMatchAiConsent } from './matchReadings';
+import { MatchReadingsCard } from './MatchReadingsCard';
+import { MatchShareSheet } from './MatchShareSheet';
+import { DimensionCards, MatchHero, StrengthsAndCares } from './MatchReadingParts';
+import { SystemCards, TimingCard } from './MatchSystemCards';
 import type { MatchResultUiState } from './matchResultModel';
 import { useMatchResultModel } from './useMatchResultModel';
 
@@ -45,84 +50,126 @@ export type MatchResultContentProps = {
   onBack: () => void;
 };
 
-/** S07-03: two charts read system by system — never added up into one score. */
+/** S07-03 (P13): two charts read through five systems, gathered into five dimensions — never one score. */
 export function MatchResultContent({ state, onDelete, onGone, onBack }: MatchResultContentProps) {
   const { tf } = useT();
+  // Delete sits in the header, where the collapsed ad at the bottom can never cover it.
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const isGone = state.kind === 'Gone';
   useEffect(() => {
     if (isGone) onGone();
   }, [isGone, onGone]);
   const title =
-    state.kind === 'Ready' ? tf('match_pair_name', state.report.first.name, state.report.second.name) : tf('match_title');
+    state.kind === 'Ready' ? tf('match_pair_name', state.reading.first.name, state.reading.second.name) : tf('match_title');
   return (
     <OrtusScreen
-      header={<OrtusTopBar title={title} onBack={onBack} backAccessibilityLabel={tf('match_back')} />}
+      header={
+        <OrtusTopBar
+          title={title}
+          onBack={onBack}
+          backAccessibilityLabel={tf('match_back')}
+          actions={
+            state.kind === 'Ready' ? (
+              <OrtusIconButton
+                icon={OrtusIcons.Trash}
+                accessibilityLabel={tf('match_delete')}
+                onPress={() => setConfirmDelete(true)}
+                tint={OrtusColors.textSecondary}
+              />
+            ) : null
+          }
+        />
+      }
       bottomOverlay={state.kind === 'Ready' ? <CollapsibleNativeAd placement={AdPlacement.NATIVE_COLLAP_MATCH} /> : null}
     >
       {state.kind === 'NoProfile' ? <MatchNotice isMissingProfile /> : null}
       {state.kind === 'Unavailable' ? <MatchNotice isMissingProfile={false} /> : null}
-      {state.kind === 'Ready' ? <ReadyContent state={state} onDelete={onDelete} /> : null}
+      {state.kind === 'Ready' ? <ReadyContent state={state} /> : null}
+      {state.kind === 'Ready' && confirmDelete ? (
+        <DeleteSheet name={state.partner.profile.name} onConfirm={onDelete} onDismiss={() => setConfirmDelete(false)} />
+      ) : null}
     </OrtusScreen>
   );
 }
 
 type Ready = Extract<MatchResultUiState, { kind: 'Ready' }>;
 
-function ReadyContent({ state, onDelete }: { state: Ready; onDelete: () => void }) {
+function ReadyContent({ state }: { state: Ready }) {
   const { tf } = useT();
-  const report = state.report;
-  const [confirmDelete, setConfirmDelete] = useState(false);
-  const c = OrtusColors;
+  const reading = state.reading;
+  const readings = useMatchReadingsOpener(state.partner.id, state.pairKey);
+  const [sharing, setSharing] = useState(false);
   return (
     <>
       <Reveal index={0}>
-        <SealsHeader report={report} />
+        <MatchHero reading={reading} />
       </Reveal>
       <Reveal index={1}>
-        <AstroCard report={report} />
+        <StrengthsAndCares reading={reading} />
       </Reveal>
       <Reveal index={2}>
-        <BaZiCard report={report} />
+        <MatchReadingsCard opener={readings} relationship={reading.relationship} />
       </Reveal>
+      <Reveal index={2}>
+        <DimensionCards reading={reading} />
+      </Reveal>
+      <PlacementNativeAd placement={AdPlacement.NATIVE_MEDIA_MATCH} />
       <Reveal index={3}>
-        <FolkCard report={report} />
+        <SystemCards reading={reading} />
       </Reveal>
       <Reveal index={4}>
-        <OrtusCardRow>
-          <PointsCard
-            label={tf('match_strengths')}
-            points={report.strengths}
-            empty={tf('match_strengths_empty')}
-            tone={asCard(c.auspicious, c.auspicious.content)}
-            report={report}
-          />
-          <PointsCard
-            label={tf('match_cares')}
-            points={report.cares}
-            empty={tf('match_cares_empty')}
-            tone={asCard(c.inauspicious, c.inauspicious.content)}
-            report={report}
-          />
-        </OrtusCardRow>
+        <TimingCard reading={reading} />
       </Reveal>
+      <OrtusWideButton
+        text={tf('match_share')}
+        onPress={() => setSharing(true)}
+        variant={ButtonStyle.Outline}
+        leadingIcon={OrtusIcons.Share}
+      />
       <Disclaimer text={tf('match_disclaimer')} />
       {state.deleteFailed ? <OrtusCallout text={tf('match_delete_failed')} tone={CalloutTone.Warning} /> : null}
-      <OrtusLinkButton
-        text={tf('match_delete')}
-        onPress={() => setConfirmDelete(true)}
-        color={c.textMuted}
-        style={styles.center}
-      />
-      {confirmDelete ? (
-        <DeleteSheet name={state.partner.profile.name} onConfirm={onDelete} onDismiss={() => setConfirmDelete(false)} />
+      {readings.consentFor !== null ? (
+        <AiConsentSheet
+          onAccept={readings.acceptConsent}
+          onDismiss={readings.dismissConsent}
+          title={tf('match_ai_consent_title')}
+          body={tf('match_ai_consent_body')}
+          accept={tf('match_ai_consent_accept')}
+        />
       ) : null}
+      {sharing ? <MatchShareSheet reading={reading} onDismiss={() => setSharing(false)} /> : null}
     </>
   );
 }
 
+/** The pair's AI readings: consent first, a rewarded ad for the paid ones, kept per pair. */
+function useMatchReadingsOpener(partnerId: number, pairKey: string): ReadingsOpener<MatchReadingKind> {
+  const t = useT();
+  const { matchAi, matchReadings, matchRewardedAds, settings } = useServices();
+  const granted = useMatchAiConsent();
+  const keys = useMemo(() => matchReadingKeys(pairKey, t.language), [pairKey, t.language]);
+  const navigate = useCallback((kind: MatchReadingKind) => navigateToMatchReading(partnerId, kind), [partnerId]);
+  return useReadingsOpener({
+    store: matchReadings,
+    keys,
+    online: matchAi !== null,
+    consent: {
+      granted,
+      grant: async () => {
+        await settings.setAiConsent(true);
+        await settings.setMatchAiConsent(true);
+      },
+    },
+    placement: AdPlacement.REWARD_MATCH,
+    showAd: () => matchRewardedAds.show(),
+    adFailedText: t.tf('vedic_reading_ad_failed'),
+    navigate,
+  });
+}
+
 type DeleteSheetProps = { name: string; onConfirm: () => void; onDismiss: () => void };
 
-function DeleteSheet({ name, onConfirm, onDismiss }: DeleteSheetProps) {
+export function DeleteSheet({ name, onConfirm, onDismiss }: DeleteSheetProps) {
   const { tf } = useT();
   return (
     <OrtusBottomSheet onDismiss={onDismiss} title={tf('match_delete_title', name)} subtitle={tf('match_delete_body')}>
@@ -142,6 +189,3 @@ function DeleteSheet({ name, onConfirm, onDismiss }: DeleteSheetProps) {
   );
 }
 
-const styles = StyleSheet.create({
-  center: { alignSelf: 'center' },
-});
