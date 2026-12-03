@@ -77,6 +77,8 @@ export const OrtusSizes = {
   radio: 20,
   radioDot: 8,
   chartArt: 64,
+  /** One of the eight characters on the Charts hub BaZi card, as an element-tinted dot. */
+  baZiArtDot: 11,
   palaceCellHeight: 116,
   luckCardWidth: 74,
   luckCardHeight: 80,

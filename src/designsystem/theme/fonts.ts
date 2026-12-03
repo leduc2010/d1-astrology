@@ -5,10 +5,15 @@ import { BeVietnamPro_700Bold } from '@expo-google-fonts/be-vietnam-pro/700Bold'
 import { CormorantGaramond_500Medium } from '@expo-google-fonts/cormorant-garamond/500Medium';
 import { CormorantGaramond_600SemiBold } from '@expo-google-fonts/cormorant-garamond/600SemiBold';
 import { CormorantGaramond_700Bold } from '@expo-google-fonts/cormorant-garamond/700Bold';
-import { NotoSerifTC_400Regular } from '@expo-google-fonts/noto-serif-tc/400Regular';
-import { NotoSerifTC_600SemiBold } from '@expo-google-fonts/noto-serif-tc/600SemiBold';
-import { NotoSerifTC_700Bold } from '@expo-google-fonts/noto-serif-tc/700Bold';
 import { useFonts } from 'expo-font';
+
+/**
+ * Noto Serif TC cut down to the Han glyphs the app draws (`assets/fonts/han-glyphs.json`: stems,
+ * branches, the Tử Vi title), about 9 KB per weight instead of 9.5 MB. Rebuild with
+ * `npm run fonts:han` after adding a glyph; anything outside the cut falls back to the system font.
+ */
+const NotoSerifTC_400Regular = require('../../../assets/fonts/NotoSerifTC-Han_400Regular.ttf');
+const NotoSerifTC_700Bold = require('../../../assets/fonts/NotoSerifTC-Han_700Bold.ttf');
 
 /**
  * Font family names, one per loaded weight (RN picks a cut by family name, not fontWeight).
@@ -23,7 +28,6 @@ export const OrtusFontFamily = {
   beVietnamSemiBold: 'BeVietnamPro_600SemiBold',
   beVietnamBold: 'BeVietnamPro_700Bold',
   notoSerifRegular: 'NotoSerifTC_400Regular',
-  notoSerifSemiBold: 'NotoSerifTC_600SemiBold',
   notoSerifBold: 'NotoSerifTC_700Bold',
 } as const;
 
@@ -36,7 +40,6 @@ const FONT_ASSETS = {
   [OrtusFontFamily.beVietnamSemiBold]: BeVietnamPro_600SemiBold,
   [OrtusFontFamily.beVietnamBold]: BeVietnamPro_700Bold,
   [OrtusFontFamily.notoSerifRegular]: NotoSerifTC_400Regular,
-  [OrtusFontFamily.notoSerifSemiBold]: NotoSerifTC_600SemiBold,
   [OrtusFontFamily.notoSerifBold]: NotoSerifTC_700Bold,
 };
 

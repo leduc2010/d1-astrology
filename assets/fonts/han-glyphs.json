@@ -1,0 +1,4 @@
+{
+  "comment": "Han glyphs kept in the cut Noto Serif TC: the ten stems, the twelve branches and the Tử Vi title. Run `npm run fonts:han` after a change.",
+  "glyphs": "甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥紫微斗數"
+}

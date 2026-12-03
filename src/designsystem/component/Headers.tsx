@@ -95,10 +95,13 @@ export function OrtusRootHeader({
   );
 }
 
+/** The first letter of a name, upper-cased, for monograms and seals ("" for an empty name). */
+export const initialOf = (name: string): string => Array.from(name.trim())[0]?.toUpperCase() ?? '';
+
 function Monogram({ text, onPress, accessibilityLabel }: { text: string; onPress?: () => void; accessibilityLabel?: string }) {
   const letter = (
     <OrtusText variant="monogram" color={c.accentLight}>
-      {Array.from(text)[0]?.toUpperCase() ?? ''}
+      {initialOf(text)}
     </OrtusText>
   );
   if (!onPress) {

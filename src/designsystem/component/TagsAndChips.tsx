@@ -51,21 +51,14 @@ export function tagToneColors(tone: TagTone): ToneColors {
 export type OrtusTagProps = {
   text: string;
   tone: TagTone;
-  /** Han character shown before the label (element tags). */
-  han?: string;
   style?: StyleProp<ViewStyle>;
 };
 
 /** C05 tag (h24, r7). */
-export function OrtusTag({ text, tone, han, style }: OrtusTagProps) {
+export function OrtusTag({ text, tone, style }: OrtusTagProps) {
   const colors = TAG_TONES[tone];
   return (
     <View style={[styles.tag, { backgroundColor: colors.container }, style]}>
-      {han ? (
-        <OrtusText variant="hanTag" color={colors.content}>
-          {han}
-        </OrtusText>
-      ) : null}
       <OrtusText variant="tag" color={colors.content} numberOfLines={1}>
         {text}
       </OrtusText>

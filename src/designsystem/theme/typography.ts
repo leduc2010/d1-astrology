@@ -35,6 +35,10 @@ export const OrtusTypography = {
   price: style(F.cormorantBold, 24, 28),
   headerTitle: style(F.cormorantSemiBold, 21, 26),
   monogram: style(F.cormorantBold, 18, 22),
+  /** A name's initial inside a person seal, by seal size (large, share card, small pair avatar). */
+  sealInitial: style(F.cormorantBold, 30, 34),
+  sealInitialMedium: style(F.cormorantBold, 22, 26),
+  sealInitialSmall: style(F.cormorantBold, 14, 16),
   subtitle: style(F.beVietnamSemiBold, 17, 24),
   title: style(F.beVietnamSemiBold, 15, 20),
   label: style(F.beVietnamSemiBold, 11, 14, 0.14),
@@ -67,7 +71,6 @@ export const OrtusTypography = {
   han: style(F.notoSerifBold, 28, 36),
   hanMedium: style(F.notoSerifBold, 20, 28),
   hanSmall: style(F.notoSerifRegular, 16, 22),
-  hanTag: style(F.notoSerifSemiBold, 12, 16),
   /** A planet glyph standing alone. */
   astroGlyph: style(F.beVietnamRegular, 18, 20),
   /** Tiny caps inside chart cells and star names. */

@@ -27,13 +27,14 @@ describe('reading text', () => {
     expect(toneSentence(t, Tone.DEEP)).toBe('Leans toward depth and intuition');
   });
 
-  it('labels a stem fact with its Han glyph and element', () => {
+  it('labels a stem fact with its name in the reader\'s language and its element, no Han glyph', () => {
     const fact = ReadingFacts.baZiStem(BaZiSignal.DAY_MASTER, JIA);
-    expect(factLabel(t, fact)).toBe(`Day master Jia ${stemHan(JIA)} (Wood)`);
+    expect(factLabel(t, fact)).toBe('Day master Jia (Wood)');
+    expect(factLabel(t, fact)).not.toContain(stemHan(JIA));
     expect(factLine(t, fact)).toContain('leans toward curiosity and openness');
   });
 
-  it('shows the glyph once where the name already is the glyph', () => {
+  it('a Chinese name is the glyph itself, shown once', () => {
     const han: UiText = { ...t, ta: (key) => (key === 'ganzhi_stems' ? [stemHan(JIA)] : t.ta(key)) };
     const label = factLabel(han, ReadingFacts.baZiStem(BaZiSignal.DAY_MASTER, JIA));
     expect(label.split(stemHan(JIA))).toHaveLength(2);

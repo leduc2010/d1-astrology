@@ -2,7 +2,7 @@ import { useRef, useState, type ComponentRef, type RefObject } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 
-import { YearSeal } from '@/core/ui';
+import { NameSeal } from '@/core/ui';
 import {
   ButtonStyle,
   OrtusBottomSheet,
@@ -80,13 +80,23 @@ function ShareCard({ reading, cardRef }: { reading: MatchReading; cardRef: RefOb
       </OrtusText>
       <View style={styles.pair}>
         <View style={styles.person}>
-          <YearSeal branch={reading.first.lunarYear.branch} size={OrtusSizes.matchShareSeal} />
+          <NameSeal
+            name={reading.first.name}
+            branch={reading.first.lunarYear.branch}
+            size={OrtusSizes.matchShareSeal}
+            variant="sealInitialMedium"
+          />
           <OrtusText variant="title" color={OrtusColors.textPrimary} numberOfLines={1}>
             {reading.first.name}
           </OrtusText>
         </View>
         <View style={styles.person}>
-          <YearSeal branch={reading.second.lunarYear.branch} size={OrtusSizes.matchShareSeal} />
+          <NameSeal
+            name={reading.second.name}
+            branch={reading.second.lunarYear.branch}
+            size={OrtusSizes.matchShareSeal}
+            variant="sealInitialMedium"
+          />
           <OrtusText variant="title" color={OrtusColors.textPrimary} numberOfLines={1}>
             {reading.second.name}
           </OrtusText>

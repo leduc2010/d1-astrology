@@ -5,7 +5,7 @@ import {
   patternDateText,
   solarDateText,
   stemBranchName,
-  YearSeal,
+  NameSeal,
   zodiacSignName,
   type UiText,
 } from "@/core/ui";
@@ -18,14 +18,14 @@ export type PersonSealProps = {
   variant?: OrtusTypeVariant;
 };
 
-/** The person's year seal, or a plain person icon when their date is outside the calendar range. */
-export function PersonSeal({ person, size, variant = "han" }: PersonSealProps) {
+/** The person's seal (their initial, tinted by their year), or a plain person icon when their date is outside the calendar range. */
+export function PersonSeal({ person, size, variant = "sealInitial" }: PersonSealProps) {
   const year = person.lunarYear;
   if (year === null)
     return (
       <IconBox icon={OrtusIcons.Me} style={{ width: size, height: size }} />
     );
-  return <YearSeal branch={year.branch} size={size} variant={variant} />;
+  return <NameSeal name={person.name} branch={year.branch} size={size} variant={variant} />;
 }
 
 const DETAIL_SEPARATOR = " · ";

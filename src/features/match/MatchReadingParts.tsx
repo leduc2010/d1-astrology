@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { stemBranchName, YearSeal } from '@/core/ui';
+import { NameSeal, stemBranchName } from '@/core/ui';
 import {
   asCard,
   insightSourceMarkColor,
@@ -77,7 +77,7 @@ function SealWithName({ side }: { side: PairSide }) {
   const t = useT();
   return (
     <View style={[styles.fill, styles.seal]}>
-      <YearSeal branch={side.lunarYear.branch} />
+      <NameSeal name={side.name} branch={side.lunarYear.branch} />
       <OrtusText variant="title" color={OrtusColors.textPrimary} style={styles.center} numberOfLines={1}>
         {side.name}
       </OrtusText>

@@ -35,7 +35,7 @@ import { ProfilesModel, type OtherPerson } from "./profilesModel";
 import { useScreenModel } from "@/core/ui";
 
 const RowSeal = ({ person }: { person: PersonSummary }) => (
-  <PersonSeal person={person} size={OrtusSizes.avatar} variant="hanTag" />
+  <PersonSeal person={person} size={OrtusSizes.avatar} variant="monogram" />
 );
 
 const otherSubtitle = (t: UiText, other: OtherPerson): string =>

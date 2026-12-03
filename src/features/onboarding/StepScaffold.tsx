@@ -80,26 +80,19 @@ export function ContinueButton({ onPress, enabled, text }: { onPress: () => void
   );
 }
 
-export type InfoRowProps = { label: string; value: string; detail?: string | null; han?: string | null };
+export type InfoRowProps = { label: string; value: string; detail?: string | null };
 
 /** Label beside a value, with an optional secondary line — the rows of the cross-check and review cards. */
-export function InfoRow({ label, value, detail, han }: InfoRowProps) {
+export function InfoRow({ label, value, detail }: InfoRowProps) {
   return (
     <View style={styles.infoRow}>
       <OrtusText variant="caption" color={c.textSecondary} style={styles.infoLabel}>
         {label}
       </OrtusText>
       <View style={styles.infoValue}>
-        <View style={styles.valueRow}>
-          <OrtusText variant="bodyMedium" color={c.textPrimary} style={styles.endText}>
-            {value}
-          </OrtusText>
-          {han != null && (
-            <OrtusText variant="hanSmall" color={c.hanGlyph}>
-              {han}
-            </OrtusText>
-          )}
-        </View>
+        <OrtusText variant="bodyMedium" color={c.textPrimary} style={styles.endText}>
+          {value}
+        </OrtusText>
         {detail != null && (
           <OrtusText variant="caption" color={c.textMuted} style={styles.endText}>
             {detail}
@@ -132,6 +125,5 @@ const styles = StyleSheet.create({
   infoRow: { flexDirection: 'row', gap: OrtusSpacing.md },
   infoLabel: { flex: 1 },
   infoValue: { flex: 2, alignItems: 'flex-end' },
-  valueRow: { flexDirection: 'row', alignItems: 'center', gap: OrtusSpacing.tight, flexShrink: 1 },
   endText: { textAlign: 'right', flexShrink: 1 },
 });

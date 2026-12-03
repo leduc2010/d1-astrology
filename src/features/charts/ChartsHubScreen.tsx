@@ -3,13 +3,11 @@ import { StyleSheet, View } from 'react-native';
 
 import { AdPlacement } from '@/core/model';
 import {
-  branchHan,
   elementColors,
   OrtusScreen,
   PlacementNativeAd,
   ReadingDisclaimer,
   Reveal,
-  stemHan,
   useAdOpen,
   useResumedOnly,
 } from '@/core/ui';
@@ -32,6 +30,7 @@ import { navigateToChart, navigateToMatch, navigateToReadings, type ChartKind } 
 
 import { balanceSummary, dayMasterText, moonAndRising, palaceHeadline, sunHeadline, ziWeiSummary } from './chartsText';
 import { VedicArt } from './components/VedicArt';
+import { ZiWeiArt } from './components/ZiWeiArt';
 import { vedicHeadline, vedicSummary } from './vedicText';
 import { NoProfileNotice, UnavailableNotice } from './components/ChartFrame';
 import { NatalArt } from './components/NatalArt';
@@ -101,9 +100,7 @@ function ZiWeiEntry({ charts, onOpen }: EntryProps) {
       subtitle={ziWei ? ziWeiSummary(t, ziWei) : t.tf('charts_needs_time_body')}
       onPress={ziWei ? onOpen : undefined}
     >
-      <OrtusText variant="hanMedium" color={c.accent}>
-        {t.tf('charts_ziwei_han_short')}
-      </OrtusText>
+      <ZiWeiArt />
     </ChartEntry>
   );
 }
@@ -175,31 +172,24 @@ function ExploreEntries({ onOpenReadings, onOpenMatch }: { onOpenReadings: () =>
   );
 }
 
-/** The eight characters in two rows (stems over branches), each tinted by its element. */
+/**
+ * The eight characters in two rows (stems over branches), each a dot tinted by its element; an
+ * unknown hour leaves its column as hollow dots. The card's texts name the chart.
+ */
 function EightCharacters({ columns }: { columns: readonly PillarColumn[] }) {
   return (
-    <View style={styles.characters}>
+    <View style={styles.characters} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       <View style={styles.characterRow}>
         {columns.map((col) => {
           const stem = col.pillar?.stem;
-          return (
-            <HanGlyph
-              key={col.kind}
-              han={stem === undefined ? null : stemHan(stem)}
-              color={stem === undefined ? null : elementColors(stemElement(stem)).content}
-            />
-          );
+          return <ElementDot key={col.kind} color={stem === undefined ? null : elementColors(stemElement(stem)).content} />;
         })}
       </View>
       <View style={styles.characterRow}>
         {columns.map((col) => {
           const branch = col.pillar?.branch;
           return (
-            <HanGlyph
-              key={col.kind}
-              han={branch === undefined ? null : branchHan(branch)}
-              color={branch === undefined ? null : elementColors(branchElement(branch)).content}
-            />
+            <ElementDot key={col.kind} color={branch === undefined ? null : elementColors(branchElement(branch)).content} />
           );
         })}
       </View>
@@ -207,13 +197,8 @@ function EightCharacters({ columns }: { columns: readonly PillarColumn[] }) {
   );
 }
 
-function HanGlyph({ han, color }: { han: string | null; color: string | null }) {
-  const { tf } = useT();
-  return (
-    <OrtusText variant="hanTag" color={color ?? c.textMuted}>
-      {han ?? tf('charts_unknown')}
-    </OrtusText>
-  );
+function ElementDot({ color }: { color: string | null }) {
+  return <View style={[styles.dot, color === null ? styles.dotUnknown : { backgroundColor: color }]} />;
 }
 
 type ChartEntryProps = {
@@ -247,8 +232,10 @@ function ChartEntry({ label, title, subtitle, onPress, children }: ChartEntryPro
 
 const styles = StyleSheet.create({
   explore: { gap: OrtusSpacing.cardGap },
-  characters: { gap: OrtusSpacing.hair },
-  characterRow: { flexDirection: 'row', gap: OrtusSpacing.hair },
+  characters: { gap: OrtusSpacing.xxs },
+  characterRow: { flexDirection: 'row', gap: OrtusSpacing.xxs },
+  dot: { width: OrtusSizes.baZiArtDot, height: OrtusSizes.baZiArtDot, ...OrtusShapes.pill },
+  dotUnknown: { borderWidth: OrtusStroke.hairline, borderColor: c.textMuted },
   entryRow: { flexDirection: 'row', alignItems: 'center', gap: OrtusSpacing.md },
   artBox: {
     width: OrtusSizes.chartArt,

@@ -3,7 +3,7 @@ import { branchElement, stemElement } from '../../engine';
 import type { ArrayKey } from '../../i18n';
 import { elementName } from '../ui/almanacText';
 import { mainStarName, palaceRoleName, planetName } from '../ui/chartText';
-import { animalName, branchHan, stemHan, stemName, zodiacSignNameOf } from '../ui/ganZhiText';
+import { animalName, stemName, zodiacSignNameOf } from '../ui/ganZhiText';
 import { capitalized, itemOf, type UiText } from '../ui/uiText';
 import type { ReadingFact } from './reading';
 import { type BaZiSignal, ReadingSystem, type Tone, Topic } from './readingEnums';
@@ -51,11 +51,7 @@ export const systemSource = (system: ReadingSystem): InsightSource => SOURCES[sy
 
 const signalName = (t: UiText, signal: BaZiSignal): string => itemOf(t.ta('reading_bazi_signals'), signal);
 
-/** A name followed by its Han glyph, once only where the name already is the glyph (Chinese). */
-const withHan = (t: UiText, name: string, han: string): string =>
-  name === han ? name : t.tf('reading_name_with_han', name, han);
-
-/** The chart detail behind a fact: "Life · Zi Wei – Tian Fu", "Day master Jia 甲 (Wood)", "Venus in Taurus". */
+/** The chart detail behind a fact: "Life · Zi Wei – Tian Fu", "Day master Jia (Wood)", "Venus in Taurus". */
 export function factLabel(t: UiText, fact: ReadingFact): string {
   const { tf } = t;
   switch (fact.kind) {
@@ -68,14 +64,14 @@ export function factLabel(t: UiText, fact: ReadingFact): string {
       return tf(
         'reading_fact_named',
         signalName(t, fact.signal),
-        withHan(t, stemName(t, fact.stem), stemHan(fact.stem)),
+        stemName(t, fact.stem),
         elementName(t, stemElement(fact.stem)),
       );
     case 'BaZiBranch':
       return tf(
         'reading_fact_named',
         signalName(t, fact.signal),
-        withHan(t, animalName(t, fact.branch), branchHan(fact.branch)),
+        animalName(t, fact.branch),
         elementName(t, branchElement(fact.branch)),
       );
     case 'BaZiElement':

@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
-import { BirthTimeWheels, branchHan, hourName, hourSpan, Reveal } from '@/core/ui';
+import { BirthTimeWheels, hourName, hourSpan, Reveal } from '@/core/ui';
 import {
   CalloutTone,
   OrtusAlpha,
@@ -56,7 +56,6 @@ export function TimeStep({ state, onHourChange, onMinuteChange, onUnknownChange,
           <OrtusTag
             text={t.tf('onboarding_review_pair', hourName(t, branch), hourSpan(t, branch))}
             tone={TagTone.Gold}
-            han={branchHan(branch)}
           />
         </View>
       )}

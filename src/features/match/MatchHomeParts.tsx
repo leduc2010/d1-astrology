@@ -6,7 +6,7 @@ import {
   relationshipName,
   solarDateText,
   stemBranchName,
-  YearSeal,
+  NameSeal,
   zodiacSignName,
   type UiText,
 } from '@/core/ui';
@@ -45,7 +45,7 @@ export function PairCards({ state, onAddPartner }: { state: Ready; onAddPartner:
         <PersonCard
           name={owner.name}
           detail={t.tf('match_detail', stemBranchName(t, owner.lunarYear), zodiacSignName(t, owner.sunLongitude))}
-          seal={<YearSeal branch={owner.lunarYear.branch} />}
+          seal={<NameSeal name={owner.name} branch={owner.lunarYear.branch} />}
         />
         {other === null ? (
           <PersonCard
@@ -62,7 +62,7 @@ export function PairCards({ state, onAddPartner }: { state: Ready; onAddPartner:
               year ? stemBranchName(t, year) : t.tf('match_partner_out_of_range'),
               relationshipName(t, other.partner.relationship),
             )}
-            seal={year ? <YearSeal branch={year.branch} /> : <IconBox icon={OrtusIcons.Me} style={styles.emptySeal} />}
+            seal={year ? <NameSeal name={other.partner.profile.name} branch={year.branch} /> : <IconBox icon={OrtusIcons.Me} style={styles.emptySeal} />}
           />
         )}
       </OrtusCardRow>
@@ -160,16 +160,17 @@ function pairSubtitle(t: UiText, person: PartnerSummary): string {
   return t.tf('match_detail', t.tf('match_detail', relationship, coupleLabel(t, h.couple)), strongest);
 }
 
-/** Two small overlapping seals: the owner's year and the other person's. */
+/** Two small overlapping seals: the owner and the other person. */
 function PairAvatars({ owner, person }: { owner: OwnerSummary; person: PartnerSummary }) {
   return (
     <View style={styles.avatars}>
-      <YearSeal branch={owner.lunarYear.branch} size={OrtusSizes.pairAvatar} variant="hanTag" />
+      <NameSeal name={owner.name} branch={owner.lunarYear.branch} size={OrtusSizes.pairAvatar} variant="sealInitialSmall" />
       {person.lunarYear ? (
-        <YearSeal
+        <NameSeal
+          name={person.partner.profile.name}
           branch={person.lunarYear.branch}
           size={OrtusSizes.pairAvatar}
-          variant="hanTag"
+          variant="sealInitialSmall"
           style={styles.secondAvatar}
         />
       ) : null}

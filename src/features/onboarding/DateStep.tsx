@@ -7,7 +7,6 @@ import {
   lunarDateText,
   Reveal,
   solarDateText,
-  stemBranchHan,
   stemBranchName,
 } from '@/core/ui';
 import {
@@ -115,11 +114,7 @@ function DateCheckCard({ check, mode }: { check: DateCheck; mode: CalendarMode }
       ) : (
         <InfoRow label={t.tf('onboarding_date_solar')} value={solarDateText(check.solar, t.language)} />
       )}
-      <InfoRow
-        label={t.tf('onboarding_date_day_pillar')}
-        value={stemBranchName(t, check.dayPillar)}
-        han={stemBranchHan(check.dayPillar)}
-      />
+      <InfoRow label={t.tf('onboarding_date_day_pillar')} value={stemBranchName(t, check.dayPillar)} />
     </OrtusCard>
   );
 }
