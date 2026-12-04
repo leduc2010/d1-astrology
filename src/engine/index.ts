@@ -1,5 +1,6 @@
 // Public surface of the pure TypeScript engine (no React, no I/O).
 export * from './almanac/almanac';
+export * from './almanac/dayPicking';
 export * from './almanac/direction';
 export * from './almanac/festival';
 export * from './almanac/moonPhase';
