@@ -82,9 +82,10 @@ export const STAR_TWINKLE_LOW = 0.15;
 
 /**
  * The splash stays at least this long, and until the app's start-up data is ready: long enough for
- * the tagline, loader, halo breathing and the first meteor to show (owner's choice, 2026-11-16).
+ * the tagline, loader, halo breathing and the first meteor to show (owner's choice, 2026-11-16),
+ * then 1.5 s more so the finished scene can be seen before it leaves (owner's choice, 2026-12-04).
  */
-export const SPLASH_MIN_MS = 3600;
+export const SPLASH_MIN_MS = 5100;
 
 /** The 390 × 844 frame the design file draws in; positions scale from it. */
 export const DESIGN_FRAME = { width: 390, height: 844 } as const;
