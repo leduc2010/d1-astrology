@@ -22,6 +22,7 @@ import {
   Reveal,
   PlacementNativeAd,
   useAdOpen,
+  useResumedOnly,
   stemBranchName,
 } from "@/core/ui";
 import {
@@ -31,6 +32,8 @@ import {
   OrtusButton,
   OrtusCard,
   OrtusColors as c,
+  OrtusIcons,
+  OrtusListRow,
   OrtusRootHeader,
   OrtusSizes,
   OrtusSpacing,
@@ -39,7 +42,7 @@ import {
 } from "@/designsystem";
 import { type CivilDate, lunarDate, yearPillar } from "@/engine";
 import { useT } from "@/i18n";
-import { navigateToDay } from "@/navigation/routes";
+import { navigateToDay, navigateToGoodDays } from "@/navigation/routes";
 import { GRID_WEEKS, MonthIndex } from "./calendarMonth";
 import type { CalendarUiState } from "./calendarModel";
 import { monthTitle } from "./dateText";
@@ -65,25 +68,31 @@ const PAGER_WINDOW = 3;
 export function CalendarScreen() {
   const { state, onMonthShown } = useCalendarModel();
   const openDay = useAdOpen(navigateToDay);
+  const openGoodDays = useResumedOnly(() => navigateToGoodDays());
   return (
     <CalendarContent
       state={state}
       onMonthShown={onMonthShown}
       onOpenDay={openDay}
+      onOpenGoodDays={openGoodDays}
     />
   );
 }
+
 
 export type CalendarContentProps = {
   state: CalendarUiState;
   onMonthShown: (index: number) => void;
   onOpenDay: (date: CivilDate) => void;
+  /** The good-day picker (P14); the row is left out without it. */
+  onOpenGoodDays?: () => void;
 };
 
 export function CalendarContent({
   state,
   onMonthShown,
   onOpenDay,
+  onOpenGoodDays,
 }: CalendarContentProps) {
   const t = useT();
   const reduced = useReducedMotion();
@@ -206,10 +215,22 @@ export function CalendarContent({
       <Reveal index={1}>
         <Legend showLunar={state.showLunar} />
       </Reveal>
-      <Reveal index={2}>
+      {onOpenGoodDays ? (
+        <Reveal index={2}>
+          <OrtusCard contentPadding={OrtusSpacing.none}>
+            <OrtusListRow
+              title={t.tf("good_days_title")}
+              subtitle={t.tf("good_days_entry_hint")}
+              icon={OrtusIcons.CalendarCheck}
+              onPress={onOpenGoodDays}
+            />
+          </OrtusCard>
+        </Reveal>
+      ) : null}
+      <Reveal index={3}>
         <PlacementNativeAd placement={AdPlacement.NATIVE_MEDIA_CALENDAR} />
       </Reveal>
-      <Reveal index={3}>
+      <Reveal index={4}>
         <UpcomingList days={state.upcoming} onOpenDay={onOpenDay} />
       </Reveal>
     </OrtusScreen>

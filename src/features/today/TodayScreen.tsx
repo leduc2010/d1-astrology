@@ -9,6 +9,7 @@ import {
   ReadingDisclaimer,
   Reveal,
   useAdOpen,
+  useResumedOnly,
 } from "@/core/ui";
 import {
   OrtusCard,
@@ -20,7 +21,7 @@ import {
 } from "@/designsystem";
 import type { CivilDate } from "@/engine";
 import { useT } from "@/i18n";
-import { navigateToDay, navigateToTab } from "@/navigation/routes";
+import { navigateToDay, navigateToGoodDays, navigateToTab } from "@/navigation/routes";
 import { DayCard } from "./DayCard";
 import { PersonalGrid, PersonalMessage } from "./PersonalCards";
 import type { TodayUiState } from "./todayModel";
@@ -34,12 +35,14 @@ const openCharts = () => navigateToTab("charts");
 export function TodayScreen() {
   const state = useTodayModel();
   const openDay = useAdOpen(navigateToDay);
+  const openGoodDays = useResumedOnly(() => navigateToGoodDays());
   return (
     <TodayContent
       state={state}
       onOpenCalendar={openCalendar}
       onOpenDay={openDay}
       onOpenCharts={openCharts}
+      onOpenGoodDays={openGoodDays}
     />
   );
 }
@@ -49,6 +52,8 @@ export type TodayContentProps = {
   onOpenCalendar: () => void;
   onOpenDay: (date: CivilDate) => void;
   onOpenCharts: () => void;
+  /** The good-day picker (P14); the row is left out without it. */
+  onOpenGoodDays?: () => void;
 };
 
 export function TodayContent({
@@ -56,6 +61,7 @@ export function TodayContent({
   onOpenCalendar,
   onOpenDay,
   onOpenCharts,
+  onOpenGoodDays,
 }: TodayContentProps) {
   const t = useT();
   const [showYear, setShowYear] = useState(false);
@@ -105,7 +111,7 @@ export function TodayContent({
         <PlacementNativeAd placement={AdPlacement.NATIVE_MEDIA_TODAY} />
       )}
       <Reveal index={4}>
-        <TodayLinks onOpenDay={openDay} onOpenCharts={onOpenCharts} />
+        <TodayLinks onOpenDay={openDay} onOpenCharts={onOpenCharts} onOpenGoodDays={onOpenGoodDays} />
       </Reveal>
       <Reveal index={5}>
         <ReadingDisclaimer />
@@ -120,10 +126,12 @@ export function TodayContent({
 function TodayLinks({
   onOpenDay,
   onOpenCharts,
+  onOpenGoodDays,
   style,
 }: {
   onOpenDay: () => void;
   onOpenCharts: () => void;
+  onOpenGoodDays?: () => void;
   style?: StyleProp<ViewStyle>;
 }) {
   const t = useT();
@@ -140,8 +148,17 @@ function TodayLinks({
         title={t.tf("today_link_chart")}
         subtitle={t.tf("today_link_chart_hint")}
         icon={OrtusIcons.Chart}
+        showDivider={onOpenGoodDays !== undefined}
         onPress={onOpenCharts}
       />
+      {onOpenGoodDays ? (
+        <OrtusListRow
+          title={t.tf("good_days_title")}
+          subtitle={t.tf("good_days_entry_hint")}
+          icon={OrtusIcons.CalendarCheck}
+          onPress={onOpenGoodDays}
+        />
+      ) : null}
     </OrtusCard>
   );
 }

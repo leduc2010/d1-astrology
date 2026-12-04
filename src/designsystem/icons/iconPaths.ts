@@ -45,6 +45,14 @@ export const OrtusIconPaths = {
   ChevronDown: { paths: ['M5.5 9.5l6.5 6.5l6.5-6.5'] },
   Close: { paths: ['M6.5 6.5l11 11 M17.5 6.5l-11 11'] },
   Check: { paths: ['M5 12.5l4.5 4.5L19 7.5'] },
+  /** RN-only (P14): the good-day picker. */
+  CalendarCheck: {
+    paths: [
+      'M5.5 5h13a2.5 2.5 0 0 1 2.5 2.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-11A2.5 2.5 0 0 1 5.5 5Z',
+      'M3 10h18 M8 3v4 M16 3v4',
+      'M8.8 15.2l2.2 2.2l4.2-4.4',
+    ],
+  },
   Info: { paths: [CIRCLE_9, 'M12 11v5.5 M12 7.6v.4'] },
   Warning: { paths: ['M12 3.8l9 15.7H3Z', 'M12 10v4.2 M12 16.8v.3'] },
   Bell: { paths: ['M6.5 16v-5a5.5 5.5 0 0 1 11 0v5l1.5 2h-14Z', 'M10 21h4'] },

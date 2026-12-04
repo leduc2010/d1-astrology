@@ -18,6 +18,7 @@ export const Paths = {
   onboarding: '/onboarding',
   editBirth: '/edit-birth',
   day: '/day/[date]',
+  goodDays: '/good-days',
   bazi: '/chart/bazi',
   ziwei: '/chart/ziwei',
   natal: '/chart/natal',
@@ -51,6 +52,17 @@ export function navigateToTab(tab: Tab): void {
 
 export function navigateToDay(date: CivilDate): void {
   router.push({ pathname: Paths.day, params: { date: isoDate(date) } });
+}
+
+/** A day page read for one undertaking ([purpose] key) and the people with keys [people] (P14). */
+export function navigateToDayFor(date: CivilDate, purpose: string, people: readonly string[]): void {
+  router.push({ pathname: Paths.day, params: { date: isoDate(date), purpose, people: people.join(',') } });
+}
+
+/** The good-day picker, opened on [purpose] (a purpose key) and [people] (person keys) when given (P14). */
+export function navigateToGoodDays(purpose?: string, people?: readonly string[]): void {
+  const params = { ...(purpose ? { purpose } : {}), ...(people && people.length > 0 ? { people: people.join(',') } : {}) };
+  router.push(Object.keys(params).length > 0 ? { pathname: Paths.goodDays, params } : Paths.goodDays);
 }
 
 export function navigateToChart(kind: ChartKind): void {

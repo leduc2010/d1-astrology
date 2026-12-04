@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import Animated, { FadeIn } from "react-native-reanimated";
 
@@ -15,6 +16,7 @@ import {
   Reveal,
   CollapsibleNativeAd,
   useAdBack,
+  useResumedOnly,
   visibleFestivals,
   weekdayText,
 } from "@/core/ui";
@@ -33,24 +35,50 @@ import {
 } from "@/designsystem";
 import { type CivilDate, isoDate } from "@/engine";
 import { useT } from "@/i18n";
+import { goBack, navigateToGoodDays } from "@/navigation/routes";
 import type { DayUiState } from "./dayModel";
+import { DayPurposeCard } from "./DayPurposeCard";
+import { purposeOfKey } from "./goodDaysModel";
 import { ClashCard, DayAdvice, DayFacts, PillarRow } from "./DaySections";
 import { useDayModel } from "./useDayModel";
 
-/** One day in full, opened from Today or the calendar; [start] null opens today. */
-export function DayScreen({ start }: { start: CivilDate | null }) {
+export type DayScreenProps = {
+  /** null opens today. */
+  start: CivilDate | null;
+  /** A purpose key and person keys ("owner,5") when opened from the good-day picker (P14). */
+  purpose?: string;
+  people?: string;
+};
+
+/** One day in full, opened from Today, the calendar or the good-day picker. */
+export function DayScreen({ start, purpose, people }: DayScreenProps) {
   const { state, onShift } = useDayModel(start);
   const back = useAdBack();
-  return <DayContent state={state} onShift={onShift} onBack={back} />;
+  // Opened from the picker for the same undertaking and people: go back to it rather than stack another.
+  const findDays = useResumedOnly((key: string, keys: readonly string[]) => {
+    if (purpose === key && people === keys.join(",")) goBack();
+    else navigateToGoodDays(key, keys);
+  });
+  const card = (
+    <DayPurposeCard
+      day={state.day}
+      initialPurpose={purposeOfKey(purpose)}
+      peopleKeys={people}
+      onFindDays={findDays}
+    />
+  );
+  return <DayContent state={state} onShift={onShift} onBack={back} purposeCard={card} />;
 }
 
 export type DayContentProps = {
   state: DayUiState;
   onShift: (days: number) => void;
   onBack: () => void;
+  /** "This day for…" (P14), wired by [DayScreen]. */
+  purposeCard?: ReactNode;
 };
 
-export function DayContent({ state, onShift, onBack }: DayContentProps) {
+export function DayContent({ state, onShift, onBack, purposeCard }: DayContentProps) {
   const t = useT();
   return (
     <OrtusScreen
@@ -77,6 +105,7 @@ export function DayContent({ state, onShift, onBack }: DayContentProps) {
           />
         </OrtusCard>
       </Reveal>
+      {purposeCard ? <Reveal index={3}>{purposeCard}</Reveal> : null}
       <Reveal index={4}>
         <DayFacts state={state} />
       </Reveal>
