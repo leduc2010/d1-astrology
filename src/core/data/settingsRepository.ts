@@ -23,6 +23,8 @@ export interface SettingsRepository extends ObservableRepository<UserSettings> {
   setLanguage(language: string | null): Promise<void>;
   /** North or South Indian drawing of the Vedic chart. RN-only. */
   setVedicChartStyle(style: VedicChartStyle): Promise<void>;
+  /** The morning lucky cake notification. RN-only. */
+  setLuckyCakeEnabled(enabled: boolean): Promise<void>;
   /**
    * Forgets every setting, onboarding included. The app language is kept, as Android keeps it in
    * the system's per-app locale, which erasing the app's data does not touch.
@@ -46,6 +48,7 @@ const Keys = Object.freeze({
   AI_CONSENT: 'consent_ai',
   MATCH_AI_CONSENT: 'consent_ai_match',
   VEDIC_CHART_STYLE: 'vedic_chart_style',
+  LUCKY_CAKE: 'lucky_cake_enabled',
 });
 
 const WEEK_STARTS: readonly WeekStart[] = [WeekStart.MONDAY, WeekStart.SUNDAY];
@@ -86,6 +89,10 @@ class StoredSettingsRepository extends PreferencesRepository<UserSettings> imple
 
   setMatchAiConsent(enabled: boolean): Promise<void> {
     return this.setFlag(Keys.MATCH_AI_CONSENT, enabled);
+  }
+
+  setLuckyCakeEnabled(enabled: boolean): Promise<void> {
+    return this.setFlag(Keys.LUCKY_CAKE, enabled);
   }
 
   setConsents(personalizedTips: boolean, analytics: boolean): Promise<void> {
@@ -135,6 +142,7 @@ class StoredSettingsRepository extends PreferencesRepository<UserSettings> imple
       matchAiConsent: readBoolean(prefs, Keys.MATCH_AI_CONSENT) ?? d.matchAiConsent,
       language: readString(prefs, Keys.LANGUAGE) ?? d.language,
       vedicChartStyle: VEDIC_CHART_STYLES.find((s) => s === vedicStyle) ?? d.vedicChartStyle,
+      luckyCakeEnabled: readBoolean(prefs, Keys.LUCKY_CAKE) ?? d.luckyCakeEnabled,
     });
   }
 

@@ -53,6 +53,7 @@ describe("MeViewModel", () => {
       reducedMotion: true,
       weekStart: WeekStart.SUNDAY,
       showLunarInCalendar: false,
+      luckyCakeEnabled: true,
     }));
 
     expect(model.state.current()).toEqual({
@@ -61,6 +62,7 @@ describe("MeViewModel", () => {
       reducedMotion: true,
       weekStart: WeekStart.SUNDAY,
       showLunarInCalendar: false,
+      luckyCakeEnabled: true,
     });
   });
 
@@ -71,6 +73,7 @@ describe("MeViewModel", () => {
     await model.setReducedMotion(true);
     await model.setWeekStart(WeekStart.SUNDAY);
     await model.setShowLunarInCalendar(false);
+    await model.setLuckyCakeEnabled(true);
 
     expect(settings.current()).toEqual({
       ...DEFAULT_SETTINGS,
@@ -78,6 +81,7 @@ describe("MeViewModel", () => {
       reducedMotion: true,
       weekStart: WeekStart.SUNDAY,
       showLunarInCalendar: false,
+      luckyCakeEnabled: true,
     });
   });
 

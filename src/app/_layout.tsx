@@ -35,6 +35,7 @@ import {
   setLeaveAppListener,
 } from '@/core/ui';
 import { DesignSystemProvider, StarfieldBackground, useOrtusFonts, useReducedMotion } from '@/designsystem';
+import { useLuckyCakeSync } from '@/features/luckyCake';
 import { AppSplash } from '@/features/splash';
 import { AdsProvider, useAdManager, useAdsVersion, useAppOpenAfterSplash, useAppOpenOnResume } from 'rn-ads';
 import {
@@ -182,6 +183,7 @@ function AppRoot() {
           <DesignSystemProvider reducedMotion={settings.reducedMotion}>
             <SoundProvider enabled={settings.soundEnabled}>
               <StarfieldBackground style={styles.fill}>
+                <LuckyCakeSync enabled={settings.luckyCakeEnabled} />
                 <PremiumOfferedProvider value={PREMIUM_ENABLED && remote.premiumEnabled}>
                   <AdsProvider manager={ads.manager}>
                     <AdsLifecycle active={splashDone} returning={returning === true} />
@@ -204,6 +206,12 @@ function AppRoot() {
       )}
     </View>
   );
+}
+
+/** Books (or clears) the morning lucky cake notifications; renders nothing. */
+function LuckyCakeSync({ enabled }: { enabled: boolean }) {
+  useLuckyCakeSync(enabled);
+  return null;
 }
 
 /**

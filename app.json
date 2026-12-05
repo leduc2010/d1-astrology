@@ -59,7 +59,15 @@
         }
       ],
       "./plugins/withReleaseShrinking",
-      "expo-sharing"
+      "expo-sharing",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#D8B46A",
+          "enableRemoteNotifications": false
+        }
+      ]
     ],
     "scheme": "ortusdestiny",
     "backgroundColor": "#0B0820",

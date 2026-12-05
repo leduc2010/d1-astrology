@@ -24,6 +24,7 @@ import {
   useOpenLink,
   type UiText,
 } from "@/core/ui";
+import { luckyCakeTimeLabel, type LuckyCakeToggle } from "@/features/luckyCake";
 import type { MeUiState, PremiumStatus } from "./meModel";
 import { PersonSeal, personDetail, weekStartName } from "./personBits";
 import type { PersonSummary } from "./personSummary";
@@ -118,7 +119,12 @@ export function Preferences({
   actions,
   startIndex,
   onOpenLanguage,
-}: SectionProps & { onOpenLanguage: () => void }) {
+  luckyCake,
+}: SectionProps & {
+  onOpenLanguage: () => void;
+  /** Null where local notifications do not exist (web). */
+  luckyCake: LuckyCakeToggle | null;
+}) {
   return (
     <>
       <Reveal index={startIndex}>
@@ -143,6 +149,19 @@ export function Preferences({
             )}
             showDivider
           />
+          {luckyCake ? (
+            <OrtusListRow
+              title={t.tf("me_lucky_cake_title")}
+              subtitle={
+                luckyCake.blocked
+                  ? t.tf("me_lucky_cake_blocked")
+                  : t.tf("me_lucky_cake_subtitle", luckyCakeTimeLabel(t.language))
+              }
+              icon={OrtusIcons.Heart}
+              trailing={RowTrailing.toggle(luckyCake.on, luckyCake.onChange)}
+              showDivider
+            />
+          ) : null}
           <OrtusListRow
             title={t.tf("me_motion_title")}
             subtitle={t.tf("me_motion_subtitle")}

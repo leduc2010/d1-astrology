@@ -60,6 +60,10 @@ export class FakeSettingsRepository extends FakeRepository<UserSettings> impleme
     return this.write({ matchAiConsent: enabled });
   }
 
+  setLuckyCakeEnabled(enabled: boolean): Promise<void> {
+    return this.write({ luckyCakeEnabled: enabled });
+  }
+
   setLanguage(language: string | null): Promise<void> {
     return this.write({ language });
   }

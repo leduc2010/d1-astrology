@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { StyleSheet } from "react-native";
 
 import {
@@ -20,6 +20,7 @@ import {
   APP_VERSION,
   useScreenModel,
 } from "@/core/ui";
+import { LUCKY_CAKE_SUPPORTED, useLuckyCakeToggle } from "@/features/luckyCake";
 import { useT } from "@/i18n";
 import {
   navigateToMyPlan,
@@ -66,6 +67,11 @@ export function MeScreen() {
     onOpenPaywall: useResumedOnly(navigateToPaywall),
     onOpenPlan: useResumedOnly(navigateToMyPlan),
   };
+  const saveLuckyCake = useCallback(
+    (enabled: boolean) => void model.setLuckyCakeEnabled(enabled),
+    [model],
+  );
+  const luckyCake = useLuckyCakeToggle(state.luckyCakeEnabled, saveLuckyCake);
   const closeSheet = () => setSheet("None");
 
   return (
@@ -95,6 +101,7 @@ export function MeScreen() {
           actions={actions}
           startIndex={2}
           onOpenLanguage={() => setSheet("Language")}
+          luckyCake={LUCKY_CAKE_SUPPORTED ? luckyCake : null}
         />
         <CalendarSection
           t={t}

@@ -36,6 +36,8 @@ export interface MeUiState {
   readonly reducedMotion: boolean;
   readonly weekStart: WeekStart;
   readonly showLunarInCalendar: boolean;
+  /** The owner asked for the morning lucky cake (permission is checked on screen). */
+  readonly luckyCakeEnabled: boolean;
 }
 
 export const DEFAULT_ME_UI_STATE: MeUiState = Object.freeze({
@@ -46,6 +48,7 @@ export const DEFAULT_ME_UI_STATE: MeUiState = Object.freeze({
   reducedMotion: false,
   weekStart: WeekStart.MONDAY,
   showLunarInCalendar: true,
+  luckyCakeEnabled: false,
 });
 
 export interface MeSources {
@@ -78,6 +81,7 @@ export function meUiState({
     reducedMotion: settings.reducedMotion,
     weekStart: settings.weekStart,
     showLunarInCalendar: settings.showLunarInCalendar,
+    luckyCakeEnabled: settings.luckyCakeEnabled,
   });
 }
 
@@ -122,6 +126,9 @@ export class MeModel implements ScreenModel<MeUiState> {
     saveQuietly(() => this.settingsRepository.setWeekStart(weekStart));
   setShowLunarInCalendar = (enabled: boolean): Promise<void> =>
     saveQuietly(() => this.settingsRepository.setShowLunarInCalendar(enabled));
+  /** RN only: the morning lucky cake notification. */
+  setLuckyCakeEnabled = (enabled: boolean): Promise<void> =>
+    saveQuietly(() => this.settingsRepository.setLuckyCakeEnabled(enabled));
   /** RN only: Android keeps the app language itself; here the settings store persists it. */
   setLanguage = (language: string | null): Promise<void> =>
     saveQuietly(() => this.settingsRepository.setLanguage(language));
