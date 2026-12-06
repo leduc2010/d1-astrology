@@ -1260,6 +1260,7 @@
   "onboarding_consent_chart_title": "Établir mes thèmes à partir de ma date, heure et lieu de naissance",
   "onboarding_consent_cta": "Accepter et continuer",
   "onboarding_consent_privacy_body": "Ortus Destiny fonctionne hors ligne. Votre nom, votre date, votre heure et votre lieu de naissance sont stockés uniquement sur cet appareil, exclus des sauvegardes cloud, et jamais envoyés aux annonceurs ni aux outils d’analyse. Les données d’usage anonymes ne sont envoyées que si vous les activez.",
+  "onboarding_consent_privacy_body_rn": "Ortus Destiny fonctionne hors ligne. Votre nom, votre date, votre heure et votre lieu de naissance sont stockés uniquement sur cet appareil, exclus des sauvegardes cloud, et jamais envoyés aux annonceurs ni aux outils d’analyse. Des données d’usage et des rapports de plantage anonymes sont envoyés pour améliorer l’app ; ils ne contiennent jamais vos informations de naissance.",
   "onboarding_consent_privacy_link": "Politique de confidentialité",
   "onboarding_consent_privacy_note": "Vos données de naissance restent sur cet appareil et ne sont jamais partagées avec des annonceurs. Vous pouvez les supprimer à tout moment dans les Réglages.",
   "onboarding_consent_required": "Obligatoire",

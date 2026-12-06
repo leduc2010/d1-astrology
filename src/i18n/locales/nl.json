@@ -1256,6 +1256,7 @@
   "onboarding_consent_chart_title": "Kaarten maken op basis van mijn geboortedatum, -tijd en -plaats",
   "onboarding_consent_cta": "Akkoord en doorgaan",
   "onboarding_consent_privacy_body": "Ortus Destiny werkt offline. Je naam, geboortedatum, -tijd en -plaats worden alleen op dit apparaat opgeslagen, blijven buiten cloudback-ups en worden nooit naar adverteerders of analysediensten gestuurd. Anonieme gebruiksgegevens worden alleen verstuurd als je dat aanzet.",
+  "onboarding_consent_privacy_body_rn": "Ortus Destiny werkt offline. Je naam, geboortedatum, -tijd en -plaats worden alleen op dit apparaat opgeslagen, blijven buiten cloudback-ups en worden nooit naar adverteerders of analysediensten gestuurd. Anonieme gebruiksgegevens en crashrapporten worden verstuurd om de app te verbeteren; ze bevatten nooit je geboortegegevens.",
   "onboarding_consent_privacy_link": "Privacybeleid",
   "onboarding_consent_privacy_note": "Je geboortegegevens blijven op dit apparaat en worden nooit gedeeld met adverteerders. Je kunt ze altijd verwijderen via Instellingen.",
   "onboarding_consent_required": "Verplicht",

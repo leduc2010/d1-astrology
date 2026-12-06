@@ -1260,6 +1260,7 @@
   "onboarding_consent_chart_title": "Montar mapas a partir da minha data, hora e local de nascimento",
   "onboarding_consent_cta": "Concordar e continuar",
   "onboarding_consent_privacy_body": "O Ortus Destiny funciona off-line. Seu nome, data, hora e local de nascimento ficam armazenados só neste dispositivo, ficam fora dos backups na nuvem e nunca são enviados a anunciantes ou serviços de análise. Os dados de uso anônimos só são enviados se você ativá-los.",
+  "onboarding_consent_privacy_body_rn": "O Ortus Destiny funciona off-line. Seu nome, data, hora e local de nascimento ficam armazenados só neste dispositivo, ficam fora dos backups na nuvem e nunca são enviados a anunciantes ou serviços de análise. Dados de uso e relatórios de falhas anônimos são enviados para melhorar o app; eles nunca incluem seus dados de nascimento.",
   "onboarding_consent_privacy_link": "Política de privacidade",
   "onboarding_consent_privacy_note": "Seus dados de nascimento ficam neste dispositivo e nunca são compartilhados com anunciantes. Você pode apagá-los a qualquer momento em Configurações.",
   "onboarding_consent_required": "Obrigatório",

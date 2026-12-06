@@ -1276,6 +1276,7 @@
   "onboarding_consent_chart_title": "Build charts from my birth date, time and place",
   "onboarding_consent_cta": "Agree and continue",
   "onboarding_consent_privacy_body": "Ortus Destiny works offline. Your name, birth date, time and place are stored only on this device, are left out of cloud backups, and are never sent to advertisers or analytics. Anonymous usage data is sent only if you turn it on.",
+  "onboarding_consent_privacy_body_rn": "Ortus Destiny works offline. Your name, birth date, time and place are stored only on this device, are left out of cloud backups, and are never sent to advertisers or analytics. Anonymous usage data and crash reports are sent to help improve the app; they never include your birth details.",
   "onboarding_consent_privacy_link": "Privacy policy",
   "onboarding_consent_privacy_note": "Your birth data stays on this device and is never shared with advertisers. You can delete it at any time in Settings.",
   "onboarding_consent_required": "Required",

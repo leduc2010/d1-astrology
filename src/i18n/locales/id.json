@@ -1252,6 +1252,7 @@
   "onboarding_consent_chart_title": "Susun bagan dari tanggal, jam, dan tempat lahir saya",
   "onboarding_consent_cta": "Setuju dan lanjutkan",
   "onboarding_consent_privacy_body": "Ortus Destiny bekerja secara offline. Nama, tanggal, jam, dan tempat lahir Anda hanya disimpan di perangkat ini, tidak disertakan dalam cadangan cloud, dan tidak pernah dikirim ke pengiklan atau layanan analitik. Data penggunaan anonim hanya dikirim jika Anda mengaktifkannya.",
+  "onboarding_consent_privacy_body_rn": "Ortus Destiny bekerja secara offline. Nama, tanggal, jam, dan tempat lahir Anda hanya disimpan di perangkat ini, tidak disertakan dalam cadangan cloud, dan tidak pernah dikirim ke pengiklan atau layanan analitik. Data penggunaan dan laporan error anonim dikirim untuk membantu menyempurnakan aplikasi; isinya tidak pernah mencakup data kelahiran Anda.",
   "onboarding_consent_privacy_link": "Kebijakan privasi",
   "onboarding_consent_privacy_note": "Data kelahiran Anda tetap di perangkat ini dan tidak pernah dibagikan kepada pengiklan. Anda dapat menghapusnya kapan saja di Pengaturan.",
   "onboarding_consent_required": "Wajib",

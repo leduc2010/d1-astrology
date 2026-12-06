@@ -28,7 +28,7 @@ import { PrivacyModel } from "./privacyModel";
 import { useScreenModel } from "@/core/ui";
 
 /**
- * S10-07: one switch per consent, and a way to take everything off the device. Once everything
+ * S10-07: one switch per consent (RN: analytics and ad personalization have none, they are on), and a way to take everything off the device. Once everything
  * is gone the root layout starts over at onboarding, so this screen does not navigate itself.
  */
 export function PrivacyScreen() {
@@ -83,24 +83,6 @@ export function PrivacyScreen() {
               trailing={RowTrailing.toggle(
                 state.personalizedTips,
                 (on) => void model.setPersonalizedTips(on),
-              )}
-              showDivider
-            />
-            <OrtusListRow
-              title={t.tf("privacy_ads_title")}
-              subtitle={t.tf("privacy_ads_subtitle")}
-              trailing={RowTrailing.toggle(
-                state.personalizedAds,
-                (on) => void model.setPersonalizedAds(on),
-              )}
-              showDivider
-            />
-            <OrtusListRow
-              title={t.tf("privacy_analytics_title")}
-              subtitle={t.tf("privacy_analytics_subtitle")}
-              trailing={RowTrailing.toggle(
-                state.analytics,
-                (on) => void model.setAnalytics(on),
               )}
               showDivider={services.askAi !== null || adChoices}
             />

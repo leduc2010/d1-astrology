@@ -127,7 +127,6 @@ export class OnboardingController {
 
   readonly setPersonalizedTips = (enabled: boolean): void => this.update((s) => ({ ...s, personalizedTips: enabled }));
 
-  readonly setAnalytics = (enabled: boolean): void => this.update((s) => ({ ...s, analytics: enabled }));
 
   readonly setCalendarMode = (mode: CalendarMode): void =>
     this.update((s) => this.withDate(s, this.dates.switchMode(s.date, mode)));
@@ -200,12 +199,13 @@ export class OnboardingController {
   };
 
   private async save(profile: BirthProfile): Promise<void> {
-    const { personalizedTips, analytics } = this.current;
+    const { personalizedTips } = this.current;
     try {
       await this.options.profile.savePrimary(profile);
       // A correction leaves the consents given at first launch (and changed in Privacy since) alone.
       if (!this.isEditing) {
-        await this.options.settings.setConsents(personalizedTips, analytics);
+        // RN: anonymous analytics has no switch and is always on; the stored flag says so too.
+        await this.options.settings.setConsents(personalizedTips, true);
         await this.options.settings.setOnboardingCompleted(true);
       }
       this.update((s) => ({ ...s, isFinished: true }));

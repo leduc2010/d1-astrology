@@ -22,7 +22,7 @@ import {
 } from '@/core/data';
 import {
   adImpressionEvent,
-  applyConsent,
+  enableTelemetry,
   screenNameOfSegments,
   screenViewEvent,
   useRemoteValues,
@@ -110,11 +110,10 @@ function AppRoot() {
     if (directionChanged && language !== startLanguage.current) reloadAppAsync().catch(() => undefined);
   }, [loaded, language, directionChanged]);
 
-  // Analytics and crash reports follow the owner's answer, off until they say yes.
-  const analyticsConsent = settings?.analyticsConsent ?? false;
+  // Anonymous analytics and crash reports are always on (no birth details ever reach them).
   useEffect(() => {
-    applyConsent(telemetry, { analyticsConsent });
-  }, [telemetry, analyticsConsent]);
+    enableTelemetry(telemetry);
+  }, [telemetry]);
 
   useEffect(() => {
     telemetry.remote.refresh().catch(() => undefined);
@@ -128,11 +127,11 @@ function AppRoot() {
   useEffect(() => {
     ads.manager.removeAllAds(membership !== Membership.Free);
   }, [ads, membership]);
-  const personalizedAds = settings?.personalizedAds ?? false;
+  // Ads may be personalized; where the consent law applies, Google's consent form (UMP) decides.
   useEffect(() => {
-    ads.preferences.setPersonalized(personalizedAds);
-  }, [ads, personalizedAds]);
-  // Revenue goes to analytics, which sends nothing without the owner's consent.
+    ads.preferences.setPersonalized(true);
+  }, [ads]);
+  // Revenue goes to analytics (anonymous, no birth details).
   useEffect(
     () => ads.manager.onRevenue((revenue) => telemetry.analytics.log(adImpressionEvent(revenue))),
     [ads, telemetry],

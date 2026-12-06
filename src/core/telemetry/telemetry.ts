@@ -1,4 +1,3 @@
-import type { UserSettings } from '../model';
 import { type Analytics, NoOpAnalytics } from './analytics';
 import { type CrashReporter, NoOpCrashReporter } from './crashReporter';
 import { firebaseTelemetry } from './firebase';
@@ -26,10 +25,10 @@ export function createTelemetry(): Telemetry {
 }
 
 /**
- * Turns analytics and crash reports on or off from the owner's answer (off until answered), as
- * Kotlin's `OrtusApplication` does on every settings change.
+ * Turns anonymous analytics and crash reports on. RN-only: they are always on (the owner chose no
+ * switch for them); what they may carry is limited elsewhere, never birth details.
  */
-export function applyConsent(telemetry: Telemetry, settings: Pick<UserSettings, 'analyticsConsent'>): void {
-  telemetry.analytics.setEnabled(settings.analyticsConsent);
-  telemetry.crash.setEnabled(settings.analyticsConsent);
+export function enableTelemetry(telemetry: Telemetry): void {
+  telemetry.analytics.setEnabled(true);
+  telemetry.crash.setEnabled(true);
 }

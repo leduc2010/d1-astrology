@@ -550,7 +550,8 @@
     "lucky_cake_line_27": "Good luck is sitting on your doorstep; greet it with a smile.",
     "lucky_cake_line_28": "Plant a small hope today and tend it gently.",
     "lucky_cake_line_29": "Harmony at home invites good fortune through the door.",
-    "lucky_cake_line_30": "The road ahead is kinder than the road behind."
+    "lucky_cake_line_30": "The road ahead is kinder than the road behind.",
+    "onboarding_consent_privacy_body_rn": "Ortus Destiny works offline. Your name, birth date, time and place are stored only on this device, are left out of cloud backups, and are never sent to advertisers or analytics. Anonymous usage data and crash reports are sent to help improve the app; they never include your birth details."
   },
   "vi": {
     "ad_collapse": "Thu gọn quảng cáo",
@@ -1103,7 +1104,8 @@
     "lucky_cake_line_27": "May mắn đang đứng trước cửa nhà; hãy mỉm cười đón nó.",
     "lucky_cake_line_28": "Gieo một hy vọng nhỏ hôm nay và chăm nó thật nhẹ nhàng.",
     "lucky_cake_line_29": "Nhà êm ấm thì phúc lộc tự tìm đến cửa.",
-    "lucky_cake_line_30": "Con đường phía trước hiền hòa hơn chặng đã qua."
+    "lucky_cake_line_30": "Con đường phía trước hiền hòa hơn chặng đã qua.",
+    "onboarding_consent_privacy_body_rn": "Ortus Destiny hoạt động ngoại tuyến. Tên, ngày, giờ và nơi sinh chỉ lưu trên máy này, không nằm trong bản sao lưu đám mây và không bao giờ gửi cho quảng cáo hay phân tích. Số liệu sử dụng và báo lỗi ẩn danh được gửi để giúp cải thiện app, không bao giờ kèm thông tin ngày sinh của bạn."
   },
   "es": {
     "ad_collapse": "Contraer anuncio",
@@ -1656,7 +1658,8 @@
     "lucky_cake_line_27": "La buena suerte está en tu puerta; recíbela con una sonrisa.",
     "lucky_cake_line_28": "Siembra hoy una pequeña esperanza y cuídala con cariño.",
     "lucky_cake_line_29": "La armonía en casa abre la puerta a la buena fortuna.",
-    "lucky_cake_line_30": "El camino que tienes delante es más amable que el que dejaste atrás."
+    "lucky_cake_line_30": "El camino que tienes delante es más amable que el que dejaste atrás.",
+    "onboarding_consent_privacy_body_rn": "Ortus Destiny funciona sin conexión. Tu nombre, fecha, hora y lugar de nacimiento se guardan solo en este dispositivo, quedan fuera de las copias de seguridad en la nube y nunca se envían a anunciantes ni a servicios de analítica. Se envían datos de uso e informes de errores anónimos para mejorar la app; nunca incluyen tus datos de nacimiento."
   },
   "pt-BR": {
     "ad_collapse": "Recolher anúncio",
@@ -2209,7 +2212,8 @@
     "lucky_cake_line_27": "A boa sorte está à sua porta; receba-a com um sorriso.",
     "lucky_cake_line_28": "Plante hoje uma pequena esperança e cuide dela com carinho.",
     "lucky_cake_line_29": "Harmonia em casa abre a porta para a boa sorte.",
-    "lucky_cake_line_30": "O caminho à frente é mais gentil do que o que ficou para trás."
+    "lucky_cake_line_30": "O caminho à frente é mais gentil do que o que ficou para trás.",
+    "onboarding_consent_privacy_body_rn": "O Ortus Destiny funciona off-line. Seu nome, data, hora e local de nascimento ficam armazenados só neste dispositivo, ficam fora dos backups na nuvem e nunca são enviados a anunciantes ou serviços de análise. Dados de uso e relatórios de falhas anônimos são enviados para melhorar o app; eles nunca incluem seus dados de nascimento."
   },
   "fr": {
     "ad_collapse": "Réduire l'annonce",
@@ -2762,7 +2766,8 @@
     "lucky_cake_line_27": "La chance est sur le pas de votre porte ; accueillez-la avec un sourire.",
     "lucky_cake_line_28": "Semez aujourd'hui un petit espoir et prenez-en soin avec douceur.",
     "lucky_cake_line_29": "L'harmonie au foyer ouvre la porte à la bonne fortune.",
-    "lucky_cake_line_30": "La route devant vous est plus douce que celle derrière vous."
+    "lucky_cake_line_30": "La route devant vous est plus douce que celle derrière vous.",
+    "onboarding_consent_privacy_body_rn": "Ortus Destiny fonctionne hors ligne. Votre nom, votre date, votre heure et votre lieu de naissance sont stockés uniquement sur cet appareil, exclus des sauvegardes cloud, et jamais envoyés aux annonceurs ni aux outils d’analyse. Des données d’usage et des rapports de plantage anonymes sont envoyés pour améliorer l’app ; ils ne contiennent jamais vos informations de naissance."
   },
   "de": {
     "ad_collapse": "Anzeige einklappen",
@@ -3315,7 +3320,8 @@
     "lucky_cake_line_27": "Das Glück steht vor deiner Tür; begrüße es mit einem Lächeln.",
     "lucky_cake_line_28": "Pflanze heute eine kleine Hoffnung und pflege sie behutsam.",
     "lucky_cake_line_29": "Harmonie im Zuhause lädt das Glück zur Tür herein.",
-    "lucky_cake_line_30": "Der Weg vor dir ist freundlicher als der Weg hinter dir."
+    "lucky_cake_line_30": "Der Weg vor dir ist freundlicher als der Weg hinter dir.",
+    "onboarding_consent_privacy_body_rn": "Ortus Destiny funktioniert offline. Name, Geburtsdatum, -zeit und -ort werden nur auf diesem Gerät gespeichert, von Cloud-Backups ausgenommen und nie an Werbetreibende oder Analysedienste gesendet. Anonyme Nutzungsdaten und Absturzberichte werden gesendet, um die App zu verbessern; sie enthalten nie deine Geburtsdaten."
   },
   "ru": {
     "ad_collapse": "Свернуть рекламу",
@@ -3868,7 +3874,8 @@
     "lucky_cake_line_27": "Удача стоит у вашего порога; встретьте её улыбкой.",
     "lucky_cake_line_28": "Посадите сегодня маленькую надежду и бережно ухаживайте за ней.",
     "lucky_cake_line_29": "Лад в доме открывает дверь удаче.",
-    "lucky_cake_line_30": "Дорога впереди добрее, чем пройденный путь."
+    "lucky_cake_line_30": "Дорога впереди добрее, чем пройденный путь.",
+    "onboarding_consent_privacy_body_rn": "Ortus Destiny работает офлайн. Ваше имя, дата, время и место рождения хранятся только на этом устройстве, не попадают в облачные резервные копии и никогда не отправляются рекламодателям или в аналитику. Анонимные данные об использовании и отчёты о сбоях отправляются, чтобы улучшать приложение; они никогда не содержат данных о вашем рождении."
   },
   "hi": {
     "ad_collapse": "विज्ञापन छोटा करें",
@@ -4421,7 +4428,8 @@
     "lucky_cake_line_27": "सौभाग्य आपकी दहलीज़ पर है; मुस्कान से उसका स्वागत करें।",
     "lucky_cake_line_28": "आज एक छोटी-सी उम्मीद बोएँ और उसे प्यार से सींचें।",
     "lucky_cake_line_29": "घर का मेल-जोल सौभाग्य को द्वार तक बुलाता है।",
-    "lucky_cake_line_30": "आगे का रास्ता पीछे छूटे रास्ते से ज़्यादा मेहरबान है।"
+    "lucky_cake_line_30": "आगे का रास्ता पीछे छूटे रास्ते से ज़्यादा मेहरबान है।",
+    "onboarding_consent_privacy_body_rn": "Ortus Destiny ऑफ़लाइन काम करता है। आपका नाम, जन्म तिथि, समय और स्थान केवल इसी डिवाइस पर रखे जाते हैं, क्लाउड बैकअप में शामिल नहीं होते, और विज्ञापन या एनालिटिक्स को कभी नहीं भेजे जाते। ऐप को बेहतर बनाने के लिए गुमनाम उपयोग डेटा और क्रैश रिपोर्ट भेजी जाती हैं; इनमें आपकी जन्म जानकारी कभी नहीं होती।"
   },
   "id": {
     "ad_collapse": "Ciutkan iklan",
@@ -4974,7 +4982,8 @@
     "lucky_cake_line_27": "Keberuntungan sedang menunggu di depan pintumu; sambutlah dengan senyum.",
     "lucky_cake_line_28": "Tanamlah harapan kecil hari ini dan rawatlah dengan lembut.",
     "lucky_cake_line_29": "Rumah yang rukun mengundang rezeki masuk.",
-    "lucky_cake_line_30": "Jalan di depan lebih ramah daripada jalan di belakang."
+    "lucky_cake_line_30": "Jalan di depan lebih ramah daripada jalan di belakang.",
+    "onboarding_consent_privacy_body_rn": "Ortus Destiny bekerja secara offline. Nama, tanggal, jam, dan tempat lahir Anda hanya disimpan di perangkat ini, tidak disertakan dalam cadangan cloud, dan tidak pernah dikirim ke pengiklan atau layanan analitik. Data penggunaan dan laporan error anonim dikirim untuk membantu menyempurnakan aplikasi; isinya tidak pernah mencakup data kelahiran Anda."
   },
   "ko": {
     "ad_collapse": "광고 접기",
@@ -5527,7 +5536,8 @@
     "lucky_cake_line_27": "행운이 문 앞에 와 있으니 미소로 맞이하세요.",
     "lucky_cake_line_28": "오늘 작은 희망을 심고 다정하게 가꿔 보세요.",
     "lucky_cake_line_29": "집안의 화목이 복을 문 안으로 불러들여요.",
-    "lucky_cake_line_30": "앞으로의 길은 지나온 길보다 더 너그러워요."
+    "lucky_cake_line_30": "앞으로의 길은 지나온 길보다 더 너그러워요.",
+    "onboarding_consent_privacy_body_rn": "Ortus Destiny는 오프라인으로 작동해요. 이름, 생년월일, 태어난 시간과 장소는 이 기기에만 저장되고, 클라우드 백업에서 제외되며, 광고주나 분석 서비스로 절대 전송되지 않아요. 앱 개선을 위해 익명 사용 데이터와 오류 보고서가 전송돼요. 출생 정보는 절대 포함되지 않아요."
   },
   "zh": {
     "ad_collapse": "收起广告",
@@ -6080,7 +6090,8 @@
     "lucky_cake_line_27": "好运就在你家门口，微笑着迎接它吧。",
     "lucky_cake_line_28": "今天种下一个小小的希望，温柔地照料它。",
     "lucky_cake_line_29": "家庭和睦，福气自会登门。",
-    "lucky_cake_line_30": "前方的路比走过的路更温柔。"
+    "lucky_cake_line_30": "前方的路比走过的路更温柔。",
+    "onboarding_consent_privacy_body_rn": "Ortus Destiny 可离线使用。你的姓名、出生日期、时间与地点仅保存在本设备上，不会纳入云备份，也绝不会发送给广告商或分析服务。为改进应用，会发送匿名使用数据和崩溃报告，其中绝不包含你的出生信息。"
   },
   "ar": {
     "ad_collapse": "طي الإعلان",
@@ -6633,7 +6644,8 @@
     "lucky_cake_line_27": "الحظ السعيد على عتبة بابك؛ استقبله بابتسامة.",
     "lucky_cake_line_28": "ازرع اليوم أملًا صغيرًا واعتنِ به برفق.",
     "lucky_cake_line_29": "الوئام في البيت يفتح الباب للخير والبركة.",
-    "lucky_cake_line_30": "الطريق أمامك ألطف من الطريق الذي خلفك."
+    "lucky_cake_line_30": "الطريق أمامك ألطف من الطريق الذي خلفك.",
+    "onboarding_consent_privacy_body_rn": "يعمل Ortus Destiny دون اتصال. يُخزَّن اسمك وتاريخ ميلادك وساعته ومكانه على هذا الجهاز فقط، ويُستثنى من النسخ الاحتياطي السحابي، ولا يُرسل أبدًا إلى المعلنين أو خدمات التحليل. تُرسل بيانات استخدام وتقارير أعطال مجهولة للمساعدة في تحسين التطبيق، ولا تتضمن أبدًا بيانات ميلادك."
   },
   "nl": {
     "ad_collapse": "Advertentie inklappen",
@@ -7186,7 +7198,8 @@
     "lucky_cake_line_27": "Het geluk staat op je stoep; begroet het met een glimlach.",
     "lucky_cake_line_28": "Zaai vandaag een beetje hoop en koester het zachtjes.",
     "lucky_cake_line_29": "Harmonie in huis nodigt het geluk uit om binnen te komen.",
-    "lucky_cake_line_30": "De weg voor je is vriendelijker dan de weg achter je."
+    "lucky_cake_line_30": "De weg voor je is vriendelijker dan de weg achter je.",
+    "onboarding_consent_privacy_body_rn": "Ortus Destiny werkt offline. Je naam, geboortedatum, -tijd en -plaats worden alleen op dit apparaat opgeslagen, blijven buiten cloudback-ups en worden nooit naar adverteerders of analysediensten gestuurd. Anonieme gebruiksgegevens en crashrapporten worden verstuurd om de app te verbeteren; ze bevatten nooit je geboortegegevens."
   },
   "bn": {
     "ad_collapse": "বিজ্ঞাপন ছোট করুন",
@@ -7739,6 +7752,7 @@
     "lucky_cake_line_27": "সৌভাগ্য আপনার দোরগোড়ায়; হাসিমুখে তাকে বরণ করুন।",
     "lucky_cake_line_28": "আজ একটি ছোট্ট আশার বীজ বুনুন, আর যত্ন করে লালন করুন।",
     "lucky_cake_line_29": "ঘরের শান্তি সৌভাগ্যকে দরজায় ডেকে আনে।",
-    "lucky_cake_line_30": "সামনের পথ পেছনের পথের চেয়ে বেশি সদয়।"
+    "lucky_cake_line_30": "সামনের পথ পেছনের পথের চেয়ে বেশি সদয়।",
+    "onboarding_consent_privacy_body_rn": "Ortus Destiny অফলাইনে কাজ করে। আপনার নাম, জন্মতারিখ, সময় ও স্থান শুধু এই ডিভাইসে রাখা হয়, ক্লাউড ব্যাকআপে যায় না, আর কখনো বিজ্ঞাপন বা অ্যানালিটিক্সে পাঠানো হয় না। অ্যাপ উন্নত করতে নামহীন ব্যবহারের ডেটা ও ক্র্যাশ রিপোর্ট পাঠানো হয়; এতে কখনো আপনার জন্মের তথ্য থাকে না।"
   }
 }

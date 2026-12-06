@@ -1,6 +1,5 @@
-import { DEFAULT_SETTINGS } from '../../model';
 import {
-  applyConsent,
+  enableTelemetry,
   type Analytics,
   type CrashReporter,
   createTelemetry,
@@ -90,17 +89,14 @@ describe('telemetry privacy', () => {
     unsubscribe();
   });
 
-  test('analytics and crash reports follow consent, which defaults to off', () => {
+  test('enableTelemetry turns analytics and crash reports on', () => {
     const analytics: Analytics = { setEnabled: jest.fn(), log: jest.fn() };
     const crash: CrashReporter = { setEnabled: jest.fn() };
     const telemetry = { ...createTelemetry(), analytics, crash };
 
-    applyConsent(telemetry, DEFAULT_SETTINGS);
-    applyConsent(telemetry, { analyticsConsent: true });
+    enableTelemetry(telemetry);
 
-    expect(analytics.setEnabled).toHaveBeenNthCalledWith(1, false);
-    expect(crash.setEnabled).toHaveBeenNthCalledWith(1, false);
-    expect(analytics.setEnabled).toHaveBeenNthCalledWith(2, true);
-    expect(crash.setEnabled).toHaveBeenNthCalledWith(2, true);
+    expect(analytics.setEnabled).toHaveBeenCalledWith(true);
+    expect(crash.setEnabled).toHaveBeenCalledWith(true);
   });
 });

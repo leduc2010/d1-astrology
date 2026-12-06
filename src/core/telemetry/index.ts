@@ -26,4 +26,4 @@ export {
   TEST_UNIT_IDS,
   unitIdFor,
 } from './remoteValues';
-export { applyConsent, createTelemetry, type Telemetry } from './telemetry';
+export { createTelemetry, enableTelemetry, type Telemetry } from './telemetry';

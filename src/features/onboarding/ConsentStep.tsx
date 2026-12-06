@@ -23,13 +23,12 @@ import { ContinueButton, StepScaffold } from './StepScaffold';
 export type ConsentStepProps = {
   state: OnboardingUiState;
   onTipsChange: (enabled: boolean) => void;
-  onAnalyticsChange: (enabled: boolean) => void;
   onBack: () => void;
   onContinue: () => void;
 };
 
 /** S01-02: what the app needs (always on) and what the user may allow. */
-export function ConsentStep({ state, onTipsChange, onAnalyticsChange, onBack, onContinue }: ConsentStepProps) {
+export function ConsentStep({ state, onTipsChange, onBack, onContinue }: ConsentStepProps) {
   const t = useT();
   const [showPrivacy, setShowPrivacy] = useState(false);
   return (
@@ -59,13 +58,6 @@ export function ConsentStep({ state, onTipsChange, onAnalyticsChange, onBack, on
               onCheckedChange={onTipsChange}
               description={t.tf('onboarding_consent_tips_body')}
             />
-            <View style={styles.divider} />
-            <OrtusCheckboxRow
-              title={t.tf('onboarding_consent_analytics_title')}
-              checked={state.analytics}
-              onCheckedChange={onAnalyticsChange}
-              description={t.tf('onboarding_consent_analytics_body')}
-            />
           </OrtusCard>
         </Reveal>
         <Reveal index={3}>
@@ -82,7 +74,7 @@ export function ConsentStep({ state, onTipsChange, onAnalyticsChange, onBack, on
       {showPrivacy && (
         <OrtusBottomSheet onDismiss={() => setShowPrivacy(false)} title={t.tf('onboarding_consent_privacy_link')}>
           <OrtusText variant="body" color={c.textSecondary} style={styles.sheetBody}>
-            {t.tf('onboarding_consent_privacy_body')}
+            {t.tf('onboarding_consent_privacy_body_rn')}
           </OrtusText>
         </OrtusBottomSheet>
       )}

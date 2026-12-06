@@ -1256,6 +1256,7 @@
   "onboarding_consent_chart_title": "Horoskope aus Geburtsdatum, -zeit und -ort erstellen",
   "onboarding_consent_cta": "Zustimmen und weiter",
   "onboarding_consent_privacy_body": "Ortus Destiny funktioniert offline. Name, Geburtsdatum, -zeit und -ort werden nur auf diesem Gerät gespeichert, von Cloud-Backups ausgenommen und nie an Werbetreibende oder Analysedienste gesendet. Anonyme Nutzungsdaten werden nur gesendet, wenn du es einschaltest.",
+  "onboarding_consent_privacy_body_rn": "Ortus Destiny funktioniert offline. Name, Geburtsdatum, -zeit und -ort werden nur auf diesem Gerät gespeichert, von Cloud-Backups ausgenommen und nie an Werbetreibende oder Analysedienste gesendet. Anonyme Nutzungsdaten und Absturzberichte werden gesendet, um die App zu verbessern; sie enthalten nie deine Geburtsdaten.",
   "onboarding_consent_privacy_link": "Datenschutzerklärung",
   "onboarding_consent_privacy_note": "Deine Geburtsdaten bleiben auf diesem Gerät und werden nie mit Werbetreibenden geteilt. Du kannst sie jederzeit in den Einstellungen löschen.",
   "onboarding_consent_required": "Erforderlich",

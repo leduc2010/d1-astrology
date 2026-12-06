@@ -1252,6 +1252,7 @@
   "onboarding_consent_chart_title": "Dựng lá số từ ngày, giờ, nơi sinh",
   "onboarding_consent_cta": "Đồng ý và tiếp tục",
   "onboarding_consent_privacy_body": "Ortus Destiny hoạt động ngoại tuyến. Tên, ngày, giờ và nơi sinh chỉ lưu trên máy này, không nằm trong bản sao lưu đám mây và không bao giờ gửi cho quảng cáo hay phân tích. Số liệu sử dụng ẩn danh chỉ được gửi khi bạn bật.",
+  "onboarding_consent_privacy_body_rn": "Ortus Destiny hoạt động ngoại tuyến. Tên, ngày, giờ và nơi sinh chỉ lưu trên máy này, không nằm trong bản sao lưu đám mây và không bao giờ gửi cho quảng cáo hay phân tích. Số liệu sử dụng và báo lỗi ẩn danh được gửi để giúp cải thiện app, không bao giờ kèm thông tin ngày sinh của bạn.",
   "onboarding_consent_privacy_link": "Chính sách quyền riêng tư",
   "onboarding_consent_privacy_note": "Dữ liệu ngày sinh chỉ nằm trên máy này và không bao giờ chia sẻ cho bên quảng cáo. Bạn có thể xóa bất cứ lúc nào trong Cài đặt.",
   "onboarding_consent_required": "Bắt buộc",

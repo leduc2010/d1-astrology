@@ -10,8 +10,6 @@ import { saveQuietly, type ScreenModel } from "@/core/ui";
 
 export interface PrivacyUiState {
   readonly personalizedTips: boolean;
-  readonly analytics: boolean;
-  readonly personalizedAds: boolean;
   /** RN-only: Ask AI may send questions and a chart summary to the online guide. */
   readonly aiConsent: boolean;
   readonly erase: EraseStatus;
@@ -19,8 +17,6 @@ export interface PrivacyUiState {
 
 export const DEFAULT_PRIVACY_UI_STATE: PrivacyUiState = Object.freeze({
   personalizedTips: false,
-  analytics: false,
-  personalizedAds: false,
   aiConsent: false,
   erase: EraseStatus.Idle,
 });
@@ -33,14 +29,12 @@ export function privacyUiState(
 ): PrivacyUiState {
   return Object.freeze({
     personalizedTips: settings.personalizedTips,
-    analytics: settings.analyticsConsent,
-    personalizedAds: settings.personalizedAds,
     aiConsent: settings.aiConsent,
     erase: requested ? status : EraseStatus.Idle,
   });
 }
 
-/** Kotlin `PrivacyViewModel`: the three consents, and erase-all through the app-wide eraser. */
+/** Kotlin `PrivacyViewModel`: the consents left as switches (chart tips, Ask AI), and erase-all through the app-wide eraser. */
 export class PrivacyModel implements ScreenModel<PrivacyUiState> {
   private requested = false;
   private readonly ui: MutableState<PrivacyUiState>;
@@ -69,10 +63,6 @@ export class PrivacyModel implements ScreenModel<PrivacyUiState> {
 
   setPersonalizedTips = (enabled: boolean): Promise<void> =>
     saveQuietly(() => this.settingsRepository.setPersonalizedTips(enabled));
-  setAnalytics = (enabled: boolean): Promise<void> =>
-    saveQuietly(() => this.settingsRepository.setAnalytics(enabled));
-  setPersonalizedAds = (enabled: boolean): Promise<void> =>
-    saveQuietly(() => this.settingsRepository.setPersonalizedAds(enabled));
 
   /** Erases everything through the app-wide [DataEraser], which outlives this screen. */
   eraseAll = (): Promise<void> => {

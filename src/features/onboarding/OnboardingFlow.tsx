@@ -87,7 +87,6 @@ function StepContent({ controller: m, state, eraseFailed, onRetryErase, back }: 
         <ConsentStep
           state={state}
           onTipsChange={m.setPersonalizedTips}
-          onAnalyticsChange={m.setAnalytics}
           onBack={back}
           onContinue={m.next}
         />

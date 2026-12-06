@@ -1260,6 +1260,7 @@
   "onboarding_consent_chart_title": "Trazar cartas a partir de mi fecha, hora y lugar de nacimiento",
   "onboarding_consent_cta": "Aceptar y continuar",
   "onboarding_consent_privacy_body": "Ortus Destiny funciona sin conexión. Tu nombre, fecha, hora y lugar de nacimiento se guardan solo en este dispositivo, quedan fuera de las copias de seguridad en la nube y nunca se envían a anunciantes ni a servicios de analítica. Los datos de uso anónimos solo se envían si los activas.",
+  "onboarding_consent_privacy_body_rn": "Ortus Destiny funciona sin conexión. Tu nombre, fecha, hora y lugar de nacimiento se guardan solo en este dispositivo, quedan fuera de las copias de seguridad en la nube y nunca se envían a anunciantes ni a servicios de analítica. Se envían datos de uso e informes de errores anónimos para mejorar la app; nunca incluyen tus datos de nacimiento.",
   "onboarding_consent_privacy_link": "Política de privacidad",
   "onboarding_consent_privacy_note": "Tus datos de nacimiento se quedan en este dispositivo y nunca se comparten con anunciantes. Puedes borrarlos cuando quieras en Ajustes.",
   "onboarding_consent_required": "Obligatorio",

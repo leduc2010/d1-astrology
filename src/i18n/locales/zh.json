@@ -1252,6 +1252,7 @@
   "onboarding_consent_chart_title": "根据我的出生日期、时间与地点排盘",
   "onboarding_consent_cta": "同意并继续",
   "onboarding_consent_privacy_body": "Ortus Destiny 可离线使用。你的姓名、出生日期、时间与地点仅保存在本设备上，不会纳入云备份，也绝不会发送给广告商或分析服务。只有在你开启后，才会发送匿名使用数据。",
+  "onboarding_consent_privacy_body_rn": "Ortus Destiny 可离线使用。你的姓名、出生日期、时间与地点仅保存在本设备上，不会纳入云备份，也绝不会发送给广告商或分析服务。为改进应用，会发送匿名使用数据和崩溃报告，其中绝不包含你的出生信息。",
   "onboarding_consent_privacy_link": "隐私政策",
   "onboarding_consent_privacy_note": "你的出生信息只保存在本设备上，绝不会与广告商共享。你可以随时在设置中删除。",
   "onboarding_consent_required": "必选",

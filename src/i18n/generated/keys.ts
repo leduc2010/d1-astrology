@@ -646,6 +646,7 @@ export const STRING_KEYS = [
   'onboarding_consent_chart_title',
   'onboarding_consent_cta',
   'onboarding_consent_privacy_body',
+  'onboarding_consent_privacy_body_rn',
   'onboarding_consent_privacy_link',
   'onboarding_consent_privacy_note',
   'onboarding_consent_required',

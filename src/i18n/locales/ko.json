@@ -1252,6 +1252,7 @@
   "onboarding_consent_chart_title": "내 출생 날짜, 시간, 장소로 차트 만들기",
   "onboarding_consent_cta": "동의하고 계속",
   "onboarding_consent_privacy_body": "Ortus Destiny는 오프라인으로 작동해요. 이름, 생년월일, 태어난 시간과 장소는 이 기기에만 저장되고, 클라우드 백업에서 제외되며, 광고주나 분석 서비스로 절대 전송되지 않아요. 익명 사용 데이터는 직접 켠 경우에만 전송돼요.",
+  "onboarding_consent_privacy_body_rn": "Ortus Destiny는 오프라인으로 작동해요. 이름, 생년월일, 태어난 시간과 장소는 이 기기에만 저장되고, 클라우드 백업에서 제외되며, 광고주나 분석 서비스로 절대 전송되지 않아요. 앱 개선을 위해 익명 사용 데이터와 오류 보고서가 전송돼요. 출생 정보는 절대 포함되지 않아요.",
   "onboarding_consent_privacy_link": "개인정보처리방침",
   "onboarding_consent_privacy_note": "출생 정보는 이 기기에만 저장되며 광고주와 절대 공유되지 않아요. 언제든지 설정에서 삭제할 수 있어요.",
   "onboarding_consent_required": "필수",

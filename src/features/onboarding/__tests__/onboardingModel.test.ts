@@ -26,7 +26,6 @@ const controller = (profile: ProfileRepository = profiles, isEditing = false): O
 /** Walks from Welcome to Review with a complete profile. */
 function fillIn(model: OnboardingController, timeUnknown = false): void {
   model.next(); // Welcome -> Consent
-  model.setAnalytics(true);
   model.next(); // -> Date
   model.setYear(1995);
   model.setMonth(8);

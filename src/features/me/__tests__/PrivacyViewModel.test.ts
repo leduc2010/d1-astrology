@@ -37,19 +37,17 @@ describe("PrivacyViewModel", () => {
   test("each consent switches on its own", async () => {
     const model = subscribed();
 
-    await model.setPersonalizedAds(true);
-    expect(model.state.current()).toEqual({
-      ...DEFAULT_PRIVACY_UI_STATE,
-      personalizedAds: true,
-    });
-
     await model.setPersonalizedTips(true);
-    await model.setAnalytics(true);
-    await model.setPersonalizedAds(false);
     expect(model.state.current()).toEqual({
       ...DEFAULT_PRIVACY_UI_STATE,
       personalizedTips: true,
-      analytics: true,
+    });
+
+    await model.setAiConsent(true);
+    await model.setPersonalizedTips(false);
+    expect(model.state.current()).toEqual({
+      ...DEFAULT_PRIVACY_UI_STATE,
+      aiConsent: true,
     });
   });
 
