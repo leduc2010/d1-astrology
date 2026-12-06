@@ -1343,6 +1343,7 @@
   "onboarding_welcome_cta": "시작하기",
   "palace_borrowed": "이 궁에는 주성이 없어요. 전통에 따라 맞은편 궁인 {{p1}}의 주성을 빌려 오되, 조금 더 부드럽게 읽어요.",
   "place_search_credit": "장소 데이터: GeoNames (CC BY 4.0), Open-Meteo 제공",
+  "place_searching": "장소를 찾는 중…",
   "premium_activated": "활성화됨",
   "premium_back": "뒤로",
   "premium_benefit_ads": "앱 어디에서도 광고 없음",

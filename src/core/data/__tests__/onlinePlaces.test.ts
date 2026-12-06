@@ -139,10 +139,11 @@ describe('PlaceLookup', () => {
 
   test('skips short queries and builds without the proxy', () => {
     const search = new FakeSearch();
-    new PlaceLookup(search, 0).lookup(' a ', 'en', jest.fn());
+    expect(new PlaceLookup(search, 0).lookup(' a ', 'en', jest.fn())).toBe(false);
     jest.runAllTimers();
     expect(search.calls).toHaveLength(0);
-    expect(() => new PlaceLookup(null, 0).lookup('Porto', 'en', jest.fn())).not.toThrow();
+    expect(new PlaceLookup(null, 0).lookup('Porto', 'en', jest.fn())).toBe(false);
+    expect(new PlaceLookup(search, 0).lookup('Porto', 'en', jest.fn())).toBe(true);
   });
 
   test('an answer that arrives after a newer query is dropped', async () => {
@@ -162,7 +163,7 @@ describe('PlaceLookup', () => {
     expect(heard).not.toHaveBeenCalled();
   });
 
-  test('failures are quiet and cancel drops a waiting lookup', async () => {
+  test('a failure answers an empty list and cancel drops a waiting lookup', async () => {
     const search = new FakeSearch();
     search.result = Promise.reject(new PlaceSearchError(502));
     const lookup = new PlaceLookup(search, 0);
@@ -170,11 +171,15 @@ describe('PlaceLookup', () => {
     lookup.lookup('Porto', 'en', heard);
     jest.runAllTimers();
     await flush();
-    expect(heard).not.toHaveBeenCalled();
+    expect(heard).toHaveBeenCalledTimes(1);
+    expect(heard).toHaveBeenCalledWith([]);
+    heard.mockClear();
 
     lookup.lookup('Lisboa', 'en', heard);
     lookup.cancel();
     jest.runAllTimers();
+    await flush();
     expect(search.calls).toHaveLength(1);
+    expect(heard).not.toHaveBeenCalled();
   });
 });

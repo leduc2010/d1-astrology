@@ -1343,6 +1343,7 @@
   "onboarding_welcome_cta": "开始",
   "palace_borrowed": "此宫没有主星。按传统，此宫借对宫（{{p1}}）的主星来看，力度稍弱一些。",
   "place_search_credit": "地点数据：GeoNames（CC BY 4.0），经由 Open-Meteo",
+  "place_searching": "正在搜索地点…",
   "premium_activated": "已开通",
   "premium_back": "返回",
   "premium_benefit_ads": "全应用无广告",

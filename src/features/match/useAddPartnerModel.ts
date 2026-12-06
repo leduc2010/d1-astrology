@@ -48,8 +48,10 @@ export function useAddPartnerModel(): { state: AddPartnerState; actions: AddPart
   useEffect(() => () => places.cancel(), [places]);
   const setPlaceQuery = useCallback(
     (query: string) => {
-      send({ type: 'placeQuery', query });
-      places.lookup(query, getAppLanguage(), (found) => send({ type: 'onlinePlaces', query, places: found }));
+      const loading = places.lookup(query, getAppLanguage(), (found) =>
+        send({ type: 'onlinePlaces', query, places: found }),
+      );
+      send({ type: 'placeQuery', query, loading });
     },
     [places, send],
   );

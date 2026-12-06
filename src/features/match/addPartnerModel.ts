@@ -26,6 +26,8 @@ export interface AddPartnerState {
   readonly isTimeUnknown: boolean;
   readonly placeQuery: string;
   readonly placeResults: readonly BirthPlace[];
+  /** An online city search for [placeQuery] is on its way. */
+  readonly placeLoading: boolean;
   readonly place: BirthPlace | null;
   readonly gender: Gender | null;
   readonly relationship: Relationship | null;
@@ -57,8 +59,9 @@ export type AddPartnerAction =
   | { readonly type: 'hour'; readonly hour: number }
   | { readonly type: 'minute'; readonly minute: number }
   | { readonly type: 'timeUnknown'; readonly unknown: boolean }
-  | { readonly type: 'placeQuery'; readonly query: string }
-  /** Online city search results for [query]; ignored once the query has changed. */
+  /** [loading]: an online search for [query] has started. */
+  | { readonly type: 'placeQuery'; readonly query: string; readonly loading: boolean }
+  /** Online city search results for [query] (empty when it failed); ignored once the query has changed. */
   | { readonly type: 'onlinePlaces'; readonly query: string; readonly places: readonly BirthPlace[] }
   | { readonly type: 'place'; readonly place: BirthPlace }
   | { readonly type: 'gender'; readonly gender: Gender }
@@ -86,6 +89,7 @@ export function initialAddPartnerState(dates: BirthDates): AddPartnerState {
     isTimeUnknown: true,
     placeQuery: '',
     placeResults: PlaceCatalog.places.slice(0, SUGGESTED_PLACES),
+    placeLoading: false,
     place: null,
     gender: null,
     relationship: null,
@@ -118,9 +122,11 @@ function reduce(dates: BirthDates, s: AddPartnerState, a: AddPartnerAction): Add
     case 'timeUnknown':
       return { ...s, isTimeUnknown: a.unknown };
     case 'placeQuery':
-      return { ...s, placeQuery: a.query, placeResults: searchPlaces(a.query) };
+      return { ...s, placeQuery: a.query, placeResults: searchPlaces(a.query), placeLoading: a.loading };
     case 'onlinePlaces':
-      return a.query === s.placeQuery ? { ...s, placeResults: mergePlaces(s.placeResults, a.places) } : s;
+      return a.query === s.placeQuery
+        ? { ...s, placeResults: mergePlaces(s.placeResults, a.places), placeLoading: false }
+        : s;
     case 'place':
       return { ...s, place: a.place };
     case 'gender':

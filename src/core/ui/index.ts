@@ -52,3 +52,4 @@ export * from './adLoadingLayer';
 export * from './birth/birthDates';
 export * from './birth/birthPlaceText';
 export * from './birth/birthWheels';
+export * from './birth/placeSearching';

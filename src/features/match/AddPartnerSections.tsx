@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { hasOnlinePlaceSearch } from '@/core/data';
 import { RELATIONSHIPS, Gender, type BirthPlace } from '@/core/model';
-import { BirthDateWheels, BirthTimeWheels, CalendarMode, placeName, relationshipName, stemBranchName } from '@/core/ui';
+import { BirthDateWheels, BirthTimeWheels, CalendarMode, PlaceSearching, placeName, relationshipName, stemBranchName } from '@/core/ui';
 import {
   CalloutTone,
   OrtusCallout,
@@ -109,11 +109,12 @@ export function PlaceSection({ state, actions }: SectionProps) {
         autoCapitalize="words"
         returnKeyType="search"
       />
-      {places.length === 0 ? (
+      {places.length === 0 && !state.placeLoading && (
         <OrtusText variant="body" color={OrtusColors.textSecondary}>
           {t.tf('match_place_empty')}
         </OrtusText>
-      ) : (
+      )}
+      {places.length > 0 && (
         <OrtusCard contentPadding={OrtusSpacing.xs}>
           {places.map((place, index) => (
             <OrtusListRow
@@ -127,6 +128,7 @@ export function PlaceSection({ state, actions }: SectionProps) {
           ))}
         </OrtusCard>
       )}
+      {state.placeLoading && <PlaceSearching />}
       {state.placeQuery.trim() !== '' && hasOnlinePlaceSearch() && (
         <OrtusText variant="footnote" color={OrtusColors.textMuted}>
           {t.tf('place_search_credit')}

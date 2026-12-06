@@ -744,6 +744,7 @@ export const STRING_KEYS = [
   'onboarding_welcome_title',
   'palace_borrowed',
   'place_search_credit',
+  'place_searching',
   'premium_activated',
   'premium_back',
   'premium_benefit_ads',

@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import { deepEqual, hasOnlinePlaceSearch, PlaceCatalog } from '@/core/data';
 import type { BirthPlace } from '@/core/model';
-import { Reveal } from '@/core/ui';
+import { PlaceSearching, Reveal } from '@/core/ui';
 import {
   CalloutTone,
   OrtusCallout,
@@ -40,6 +40,7 @@ export function PlaceStep({ state, onQueryChange, onPlaceSelect, onCoordinates, 
   const t = useT();
   const [showCoordinates, setShowCoordinates] = useState(false);
   const searching = state.placeQuery.trim() !== '';
+  const loading = searching && state.placeLoading;
   const places = searching ? state.placeResults : PlaceCatalog.places.slice(0, SUGGESTED_PLACES);
   const chosen = state.place;
   const chosenHidden = chosen !== null && !places.some((place) => deepEqual(place, chosen));
@@ -71,15 +72,17 @@ export function PlaceStep({ state, onQueryChange, onPlaceSelect, onCoordinates, 
         <Reveal index={3}>
           <SectionLabel text={t.tf(searching ? 'onboarding_place_results' : 'onboarding_place_suggested')} />
         </Reveal>
-        {places.length === 0 ? (
+        {places.length === 0 && !loading && (
           <OrtusText variant="body" color={c.textSecondary}>
             {t.tf('onboarding_place_none')}
           </OrtusText>
-        ) : (
+        )}
+        {places.length > 0 && (
           <Reveal index={4}>
             <PlaceList places={places} chosen={chosen} state={state} onPlaceSelect={onPlaceSelect} />
           </Reveal>
         )}
+        {loading && <PlaceSearching />}
         {searching && hasOnlinePlaceSearch() && (
           <OrtusText variant="footnote" color={c.textMuted}>
             {t.tf('place_search_credit')}

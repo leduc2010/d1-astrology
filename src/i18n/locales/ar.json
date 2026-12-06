@@ -1363,6 +1363,7 @@
   "onboarding_welcome_cta": "ابدأ",
   "palace_borrowed": "لا يقيم نجم رئيسي هنا. بحسب التقليد، يستعير هذا القصر النجوم الرئيسية من قصره المقابل، {{p1}}، وتُقرأ بلطف أكبر قليلًا.",
   "place_search_credit": "بيانات الأماكن: GeoNames (CC BY 4.0) عبر Open-Meteo",
+  "place_searching": "جارٍ البحث عن الأماكن…",
   "premium_activated": "تم التفعيل",
   "premium_back": "رجوع",
   "premium_benefit_ads": "بلا إعلانات في أي مكان من التطبيق",

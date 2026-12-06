@@ -120,8 +120,9 @@ export function mergePlaces(
 
 /**
  * Debounced online lookups for one picker: each call replaces the one before, a pending request is
- * aborted, and [onPlaces] only hears the answer for the latest query. A failure leaves the
- * built-in results on screen, which is the offline answer, so it is not reported.
+ * aborted, and [onPlaces] only hears the answer for the latest query. A failure answers an empty
+ * list: the built-in results on screen are the offline answer, and the picker stops showing that
+ * it is searching.
  */
 export class PlaceLookup {
   private timer: ReturnType<typeof setTimeout> | null = null;
@@ -132,9 +133,10 @@ export class PlaceLookup {
     private readonly delayMs: number = PLACE_LOOKUP_DELAY_MS,
   ) {}
 
-  lookup(query: string, language: string, onPlaces: (places: readonly BirthPlace[]) => void): void {
+  /** Starts a lookup for [query]; true when one is on its way, so the picker can show it is searching. */
+  lookup(query: string, language: string, onPlaces: (places: readonly BirthPlace[]) => void): boolean {
     this.cancel();
-    if (this.search === null || foldPlaceText(query).length < MIN_ONLINE_QUERY) return;
+    if (this.search === null || foldPlaceText(query).length < MIN_ONLINE_QUERY) return false;
     const search = this.search;
     const controller = new AbortController();
     this.pending = controller;
@@ -144,9 +146,12 @@ export class PlaceLookup {
         (places) => {
           if (!controller.signal.aborted) onPlaces(places);
         },
-        () => undefined,
+        () => {
+          if (!controller.signal.aborted) onPlaces([]);
+        },
       );
     }, this.delayMs);
+    return true;
   }
 
   /** Drops the waiting or running lookup (a new query, or the screen closing). */

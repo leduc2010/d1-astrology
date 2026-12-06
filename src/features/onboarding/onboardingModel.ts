@@ -161,10 +161,12 @@ export class OnboardingController {
 
   /** Built-in matches at once, then online ones added after a pause in typing. */
   readonly setPlaceQuery = (query: string): void => {
-    this.update((s) => ({ ...s, placeQuery: query, placeResults: searchPlaces(query) }));
-    this.places.lookup(query, this.language(), (online) =>
-      this.update((s) => (s.placeQuery === query ? { ...s, placeResults: mergePlaces(s.placeResults, online) } : s)),
+    const placeLoading = this.places.lookup(query, this.language(), (online) =>
+      this.update((s) =>
+        s.placeQuery === query ? { ...s, placeResults: mergePlaces(s.placeResults, online), placeLoading: false } : s,
+      ),
     );
+    this.update((s) => ({ ...s, placeQuery: query, placeResults: searchPlaces(query), placeLoading }));
   };
 
   readonly selectPlace = (place: BirthPlace): void => this.update((s) => ({ ...s, place }));

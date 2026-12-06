@@ -357,11 +357,25 @@ describe('OnboardingController city search', () => {
     const { model, calls } = searching();
     model.setPlaceQuery('Ponta Delgada');
     const builtIn = model.state.placeResults;
+    expect(model.state.placeLoading).toBe(true);
 
     await jest.runAllTimersAsync();
 
     expect(calls).toEqual([{ query: 'Ponta Delgada', language: 'pt-BR' }]);
     expect(model.state.placeResults).toEqual([...builtIn, azores]);
+    expect(model.state.placeLoading).toBe(false);
+  });
+
+  test('the search stops loading when nothing is found online', async () => {
+    const { model } = searching();
+    model.setPlaceQuery('Texas');
+    expect(model.state.placeLoading).toBe(true);
+
+    await jest.runAllTimersAsync();
+
+    expect(model.state.placeLoading).toBe(false);
+    model.setPlaceQuery('T');
+    expect(model.state.placeLoading).toBe(false);
   });
 
   test('an answer for an older query is not shown', async () => {

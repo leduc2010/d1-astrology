@@ -161,13 +161,26 @@ describe('addPartnerReducer online places', () => {
 
   test('adds the online answer for the current query only', () => {
     const f = form(new FakePartnerRepository());
-    f.send({ type: 'placeQuery', query: 'Ponta' });
+    f.send({ type: 'placeQuery', query: 'Ponta', loading: true });
     const builtIn = f.state.placeResults;
+    expect(f.state.placeLoading).toBe(true);
 
     f.send({ type: 'onlinePlaces', query: 'Pont', places: [azores] });
     expect(f.state.placeResults).toEqual(builtIn);
+    expect(f.state.placeLoading).toBe(true);
 
     f.send({ type: 'onlinePlaces', query: 'Ponta', places: [azores] });
     expect(f.state.placeResults).toEqual([...builtIn, azores]);
+    expect(f.state.placeLoading).toBe(false);
+  });
+
+  test('an empty answer ends the search and a query with no lookup is not loading', () => {
+    const f = form(new FakePartnerRepository());
+    f.send({ type: 'placeQuery', query: 'texas', loading: true });
+    f.send({ type: 'onlinePlaces', query: 'texas', places: [] });
+    expect(f.state.placeLoading).toBe(false);
+
+    f.send({ type: 'placeQuery', query: 't', loading: false });
+    expect(f.state.placeLoading).toBe(false);
   });
 });

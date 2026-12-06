@@ -68,6 +68,8 @@ export interface OnboardingUiState {
   readonly isTimeUnknown: boolean;
   readonly placeQuery: string;
   readonly placeResults: readonly BirthPlace[];
+  /** An online city search for [placeQuery] is on its way. */
+  readonly placeLoading: boolean;
   readonly place: BirthPlace | null;
   readonly name: string;
   readonly gender: Gender | null;
@@ -92,6 +94,7 @@ export function onboardingUiState(fields: Partial<OnboardingUiState> = {}): Onbo
     isTimeUnknown: false,
     placeQuery: '',
     placeResults: [],
+    placeLoading: false,
     place: null,
     name: '',
     gender: null,
