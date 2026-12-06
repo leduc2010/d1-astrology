@@ -13,7 +13,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#0B0820",
+        "backgroundColor": "#3A2480",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -21,6 +21,7 @@
       "predictiveBackGestureEnabled": false,
       "package": "com.ortusdestiny.astrology.astra",
       "versionCode": 1,
+      "permissions": ["android.permission.SCHEDULE_EXACT_ALARM"],
       "googleServicesFile": "./google-services.json"
     },
     "web": {
