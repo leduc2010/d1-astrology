@@ -49,6 +49,18 @@ npm run deploy                   # prints https://ortus-ai-proxy.<account>.worke
 
 Then build the app with `EXPO_PUBLIC_AI_PROXY_URL` set to that URL.
 
+## City search
+
+`POST /v1/places { query, language }` backs the birth place picker (`src/places.ts`). The app sends
+only the text typed in the search box and the UI language, never a birth date or name. The Worker
+asks the [Open-Meteo geocoder](https://open-meteo.com/en/docs/geocoding-api) and returns up to 10
+`{ name, region, lat, lon, tz }`. Nothing is logged except the geocoder status on failure. Own
+rate limit: `PLACES_LIMITER`, 60 a minute per IP. Without the Worker the app uses its built-in list.
+
+Open-Meteo is free for non-commercial use only. For a commercial app buy an API key and
+`npx wrangler secret put GEOCODER_API_KEY`; the Worker then calls `customer-geocoding-api.open-meteo.com`.
+The data comes from GeoNames (CC BY 4.0), so the app credits it in the picker.
+
 ## Checks
 
 ```bash
@@ -63,5 +75,6 @@ npm run typecheck
 - The rate limit is a per-IP burst limit (20 a minute). The daily allowance is counted in the app.
   Move it server-side (KV or Durable Objects) if abuse shows up.
 - Set a spending cap with the provider.
+- City search: set `GEOCODER_API_KEY` (Open-Meteo commercial plan) before a paid or ad-funded release.
 - The privacy policy must name the provider and its country, because chart summaries are processed
   there.

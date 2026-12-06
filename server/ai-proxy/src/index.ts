@@ -5,17 +5,19 @@
  * POST /v1/ask    { question, language, chart, history }  ->  200 text/plain (streamed)
  * POST /v1/vedic  { kind, language, chart }               ->  200 text/plain (streamed)
  * POST /v1/match  { kind, language, relationship, facts } ->  200 text/plain (streamed)
+ * POST /v1/places { query, language }                    ->  200 application/json (see places.ts)
  * Errors: 400 bad request, 401 wrong app key, 413 too large, 429 rate limited, 502 provider failed.
  */
 import { BadRequest, chatMessages, LIMITS, parseAskRequest, type ChatMessage } from './prompt.ts';
 import { MATCH_LIMITS, matchMessages, parseMatchRequest } from './match.ts';
+import { handlePlaces, PLACES_PATH, type PlacesEnv } from './places.ts';
 import { parseVedicRequest, VEDIC_LIMITS, vedicMessages } from './vedic.ts';
 import { sseToText } from './upstream.ts';
 
 /** Cloudflare's rate limiting binding (wrangler.toml `[[ratelimits]]`). */
 type RateLimiter = { limit(options: { key: string }): Promise<{ success: boolean }> };
 
-export type Env = {
+export type Env = PlacesEnv & {
   /** OpenAI-compatible base URL, e.g. https://generativelanguage.googleapis.com/v1beta/openai */
   AI_BASE_URL: string;
   AI_MODEL: string;
@@ -38,6 +40,7 @@ const plain = (status: number, text: string): Response =>
 export async function handle(request: Request, env: Env, fetcher: typeof fetch = fetch): Promise<Response> {
   const url = new URL(request.url);
   if (url.pathname === '/health') return plain(200, 'ok');
+  if (url.pathname === PLACES_PATH) return handlePlaces(request, env, fetcher);
   const route = ROUTES[url.pathname];
   if (!route) return plain(404, 'not found');
   if (request.method !== 'POST') return plain(405, 'method');
