@@ -36,6 +36,7 @@ import {
 } from '@/core/ui';
 import { DesignSystemProvider, StarfieldBackground, useOrtusFonts, useReducedMotion } from '@/designsystem';
 import { useLuckyCakeSync } from '@/features/luckyCake';
+import { NoNetworkGate } from '@/features/network';
 import { AppSplash } from '@/features/splash';
 import { AdsProvider, useAdManager, useAdsVersion, useAppOpenAfterSplash, useAppOpenOnResume } from 'rn-ads';
 import {
@@ -192,6 +193,8 @@ function AppRoot() {
                     </AdPlacementsProvider>
                     <AdLoadingLayer />
                   </AdsProvider>
+                  {/* Covers the whole app while offline; closes by itself when the network is back. */}
+                  <NoNetworkGate active={splashDone} />
                 </PremiumOfferedProvider>
               </StarfieldBackground>
             </SoundProvider>
