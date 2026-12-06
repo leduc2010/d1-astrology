@@ -49,6 +49,13 @@ npm run deploy                   # prints https://ortus-ai-proxy.<account>.worke
 
 Then build the app with `EXPO_PUBLIC_AI_PROXY_URL` set to that URL.
 
+The Worker is pinned to a US region (`[placement]` in `wrangler.toml`). Without it, it runs at the
+Cloudflare location nearest the caller; from Vietnam that is often Hong Kong, where Gemini answers
+400 "User location is not supported" and the app shows "could not reach the assistant".
+
+When Ask AI fails, `npx wrangler tail ortus-ai-proxy` shows `provider status <code> <reason>` per failed call
+(status and a short provider message only, never the question).
+
 ## City search
 
 `POST /v1/places { query, language }` backs the birth place picker (`src/places.ts`). The app sends

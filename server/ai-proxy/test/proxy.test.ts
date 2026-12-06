@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { handle, type Env } from '../src/index.ts';
+import { handle, providerReason, type Env } from '../src/index.ts';
 import { BadRequest, chatMessages, parseAskRequest, systemPrompt } from '../src/prompt.ts';
 import { deltaText, sseToText } from '../src/upstream.ts';
 
@@ -135,4 +135,16 @@ test('handle maps errors to statuses', async () => {
     throw new Error('offline');
   }) as unknown as typeof fetch;
   assert.equal((await handle(post(ask), env, offline)).status, 502);
+});
+
+test('providerReason keeps only the error status and a short message', async () => {
+  const json = (body: unknown) => new Response(JSON.stringify(body), { status: 400 });
+  const long = 'x'.repeat(500);
+  assert.equal(
+    await providerReason(json([{ error: { code: 400, status: 'FAILED_PRECONDITION', message: 'User location is not supported' } }])),
+    'FAILED_PRECONDITION User location is not supported',
+  );
+  assert.equal(await providerReason(json({ error: { status: 'INVALID_ARGUMENT', message: long } })), `INVALID_ARGUMENT ${'x'.repeat(160)}`);
+  assert.equal(await providerReason(json({ other: true })), 'no reason');
+  assert.equal(await providerReason(new Response('<html>', { status: 400 })), 'unreadable body');
 });

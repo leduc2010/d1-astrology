@@ -37,6 +37,25 @@ const PROVIDER_TIMEOUT_MS = 90_000;
 const plain = (status: number, text: string): Response =>
   new Response(text, { status, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
 
+const MAX_REASON_CHARS = 160;
+
+/**
+ * Short provider error reason for the log: the error status and the start of its message.
+ * Never the raw body, which could echo the user's question.
+ */
+export async function providerReason(response: Response): Promise<string> {
+  try {
+    const body: unknown = await response.json();
+    const first = Array.isArray(body) ? body[0] : body;
+    const error = (first as { error?: { status?: unknown; message?: unknown } } | null)?.error;
+    const status = typeof error?.status === 'string' ? error.status : '';
+    const message = typeof error?.message === 'string' ? error.message.slice(0, MAX_REASON_CHARS) : '';
+    return `${status} ${message}`.trim() || 'no reason';
+  } catch {
+    return 'unreadable body';
+  }
+}
+
 export async function handle(request: Request, env: Env, fetcher: typeof fetch = fetch): Promise<Response> {
   const url = new URL(request.url);
   if (url.pathname === '/health') return plain(200, 'ok');
@@ -79,8 +98,7 @@ export async function handle(request: Request, env: Env, fetcher: typeof fetch =
   }
   if (upstream.status === 429) return plain(429, 'provider busy');
   if (!upstream.ok || upstream.body === null) {
-    // Status only: provider error bodies can echo the request.
-    console.warn(`provider status ${upstream.status}`);
+    console.warn(`provider status ${upstream.status} ${await providerReason(upstream)}`);
     return plain(502, 'provider');
   }
   return new Response(sseToText(upstream.body), {
