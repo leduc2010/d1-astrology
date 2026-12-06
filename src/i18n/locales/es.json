@@ -1197,6 +1197,10 @@
     "Con Venus en Acuario, tiendes a amar primero como amigo, valorando la independencia y la conexión auténtica. Tu gusto es original y algo poco convencional, y aprecias a las personas que te dejan ser plenamente tú.",
     "Con Venus en Piscis, tiendes a amar con compasión, imaginación y un corazón dulce y romántico. Tu gusto se siente atraído por la música, el arte y la belleza soñadora, y valoras la bondad y una conexión del alma."
   ],
+  "network_offline_body": "Activa el wifi o los datos móviles para seguir usando la app. Este aviso se cierra solo cuando vuelvas a tener conexión.",
+  "network_offline_retry": "Reintentar",
+  "network_offline_settings": "Abrir ajustes",
+  "network_offline_title": "Sin conexión a internet",
   "nine_star_bodies": [
     "La costumbre asocia La Hầu con las palabras y los trámites. Habla con cuidado, lee los contratos con atención y vive con calma el primer y el séptimo mes lunar.",
     "La costumbre asocia Thổ Tú con la vida en casa y los pequeños roces. Mantén planes sencillos, cuida del hogar y toma el cuarto y el octavo mes lunar a un ritmo tranquilo.",
@@ -1260,7 +1264,7 @@
   "onboarding_consent_chart_title": "Trazar cartas a partir de mi fecha, hora y lugar de nacimiento",
   "onboarding_consent_cta": "Aceptar y continuar",
   "onboarding_consent_privacy_body": "Ortus Destiny funciona sin conexión. Tu nombre, fecha, hora y lugar de nacimiento se guardan solo en este dispositivo, quedan fuera de las copias de seguridad en la nube y nunca se envían a anunciantes ni a servicios de analítica. Los datos de uso anónimos solo se envían si los activas.",
-  "onboarding_consent_privacy_body_rn": "Ortus Destiny funciona sin conexión. Tu nombre, fecha, hora y lugar de nacimiento se guardan solo en este dispositivo, quedan fuera de las copias de seguridad en la nube y nunca se envían a anunciantes ni a servicios de analítica. Se envían datos de uso e informes de errores anónimos para mejorar la app; nunca incluyen tus datos de nacimiento.",
+  "onboarding_consent_privacy_body_rn": "Tu nombre, fecha, hora y lugar de nacimiento se guardan solo en este dispositivo, quedan fuera de las copias de seguridad en la nube y nunca se envían a anunciantes ni a servicios de analítica. Se envían datos de uso e informes de errores anónimos para mejorar la app; nunca incluyen tus datos de nacimiento. La búsqueda de ciudades solo envía a nuestro servidor el texto que escribes, para encontrar lugares.",
   "onboarding_consent_privacy_link": "Política de privacidad",
   "onboarding_consent_privacy_note": "Tus datos de nacimiento se quedan en este dispositivo y nunca se comparten con anunciantes. Puedes borrarlos cuando quieras en Ajustes.",
   "onboarding_consent_required": "Obligatorio",
@@ -1346,6 +1350,7 @@
   "onboarding_welcome_body": "Calendario lunar, cartas natales y lo que se esconde tras el día en que naciste.",
   "onboarding_welcome_cta": "Comenzar",
   "palace_borrowed": "Aquí no hay ninguna estrella principal. Por tradición, este palacio toma prestadas las estrellas principales de su palacio opuesto, {{p1}}, leídas con un poco más de suavidad.",
+  "place_search_credit": "Lugares: GeoNames (CC BY 4.0) vía Open-Meteo",
   "premium_activated": "Activado",
   "premium_back": "Atrás",
   "premium_benefit_ads": "Sin anuncios en toda la app",

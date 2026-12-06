@@ -1,5 +1,5 @@
 import { epochDayOf, searchPlaces } from '@/core/data';
-import { type BirthPlace, Gender, Relationship } from '@/core/model';
+import { type BirthPlace, birthPlace, Gender, Relationship } from '@/core/model';
 import { FakePartnerRepository } from '@/core/testing';
 import { BirthDates, CalendarMode } from '@/core/ui';
 import { civilDate } from '@/engine';
@@ -152,5 +152,22 @@ describe('AddPartnerViewModel', () => {
     f.send({ type: 'name', name: 'x'.repeat(100) });
 
     expect(f.state.name).toHaveLength(40);
+  });
+});
+
+describe('addPartnerReducer online places', () => {
+  // A made-up town far from every bundled city.
+  const azores = birthPlace('Ponta Delgada', 'Açores, Portugal', 37.74, -25.67, 'Atlantic/Azores');
+
+  test('adds the online answer for the current query only', () => {
+    const f = form(new FakePartnerRepository());
+    f.send({ type: 'placeQuery', query: 'Ponta' });
+    const builtIn = f.state.placeResults;
+
+    f.send({ type: 'onlinePlaces', query: 'Pont', places: [azores] });
+    expect(f.state.placeResults).toEqual(builtIn);
+
+    f.send({ type: 'onlinePlaces', query: 'Ponta', places: [azores] });
+    expect(f.state.placeResults).toEqual([...builtIn, azores]);
   });
 });

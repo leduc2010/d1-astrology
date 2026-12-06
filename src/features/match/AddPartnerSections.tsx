@@ -1,5 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
+import { hasOnlinePlaceSearch } from '@/core/data';
 import { RELATIONSHIPS, Gender, type BirthPlace } from '@/core/model';
 import { BirthDateWheels, BirthTimeWheels, CalendarMode, placeName, relationshipName, stemBranchName } from '@/core/ui';
 import {
@@ -125,6 +126,11 @@ export function PlaceSection({ state, actions }: SectionProps) {
             />
           ))}
         </OrtusCard>
+      )}
+      {state.placeQuery.trim() !== '' && hasOnlinePlaceSearch() && (
+        <OrtusText variant="footnote" color={OrtusColors.textMuted}>
+          {t.tf('place_search_credit')}
+        </OrtusText>
       )}
     </View>
   );

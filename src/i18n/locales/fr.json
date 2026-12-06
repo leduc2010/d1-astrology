@@ -1197,6 +1197,10 @@
     "Avec Vénus en Verseau, vous tendez à aimer d'abord en ami, en valorisant l'indépendance et un lien authentique. Vos goûts sont originaux et un peu atypiques, et vous appréciez les personnes qui vous laissent être pleinement vous-même.",
     "Avec Vénus en Poissons, vous tendez à aimer avec compassion, imagination et un cœur doux et romantique. Vos goûts vont vers la musique, l'art et une beauté rêveuse, et vous valorisez la gentillesse et un lien d'âme."
   ],
+  "network_offline_body": "Activez le Wi-Fi ou les données mobiles pour continuer à utiliser l’app. Ce message se ferme tout seul dès que la connexion revient.",
+  "network_offline_retry": "Réessayer",
+  "network_offline_settings": "Ouvrir les réglages",
+  "network_offline_title": "Pas de connexion internet",
   "nine_star_bodies": [
     "La coutume associe La Hầu aux paroles et aux papiers. Parlez avec soin, lisez attentivement les contrats et gardez le calme au premier et au septième mois lunaire.",
     "La coutume associe Thổ Tú à la vie du foyer et aux petites frictions. Gardez des projets simples, prenez soin de la maisonnée et vivez les quatrième et huitième mois lunaires à un rythme tranquille.",
@@ -1260,7 +1264,7 @@
   "onboarding_consent_chart_title": "Établir mes thèmes à partir de ma date, heure et lieu de naissance",
   "onboarding_consent_cta": "Accepter et continuer",
   "onboarding_consent_privacy_body": "Ortus Destiny fonctionne hors ligne. Votre nom, votre date, votre heure et votre lieu de naissance sont stockés uniquement sur cet appareil, exclus des sauvegardes cloud, et jamais envoyés aux annonceurs ni aux outils d’analyse. Les données d’usage anonymes ne sont envoyées que si vous les activez.",
-  "onboarding_consent_privacy_body_rn": "Ortus Destiny fonctionne hors ligne. Votre nom, votre date, votre heure et votre lieu de naissance sont stockés uniquement sur cet appareil, exclus des sauvegardes cloud, et jamais envoyés aux annonceurs ni aux outils d’analyse. Des données d’usage et des rapports de plantage anonymes sont envoyés pour améliorer l’app ; ils ne contiennent jamais vos informations de naissance.",
+  "onboarding_consent_privacy_body_rn": "Votre nom, votre date, votre heure et votre lieu de naissance sont stockés uniquement sur cet appareil, exclus des sauvegardes cloud, et jamais envoyés aux annonceurs ni aux outils d’analyse. Des données d’usage et des rapports de plantage anonymes sont envoyés pour améliorer l’app ; ils ne contiennent jamais vos informations de naissance. La recherche de ville n’envoie à notre serveur que le texte que vous tapez, pour trouver les lieux.",
   "onboarding_consent_privacy_link": "Politique de confidentialité",
   "onboarding_consent_privacy_note": "Vos données de naissance restent sur cet appareil et ne sont jamais partagées avec des annonceurs. Vous pouvez les supprimer à tout moment dans les Réglages.",
   "onboarding_consent_required": "Obligatoire",
@@ -1346,6 +1350,7 @@
   "onboarding_welcome_body": "Calendrier lunaire, thèmes de naissance et ce qui se cache derrière le jour de votre naissance.",
   "onboarding_welcome_cta": "Commencer",
   "palace_borrowed": "Aucune étoile principale ne siège ici. Selon la tradition, ce palais emprunte les étoiles principales du palais opposé, {{p1}}, lues un peu plus en douceur.",
+  "place_search_credit": "Lieux : GeoNames (CC BY 4.0) via Open-Meteo",
   "premium_activated": "Activé",
   "premium_back": "Retour",
   "premium_benefit_ads": "Aucune pub, nulle part dans l’app",

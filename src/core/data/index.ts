@@ -68,6 +68,16 @@ export {
   zoneForCoordinates,
 } from './place/birthZones';
 export { foldPlaceText, PlaceCatalog, searchPlaces } from './place/placeCatalog';
+export {
+  hasOnlinePlaceSearch,
+  HttpPlaceSearch,
+  mergePlaces,
+  type OnlinePlaceSearch,
+  parsePlaces,
+  PlaceLookup,
+  placeSearchFromEnv,
+  PlaceSearchError,
+} from './place/onlinePlaces';
 export { parseOffsetSeconds, ZoneError } from './place/zoneOffset';
 export { createProfileRepository, PROFILE_FILE, type ProfileRepository } from './profileRepository';
 export {

@@ -1213,6 +1213,10 @@
     "With Venus in Aquarius, you tend to love as a friend first, valuing independence and authentic connection. Your taste is original and a little unconventional, and you appreciate people who let you be fully yourself.",
     "With Venus in Pisces, you tend to love with compassion, imagination and a gentle, romantic heart. Your taste is drawn to music, art and dreamy beauty, and you value kindness and a soulful connection."
   ],
+  "network_offline_body": "Turn on Wi-Fi or mobile data to keep using the app. This closes by itself once you are back online.",
+  "network_offline_retry": "Try again",
+  "network_offline_settings": "Open settings",
+  "network_offline_title": "No internet connection",
   "nine_star_bodies": [
     "Custom links La Hầu with words and paperwork. Speak with care, read contracts closely, and keep the first and seventh lunar months calm.",
     "Custom links Thổ Tú with home life and small frictions. Keep plans simple, tend to the household, and take the fourth and eighth lunar months at an easy pace.",
@@ -1276,7 +1280,7 @@
   "onboarding_consent_chart_title": "Build charts from my birth date, time and place",
   "onboarding_consent_cta": "Agree and continue",
   "onboarding_consent_privacy_body": "Ortus Destiny works offline. Your name, birth date, time and place are stored only on this device, are left out of cloud backups, and are never sent to advertisers or analytics. Anonymous usage data is sent only if you turn it on.",
-  "onboarding_consent_privacy_body_rn": "Ortus Destiny works offline. Your name, birth date, time and place are stored only on this device, are left out of cloud backups, and are never sent to advertisers or analytics. Anonymous usage data and crash reports are sent to help improve the app; they never include your birth details.",
+  "onboarding_consent_privacy_body_rn": "Your name, birth date, time and place are stored only on this device, are left out of cloud backups, and are never sent to advertisers or analytics. Anonymous usage data and crash reports are sent to help improve the app; they never include your birth details. City search sends only the text you type to our server to look up places.",
   "onboarding_consent_privacy_link": "Privacy policy",
   "onboarding_consent_privacy_note": "Your birth data stays on this device and is never shared with advertisers. You can delete it at any time in Settings.",
   "onboarding_consent_required": "Required",
@@ -1369,6 +1373,7 @@
   "onboarding_welcome_cta": "Begin",
   "onboarding_welcome_title": "Ortus Destiny",
   "palace_borrowed": "No main star sits here. By tradition this palace borrows the main stars of its opposite palace, {{p1}}, read a little more softly.",
+  "place_search_credit": "Places: GeoNames (CC BY 4.0) via Open-Meteo",
   "premium_activated": "Activated",
   "premium_back": "Back",
   "premium_benefit_ads": "No ads, anywhere in the app",

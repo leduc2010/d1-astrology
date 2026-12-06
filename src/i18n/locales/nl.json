@@ -1193,6 +1193,10 @@
     "Met Venus in Waterman heb je vaak eerst lief als vriend, en waardeer je onafhankelijkheid en echte verbinding. Je smaak is origineel en een beetje onconventioneel, en je waardeert mensen bij wie je helemaal jezelf kunt zijn.",
     "Met Venus in Vissen heb je vaak lief met mededogen, verbeelding en een zacht, romantisch hart. Je smaak trekt naar muziek, kunst en dromerige schoonheid, en je waardeert vriendelijkheid en een zielsverbinding."
   ],
+  "network_offline_body": "Zet wifi of mobiele data aan om de app te blijven gebruiken. Deze melding sluit vanzelf zodra je weer online bent.",
+  "network_offline_retry": "Opnieuw proberen",
+  "network_offline_settings": "Instellingen openen",
+  "network_offline_title": "Geen internetverbinding",
   "nine_star_bodies": [
     "Het gebruik verbindt La Hầu met woorden en papierwerk. Spreek met zorg, lees contracten nauwkeurig en houd de eerste en zevende maanmaand rustig.",
     "Het gebruik verbindt Thổ Tú met het leven thuis en kleine wrijvingen. Houd plannen eenvoudig, zorg voor het huishouden en neem de vierde en achtste maanmaand in een rustig tempo.",
@@ -1256,7 +1260,7 @@
   "onboarding_consent_chart_title": "Kaarten maken op basis van mijn geboortedatum, -tijd en -plaats",
   "onboarding_consent_cta": "Akkoord en doorgaan",
   "onboarding_consent_privacy_body": "Ortus Destiny werkt offline. Je naam, geboortedatum, -tijd en -plaats worden alleen op dit apparaat opgeslagen, blijven buiten cloudback-ups en worden nooit naar adverteerders of analysediensten gestuurd. Anonieme gebruiksgegevens worden alleen verstuurd als je dat aanzet.",
-  "onboarding_consent_privacy_body_rn": "Ortus Destiny werkt offline. Je naam, geboortedatum, -tijd en -plaats worden alleen op dit apparaat opgeslagen, blijven buiten cloudback-ups en worden nooit naar adverteerders of analysediensten gestuurd. Anonieme gebruiksgegevens en crashrapporten worden verstuurd om de app te verbeteren; ze bevatten nooit je geboortegegevens.",
+  "onboarding_consent_privacy_body_rn": "Je naam, geboortedatum, -tijd en -plaats worden alleen op dit apparaat opgeslagen, blijven buiten cloudback-ups en worden nooit naar adverteerders of analysediensten gestuurd. Anonieme gebruiksgegevens en crashrapporten worden verstuurd om de app te verbeteren; ze bevatten nooit je geboortegegevens. Het zoeken naar een stad stuurt alleen de tekst die je typt naar onze server om plaatsen te vinden.",
   "onboarding_consent_privacy_link": "Privacybeleid",
   "onboarding_consent_privacy_note": "Je geboortegegevens blijven op dit apparaat en worden nooit gedeeld met adverteerders. Je kunt ze altijd verwijderen via Instellingen.",
   "onboarding_consent_required": "Verplicht",
@@ -1342,6 +1346,7 @@
   "onboarding_welcome_body": "Maankalender, geboortekaarten en wat er schuilgaat achter de dag waarop je geboren bent.",
   "onboarding_welcome_cta": "Beginnen",
   "palace_borrowed": "Hier staat geen hoofdster. Volgens de traditie leent dit paleis de hoofdsterren van het tegenoverliggende paleis, {{p1}}, en leest ze iets zachter.",
+  "place_search_credit": "Plaatsen: GeoNames (CC BY 4.0) via Open-Meteo",
   "premium_activated": "Geactiveerd",
   "premium_back": "Terug",
   "premium_benefit_ads": "Nergens in de app advertenties",

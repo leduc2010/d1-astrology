@@ -1193,6 +1193,10 @@
     "Mit Venus im Wassermann liebst du meist zuerst als Freund und schätzt Unabhängigkeit und echte Verbundenheit. Dein Geschmack ist originell und ein wenig unkonventionell, und du magst Menschen, die dich ganz du selbst sein lassen.",
     "Mit Venus in den Fischen liebst du meist mit Mitgefühl, Fantasie und einem sanften, romantischen Herzen. Dein Geschmack zieht dich zu Musik, Kunst und träumerischer Schönheit, und du schätzt Güte und eine seelenvolle Verbindung."
   ],
+  "network_offline_body": "Schalte WLAN oder mobile Daten ein, um die App weiter zu nutzen. Dieser Hinweis schließt sich von selbst, sobald du wieder online bist.",
+  "network_offline_retry": "Erneut versuchen",
+  "network_offline_settings": "Einstellungen öffnen",
+  "network_offline_title": "Keine Internetverbindung",
   "nine_star_bodies": [
     "Der Brauch verbindet La Hầu mit Worten und Papieren. Sprich mit Bedacht, lies Verträge genau und halte den ersten und siebten Mondmonat ruhig.",
     "Der Brauch verbindet Thổ Tú mit dem häuslichen Leben und kleinen Reibereien. Halte Pläne einfach, kümmere dich um den Haushalt und geh den vierten und achten Mondmonat gemächlich an.",
@@ -1256,7 +1260,7 @@
   "onboarding_consent_chart_title": "Horoskope aus Geburtsdatum, -zeit und -ort erstellen",
   "onboarding_consent_cta": "Zustimmen und weiter",
   "onboarding_consent_privacy_body": "Ortus Destiny funktioniert offline. Name, Geburtsdatum, -zeit und -ort werden nur auf diesem Gerät gespeichert, von Cloud-Backups ausgenommen und nie an Werbetreibende oder Analysedienste gesendet. Anonyme Nutzungsdaten werden nur gesendet, wenn du es einschaltest.",
-  "onboarding_consent_privacy_body_rn": "Ortus Destiny funktioniert offline. Name, Geburtsdatum, -zeit und -ort werden nur auf diesem Gerät gespeichert, von Cloud-Backups ausgenommen und nie an Werbetreibende oder Analysedienste gesendet. Anonyme Nutzungsdaten und Absturzberichte werden gesendet, um die App zu verbessern; sie enthalten nie deine Geburtsdaten.",
+  "onboarding_consent_privacy_body_rn": "Name, Geburtsdatum, -zeit und -ort werden nur auf diesem Gerät gespeichert, von Cloud-Backups ausgenommen und nie an Werbetreibende oder Analysedienste gesendet. Anonyme Nutzungsdaten und Absturzberichte werden gesendet, um die App zu verbessern; sie enthalten nie deine Geburtsdaten. Die Ortssuche sendet nur den eingetippten Text an unseren Server, um Orte zu finden.",
   "onboarding_consent_privacy_link": "Datenschutzerklärung",
   "onboarding_consent_privacy_note": "Deine Geburtsdaten bleiben auf diesem Gerät und werden nie mit Werbetreibenden geteilt. Du kannst sie jederzeit in den Einstellungen löschen.",
   "onboarding_consent_required": "Erforderlich",
@@ -1342,6 +1346,7 @@
   "onboarding_welcome_body": "Mondkalender, Geburtshoroskope und was hinter dem Tag deiner Geburt liegt.",
   "onboarding_welcome_cta": "Beginnen",
   "palace_borrowed": "Hier steht kein Hauptstern. Nach der Tradition leiht sich dieser Palast die Hauptsterne des gegenüberliegenden Palasts, {{p1}}, etwas sanfter gelesen.",
+  "place_search_credit": "Orte: GeoNames (CC BY 4.0) über Open-Meteo",
   "premium_activated": "Aktiviert",
   "premium_back": "Zurück",
   "premium_benefit_ads": "Keine Werbung, nirgends in der App",

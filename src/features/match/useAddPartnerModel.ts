@@ -1,8 +1,9 @@
-import { useCallback, useMemo, useReducer, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 
-import { useServices } from '@/core/data';
+import { PlaceLookup, placeSearchFromEnv, useServices } from '@/core/data';
 import { todayEpochDay, type BirthPlace, type Gender, type Relationship } from '@/core/model';
 import { BirthDates, civilDateOfEpochDay, type CalendarMode } from '@/core/ui';
+import { getAppLanguage } from '@/i18n';
 
 import {
   addPartnerReducer,
@@ -42,6 +43,16 @@ export function useAddPartnerModel(): { state: AddPartnerState; actions: AddPart
   const saving = useRef(false);
 
   const send = useCallback((action: AddPartnerAction) => dispatch(action), []);
+  // Online city search (built-in matches show at once); dropped when the form closes.
+  const [places] = useState(() => new PlaceLookup(placeSearchFromEnv()));
+  useEffect(() => () => places.cancel(), [places]);
+  const setPlaceQuery = useCallback(
+    (query: string) => {
+      send({ type: 'placeQuery', query });
+      places.lookup(query, getAppLanguage(), (found) => send({ type: 'onlinePlaces', query, places: found }));
+    },
+    [places, send],
+  );
   const save = useCallback(() => {
     if (saving.current) return;
     saving.current = true;
@@ -61,14 +72,14 @@ export function useAddPartnerModel(): { state: AddPartnerState; actions: AddPart
       setHour: (hour) => send({ type: 'hour', hour }),
       setMinute: (minute) => send({ type: 'minute', minute }),
       setTimeUnknown: (unknown) => send({ type: 'timeUnknown', unknown }),
-      setPlaceQuery: (query) => send({ type: 'placeQuery', query }),
+      setPlaceQuery,
       selectPlace: (place) => send({ type: 'place', place }),
       setGender: (gender) => send({ type: 'gender', gender }),
       setRelationship: (relationship) => send({ type: 'relationship', relationship }),
       setConsent: (given) => send({ type: 'consent', given }),
       save,
     }),
-    [save, send],
+    [save, send, setPlaceQuery],
   );
   return { state, actions };
 }

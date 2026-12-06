@@ -1189,6 +1189,10 @@
     "금성이 물병자리에 있는 당신은 먼저 친구로서 사랑하며, 독립성과 진정한 연결을 소중히 여기는 경향이 있어요. 취향은 독창적이고 조금 색다르며, 온전히 나답게 있도록 해 주는 사람을 아껴요.",
     "금성이 물고기자리에 있는 당신은 연민과 상상력, 부드럽고 낭만적인 마음으로 사랑하는 경향이 있어요. 음악과 예술, 꿈같은 아름다움에 취향이 끌리고, 친절함과 영혼의 교감을 소중히 여겨요."
   ],
+  "network_offline_body": "앱을 계속 사용하려면 Wi-Fi나 모바일 데이터를 켜 주세요. 다시 연결되면 이 창은 자동으로 닫혀요.",
+  "network_offline_retry": "다시 시도",
+  "network_offline_settings": "설정 열기",
+  "network_offline_title": "인터넷에 연결되어 있지 않아요",
   "nine_star_bodies": [
     "풍습에서는 나후를 말과 서류에 연결해요. 말을 조심하고, 계약서를 꼼꼼히 읽고, 음력 1월과 7월은 차분하게 보내세요.",
     "풍습에서는 토숙을 집안 생활과 작은 마찰에 연결해요. 계획은 단순하게, 집안일은 잘 챙기고, 음력 4월과 8월은 느긋한 속도로 보내세요.",
@@ -1252,7 +1256,7 @@
   "onboarding_consent_chart_title": "내 출생 날짜, 시간, 장소로 차트 만들기",
   "onboarding_consent_cta": "동의하고 계속",
   "onboarding_consent_privacy_body": "Ortus Destiny는 오프라인으로 작동해요. 이름, 생년월일, 태어난 시간과 장소는 이 기기에만 저장되고, 클라우드 백업에서 제외되며, 광고주나 분석 서비스로 절대 전송되지 않아요. 익명 사용 데이터는 직접 켠 경우에만 전송돼요.",
-  "onboarding_consent_privacy_body_rn": "Ortus Destiny는 오프라인으로 작동해요. 이름, 생년월일, 태어난 시간과 장소는 이 기기에만 저장되고, 클라우드 백업에서 제외되며, 광고주나 분석 서비스로 절대 전송되지 않아요. 앱 개선을 위해 익명 사용 데이터와 오류 보고서가 전송돼요. 출생 정보는 절대 포함되지 않아요.",
+  "onboarding_consent_privacy_body_rn": "이름, 생년월일, 태어난 시간과 장소는 이 기기에만 저장되고, 클라우드 백업에서 제외되며, 광고주나 분석 서비스로 절대 전송되지 않아요. 앱 개선을 위해 익명 사용 데이터와 오류 보고서가 전송돼요. 출생 정보는 절대 포함되지 않아요. 도시 검색은 장소를 찾기 위해 입력한 글자만 저희 서버로 보내요.",
   "onboarding_consent_privacy_link": "개인정보처리방침",
   "onboarding_consent_privacy_note": "출생 정보는 이 기기에만 저장되며 광고주와 절대 공유되지 않아요. 언제든지 설정에서 삭제할 수 있어요.",
   "onboarding_consent_required": "필수",
@@ -1338,6 +1342,7 @@
   "onboarding_welcome_body": "음력 달력, 출생 차트, 그리고 당신이 태어난 날에 담긴 이야기.",
   "onboarding_welcome_cta": "시작하기",
   "palace_borrowed": "이 궁에는 주성이 없어요. 전통에 따라 맞은편 궁인 {{p1}}의 주성을 빌려 오되, 조금 더 부드럽게 읽어요.",
+  "place_search_credit": "장소 데이터: GeoNames (CC BY 4.0), Open-Meteo 제공",
   "premium_activated": "활성화됨",
   "premium_back": "뒤로",
   "premium_benefit_ads": "앱 어디에서도 광고 없음",

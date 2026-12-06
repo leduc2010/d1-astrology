@@ -1189,6 +1189,10 @@
     "金星在水瓶座的你，往往先以朋友之心去爱，珍视独立和真实的连结。你的品味独特、有些不拘一格，欣赏让你完全做自己的人。",
     "金星在双鱼座的你，往往以慈悲、想象力和一颗温柔浪漫的心去爱。你的品味倾向于音乐、艺术和梦幻之美，珍视善良与心灵相通。"
   ],
+  "network_offline_body": "请打开 Wi-Fi 或移动数据以继续使用应用。网络恢复后此提示会自动关闭。",
+  "network_offline_retry": "重试",
+  "network_offline_settings": "打开设置",
+  "network_offline_title": "没有网络连接",
   "nine_star_bodies": [
     "习俗将罗睺与言语、文书相连。说话谨慎，细读合同，农历正月与七月宜保持平静。",
     "习俗将土宿与家庭生活、小摩擦相连。计划从简，照顾好家事，农历四月与八月宜从容慢行。",
@@ -1252,7 +1256,7 @@
   "onboarding_consent_chart_title": "根据我的出生日期、时间与地点排盘",
   "onboarding_consent_cta": "同意并继续",
   "onboarding_consent_privacy_body": "Ortus Destiny 可离线使用。你的姓名、出生日期、时间与地点仅保存在本设备上，不会纳入云备份，也绝不会发送给广告商或分析服务。只有在你开启后，才会发送匿名使用数据。",
-  "onboarding_consent_privacy_body_rn": "Ortus Destiny 可离线使用。你的姓名、出生日期、时间与地点仅保存在本设备上，不会纳入云备份，也绝不会发送给广告商或分析服务。为改进应用，会发送匿名使用数据和崩溃报告，其中绝不包含你的出生信息。",
+  "onboarding_consent_privacy_body_rn": "你的姓名、出生日期、时间与地点仅保存在本设备上，不会纳入云备份，也绝不会发送给广告商或分析服务。为改进应用，会发送匿名使用数据和崩溃报告，其中绝不包含你的出生信息。城市搜索只会把你输入的文字发送到我们的服务器，用于查找地点。",
   "onboarding_consent_privacy_link": "隐私政策",
   "onboarding_consent_privacy_note": "你的出生信息只保存在本设备上，绝不会与广告商共享。你可以随时在设置中删除。",
   "onboarding_consent_required": "必选",
@@ -1338,6 +1342,7 @@
   "onboarding_welcome_body": "农历、命盘，以及你出生那一天背后的故事。",
   "onboarding_welcome_cta": "开始",
   "palace_borrowed": "此宫没有主星。按传统，此宫借对宫（{{p1}}）的主星来看，力度稍弱一些。",
+  "place_search_credit": "地点数据：GeoNames（CC BY 4.0），经由 Open-Meteo",
   "premium_activated": "已开通",
   "premium_back": "返回",
   "premium_benefit_ads": "全应用无广告",

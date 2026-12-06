@@ -21,6 +21,9 @@ See also `AGENTS.md` (Expo rules).
   (Cloudflare Worker, OpenAI-compatible provider). Never name or birth place, and no literal date or clock time; the
   summary is derived from birth date/time, which the consent copy discloses. The model key lives only in the
   Worker's secrets. Without `EXPO_PUBLIC_AI_PROXY_URL` Ask AI answers offline. Proxy checks: `cd server/ai-proxy && npm test`.
+- City search (RN-only) sends only the typed search text and the app language to the same proxy, `/v1/places`
+  (Open-Meteo geocoder, GeoNames data, credited in the picker); never a name, date or time. The bundled place list
+  stays the offline answer. A commercial release needs `GEOCODER_API_KEY` (Open-Meteo plan) in the Worker's secrets.
 - RN-only strings go in `src/i18n/rn-strings.json` (all 14 locales); `npm run i18n:convert` merges them.
 - Content: disclaimers on reading/AI/match screens, no total compatibility %, no copied interpretation text. Wording may be
   direct and traditional (nghiệp, nợ nghiệp, hạn, tai ương, vận xấu, xung khắc are fine); only never predict a death, a

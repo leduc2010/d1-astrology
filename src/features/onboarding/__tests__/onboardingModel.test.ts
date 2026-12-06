@@ -1,5 +1,5 @@
 import { type ProfileRepository, searchPlaces } from '@/core/data';
-import { type BirthPlace, type BirthProfile, birthClock, Gender } from '@/core/model';
+import { type BirthPlace, type BirthProfile, birthClock, birthPlace, Gender } from '@/core/model';
 import { FakeProfileRepository, FakeSettingsRepository } from '@/core/testing';
 import { CalendarMode } from '@/core/ui';
 import { civilDate } from '@/engine';
@@ -323,5 +323,65 @@ describe('OnboardingController', () => {
     for (let i = 0; i < 5; i++) model.next(); // -> Time, Place, Name, Review, save
     await model.whenIdle();
     expect(editing.saved).toEqual(saved);
+  });
+});
+
+describe('OnboardingController city search', () => {
+  // A made-up town far from every bundled city, so the online answer is new.
+  const azores = birthPlace('Ponta Delgada', 'Açores, Portugal', 37.74, -25.67, 'Atlantic/Azores');
+
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
+  const searching = () => {
+    const calls: { query: string; language: string }[] = [];
+    const placeSearch = {
+      search: (query: string, language: string) => {
+        calls.push({ query, language });
+        return Promise.resolve(query.startsWith('Ponta') ? [azores] : []);
+      },
+    };
+    const model = new OnboardingController({
+      settings,
+      profile: profiles,
+      isEditing: false,
+      today: TODAY,
+      wait: instant,
+      placeSearch,
+      language: () => 'pt-BR',
+    });
+    return { model, calls };
+  };
+
+  test('online places are added after the built-in ones', async () => {
+    const { model, calls } = searching();
+    model.setPlaceQuery('Ponta Delgada');
+    const builtIn = model.state.placeResults;
+
+    await jest.runAllTimersAsync();
+
+    expect(calls).toEqual([{ query: 'Ponta Delgada', language: 'pt-BR' }]);
+    expect(model.state.placeResults).toEqual([...builtIn, azores]);
+  });
+
+  test('an answer for an older query is not shown', async () => {
+    const { model } = searching();
+    model.setPlaceQuery('Ponta Delgada');
+    jest.advanceTimersByTime(1_000);
+    model.setPlaceQuery('Hà Nội');
+
+    await jest.runAllTimersAsync();
+
+    expect(model.state.placeResults).not.toContain(azores);
+  });
+
+  test('dispose stops a waiting search', async () => {
+    const { model, calls } = searching();
+    model.setPlaceQuery('Ponta Delgada');
+    model.dispose();
+
+    await jest.runAllTimersAsync();
+
+    expect(calls).toEqual([]);
   });
 });

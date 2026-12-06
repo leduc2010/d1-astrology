@@ -1189,6 +1189,10 @@
     "Dengan Venus di Aquarius, Anda cenderung mencintai sebagai sahabat terlebih dahulu, menghargai kemandirian dan hubungan yang autentik. Selera Anda orisinal dan sedikit tidak biasa, dan Anda menghargai orang yang membiarkan Anda menjadi diri sendiri sepenuhnya.",
     "Dengan Venus di Pisces, Anda cenderung mencintai dengan welas asih, imajinasi, dan hati yang lembut dan romantis. Selera Anda tertarik pada musik, seni, dan keindahan yang seperti mimpi, dan Anda menghargai kebaikan serta hubungan yang menyentuh jiwa."
   ],
+  "network_offline_body": "Nyalakan Wi-Fi atau data seluler untuk terus memakai aplikasi. Pesan ini tertutup sendiri begitu koneksi kembali.",
+  "network_offline_retry": "Coba lagi",
+  "network_offline_settings": "Buka setelan",
+  "network_offline_title": "Tidak ada koneksi internet",
   "nine_star_bodies": [
     "Adat mengaitkan La Hầu dengan kata-kata dan urusan dokumen. Bicaralah dengan hati-hati, baca kontrak dengan cermat, dan jalani bulan lunar ke-1 dan ke-7 dengan tenang.",
     "Adat mengaitkan Thổ Tú dengan kehidupan rumah tangga dan gesekan kecil. Buat rencana tetap sederhana, rawat rumah tangga, dan jalani bulan lunar ke-4 dan ke-8 dengan santai.",
@@ -1252,7 +1256,7 @@
   "onboarding_consent_chart_title": "Susun bagan dari tanggal, jam, dan tempat lahir saya",
   "onboarding_consent_cta": "Setuju dan lanjutkan",
   "onboarding_consent_privacy_body": "Ortus Destiny bekerja secara offline. Nama, tanggal, jam, dan tempat lahir Anda hanya disimpan di perangkat ini, tidak disertakan dalam cadangan cloud, dan tidak pernah dikirim ke pengiklan atau layanan analitik. Data penggunaan anonim hanya dikirim jika Anda mengaktifkannya.",
-  "onboarding_consent_privacy_body_rn": "Ortus Destiny bekerja secara offline. Nama, tanggal, jam, dan tempat lahir Anda hanya disimpan di perangkat ini, tidak disertakan dalam cadangan cloud, dan tidak pernah dikirim ke pengiklan atau layanan analitik. Data penggunaan dan laporan error anonim dikirim untuk membantu menyempurnakan aplikasi; isinya tidak pernah mencakup data kelahiran Anda.",
+  "onboarding_consent_privacy_body_rn": "Nama, tanggal, jam, dan tempat lahir Anda hanya disimpan di perangkat ini, tidak disertakan dalam cadangan cloud, dan tidak pernah dikirim ke pengiklan atau layanan analitik. Data penggunaan dan laporan error anonim dikirim untuk membantu menyempurnakan aplikasi; isinya tidak pernah mencakup data kelahiran Anda. Pencarian kota hanya mengirim teks yang Anda ketik ke server kami untuk mencari tempat.",
   "onboarding_consent_privacy_link": "Kebijakan privasi",
   "onboarding_consent_privacy_note": "Data kelahiran Anda tetap di perangkat ini dan tidak pernah dibagikan kepada pengiklan. Anda dapat menghapusnya kapan saja di Pengaturan.",
   "onboarding_consent_required": "Wajib",
@@ -1338,6 +1342,7 @@
   "onboarding_welcome_body": "Kalender lunar, bagan kelahiran, dan makna di balik hari Anda lahir.",
   "onboarding_welcome_cta": "Mulai",
   "palace_borrowed": "Tidak ada bintang utama di sini. Menurut tradisi, istana ini meminjam bintang utama dari istana seberangnya, {{p1}}, dibaca sedikit lebih lembut.",
+  "place_search_credit": "Data tempat: GeoNames (CC BY 4.0) melalui Open-Meteo",
   "premium_activated": "Aktif",
   "premium_back": "Kembali",
   "premium_benefit_ads": "Tanpa iklan, di seluruh aplikasi",

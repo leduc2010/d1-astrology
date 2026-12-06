@@ -551,7 +551,12 @@
     "lucky_cake_line_28": "Plant a small hope today and tend it gently.",
     "lucky_cake_line_29": "Harmony at home invites good fortune through the door.",
     "lucky_cake_line_30": "The road ahead is kinder than the road behind.",
-    "onboarding_consent_privacy_body_rn": "Ortus Destiny works offline. Your name, birth date, time and place are stored only on this device, are left out of cloud backups, and are never sent to advertisers or analytics. Anonymous usage data and crash reports are sent to help improve the app; they never include your birth details."
+    "onboarding_consent_privacy_body_rn": "Your name, birth date, time and place are stored only on this device, are left out of cloud backups, and are never sent to advertisers or analytics. Anonymous usage data and crash reports are sent to help improve the app; they never include your birth details. City search sends only the text you type to our server to look up places.",
+    "network_offline_title": "No internet connection",
+    "network_offline_body": "Turn on Wi-Fi or mobile data to keep using the app. This closes by itself once you are back online.",
+    "network_offline_settings": "Open settings",
+    "network_offline_retry": "Try again",
+    "place_search_credit": "Places: GeoNames (CC BY 4.0) via Open-Meteo"
   },
   "vi": {
     "ad_collapse": "Thu gọn quảng cáo",
@@ -1105,7 +1110,12 @@
     "lucky_cake_line_28": "Gieo một hy vọng nhỏ hôm nay và chăm nó thật nhẹ nhàng.",
     "lucky_cake_line_29": "Nhà êm ấm thì phúc lộc tự tìm đến cửa.",
     "lucky_cake_line_30": "Con đường phía trước hiền hòa hơn chặng đã qua.",
-    "onboarding_consent_privacy_body_rn": "Ortus Destiny hoạt động ngoại tuyến. Tên, ngày, giờ và nơi sinh chỉ lưu trên máy này, không nằm trong bản sao lưu đám mây và không bao giờ gửi cho quảng cáo hay phân tích. Số liệu sử dụng và báo lỗi ẩn danh được gửi để giúp cải thiện app, không bao giờ kèm thông tin ngày sinh của bạn."
+    "onboarding_consent_privacy_body_rn": "Tên, ngày, giờ và nơi sinh chỉ lưu trên máy này, không nằm trong bản sao lưu đám mây và không bao giờ gửi cho quảng cáo hay phân tích. Số liệu sử dụng và báo lỗi ẩn danh được gửi để giúp cải thiện app, không bao giờ kèm thông tin ngày sinh của bạn. Ô tìm thành phố chỉ gửi chữ bạn gõ đến máy chủ của chúng tôi để tra địa danh.",
+    "network_offline_title": "Không có kết nối mạng",
+    "network_offline_body": "Hãy bật Wi-Fi hoặc dữ liệu di động để tiếp tục dùng ứng dụng. Thông báo này tự đóng khi có mạng trở lại.",
+    "network_offline_settings": "Mở cài đặt",
+    "network_offline_retry": "Thử lại",
+    "place_search_credit": "Dữ liệu địa danh: GeoNames (CC BY 4.0) qua Open-Meteo"
   },
   "es": {
     "ad_collapse": "Contraer anuncio",
@@ -1659,7 +1669,12 @@
     "lucky_cake_line_28": "Siembra hoy una pequeña esperanza y cuídala con cariño.",
     "lucky_cake_line_29": "La armonía en casa abre la puerta a la buena fortuna.",
     "lucky_cake_line_30": "El camino que tienes delante es más amable que el que dejaste atrás.",
-    "onboarding_consent_privacy_body_rn": "Ortus Destiny funciona sin conexión. Tu nombre, fecha, hora y lugar de nacimiento se guardan solo en este dispositivo, quedan fuera de las copias de seguridad en la nube y nunca se envían a anunciantes ni a servicios de analítica. Se envían datos de uso e informes de errores anónimos para mejorar la app; nunca incluyen tus datos de nacimiento."
+    "onboarding_consent_privacy_body_rn": "Tu nombre, fecha, hora y lugar de nacimiento se guardan solo en este dispositivo, quedan fuera de las copias de seguridad en la nube y nunca se envían a anunciantes ni a servicios de analítica. Se envían datos de uso e informes de errores anónimos para mejorar la app; nunca incluyen tus datos de nacimiento. La búsqueda de ciudades solo envía a nuestro servidor el texto que escribes, para encontrar lugares.",
+    "network_offline_title": "Sin conexión a internet",
+    "network_offline_body": "Activa el wifi o los datos móviles para seguir usando la app. Este aviso se cierra solo cuando vuelvas a tener conexión.",
+    "network_offline_settings": "Abrir ajustes",
+    "network_offline_retry": "Reintentar",
+    "place_search_credit": "Lugares: GeoNames (CC BY 4.0) vía Open-Meteo"
   },
   "pt-BR": {
     "ad_collapse": "Recolher anúncio",
@@ -2213,7 +2228,12 @@
     "lucky_cake_line_28": "Plante hoje uma pequena esperança e cuide dela com carinho.",
     "lucky_cake_line_29": "Harmonia em casa abre a porta para a boa sorte.",
     "lucky_cake_line_30": "O caminho à frente é mais gentil do que o que ficou para trás.",
-    "onboarding_consent_privacy_body_rn": "O Ortus Destiny funciona off-line. Seu nome, data, hora e local de nascimento ficam armazenados só neste dispositivo, ficam fora dos backups na nuvem e nunca são enviados a anunciantes ou serviços de análise. Dados de uso e relatórios de falhas anônimos são enviados para melhorar o app; eles nunca incluem seus dados de nascimento."
+    "onboarding_consent_privacy_body_rn": "Seu nome, data, hora e local de nascimento ficam armazenados só neste dispositivo, ficam fora dos backups na nuvem e nunca são enviados a anunciantes ou serviços de análise. Dados de uso e relatórios de falhas anônimos são enviados para melhorar o app; eles nunca incluem seus dados de nascimento. A busca de cidades envia ao nosso servidor só o texto que você digita, para encontrar locais.",
+    "network_offline_title": "Sem conexão com a internet",
+    "network_offline_body": "Ative o Wi-Fi ou os dados móveis para continuar usando o app. Este aviso fecha sozinho quando a conexão voltar.",
+    "network_offline_settings": "Abrir configurações",
+    "network_offline_retry": "Tentar de novo",
+    "place_search_credit": "Locais: GeoNames (CC BY 4.0) via Open-Meteo"
   },
   "fr": {
     "ad_collapse": "Réduire l'annonce",
@@ -2767,7 +2787,12 @@
     "lucky_cake_line_28": "Semez aujourd'hui un petit espoir et prenez-en soin avec douceur.",
     "lucky_cake_line_29": "L'harmonie au foyer ouvre la porte à la bonne fortune.",
     "lucky_cake_line_30": "La route devant vous est plus douce que celle derrière vous.",
-    "onboarding_consent_privacy_body_rn": "Ortus Destiny fonctionne hors ligne. Votre nom, votre date, votre heure et votre lieu de naissance sont stockés uniquement sur cet appareil, exclus des sauvegardes cloud, et jamais envoyés aux annonceurs ni aux outils d’analyse. Des données d’usage et des rapports de plantage anonymes sont envoyés pour améliorer l’app ; ils ne contiennent jamais vos informations de naissance."
+    "onboarding_consent_privacy_body_rn": "Votre nom, votre date, votre heure et votre lieu de naissance sont stockés uniquement sur cet appareil, exclus des sauvegardes cloud, et jamais envoyés aux annonceurs ni aux outils d’analyse. Des données d’usage et des rapports de plantage anonymes sont envoyés pour améliorer l’app ; ils ne contiennent jamais vos informations de naissance. La recherche de ville n’envoie à notre serveur que le texte que vous tapez, pour trouver les lieux.",
+    "network_offline_title": "Pas de connexion internet",
+    "network_offline_body": "Activez le Wi-Fi ou les données mobiles pour continuer à utiliser l’app. Ce message se ferme tout seul dès que la connexion revient.",
+    "network_offline_settings": "Ouvrir les réglages",
+    "network_offline_retry": "Réessayer",
+    "place_search_credit": "Lieux : GeoNames (CC BY 4.0) via Open-Meteo"
   },
   "de": {
     "ad_collapse": "Anzeige einklappen",
@@ -3321,7 +3346,12 @@
     "lucky_cake_line_28": "Pflanze heute eine kleine Hoffnung und pflege sie behutsam.",
     "lucky_cake_line_29": "Harmonie im Zuhause lädt das Glück zur Tür herein.",
     "lucky_cake_line_30": "Der Weg vor dir ist freundlicher als der Weg hinter dir.",
-    "onboarding_consent_privacy_body_rn": "Ortus Destiny funktioniert offline. Name, Geburtsdatum, -zeit und -ort werden nur auf diesem Gerät gespeichert, von Cloud-Backups ausgenommen und nie an Werbetreibende oder Analysedienste gesendet. Anonyme Nutzungsdaten und Absturzberichte werden gesendet, um die App zu verbessern; sie enthalten nie deine Geburtsdaten."
+    "onboarding_consent_privacy_body_rn": "Name, Geburtsdatum, -zeit und -ort werden nur auf diesem Gerät gespeichert, von Cloud-Backups ausgenommen und nie an Werbetreibende oder Analysedienste gesendet. Anonyme Nutzungsdaten und Absturzberichte werden gesendet, um die App zu verbessern; sie enthalten nie deine Geburtsdaten. Die Ortssuche sendet nur den eingetippten Text an unseren Server, um Orte zu finden.",
+    "network_offline_title": "Keine Internetverbindung",
+    "network_offline_body": "Schalte WLAN oder mobile Daten ein, um die App weiter zu nutzen. Dieser Hinweis schließt sich von selbst, sobald du wieder online bist.",
+    "network_offline_settings": "Einstellungen öffnen",
+    "network_offline_retry": "Erneut versuchen",
+    "place_search_credit": "Orte: GeoNames (CC BY 4.0) über Open-Meteo"
   },
   "ru": {
     "ad_collapse": "Свернуть рекламу",
@@ -3875,7 +3905,12 @@
     "lucky_cake_line_28": "Посадите сегодня маленькую надежду и бережно ухаживайте за ней.",
     "lucky_cake_line_29": "Лад в доме открывает дверь удаче.",
     "lucky_cake_line_30": "Дорога впереди добрее, чем пройденный путь.",
-    "onboarding_consent_privacy_body_rn": "Ortus Destiny работает офлайн. Ваше имя, дата, время и место рождения хранятся только на этом устройстве, не попадают в облачные резервные копии и никогда не отправляются рекламодателям или в аналитику. Анонимные данные об использовании и отчёты о сбоях отправляются, чтобы улучшать приложение; они никогда не содержат данных о вашем рождении."
+    "onboarding_consent_privacy_body_rn": "Ваше имя, дата, время и место рождения хранятся только на этом устройстве, не попадают в облачные резервные копии и никогда не отправляются рекламодателям или в аналитику. Анонимные данные об использовании и отчёты о сбоях отправляются, чтобы улучшать приложение; они никогда не содержат данных о вашем рождении. Поиск города отправляет на наш сервер только введённый вами текст, чтобы найти место.",
+    "network_offline_title": "Нет подключения к интернету",
+    "network_offline_body": "Включите Wi-Fi или мобильный интернет, чтобы продолжить пользоваться приложением. Окно закроется само, когда связь появится.",
+    "network_offline_settings": "Открыть настройки",
+    "network_offline_retry": "Повторить",
+    "place_search_credit": "Места: GeoNames (CC BY 4.0) через Open-Meteo"
   },
   "hi": {
     "ad_collapse": "विज्ञापन छोटा करें",
@@ -4429,7 +4464,12 @@
     "lucky_cake_line_28": "आज एक छोटी-सी उम्मीद बोएँ और उसे प्यार से सींचें।",
     "lucky_cake_line_29": "घर का मेल-जोल सौभाग्य को द्वार तक बुलाता है।",
     "lucky_cake_line_30": "आगे का रास्ता पीछे छूटे रास्ते से ज़्यादा मेहरबान है।",
-    "onboarding_consent_privacy_body_rn": "Ortus Destiny ऑफ़लाइन काम करता है। आपका नाम, जन्म तिथि, समय और स्थान केवल इसी डिवाइस पर रखे जाते हैं, क्लाउड बैकअप में शामिल नहीं होते, और विज्ञापन या एनालिटिक्स को कभी नहीं भेजे जाते। ऐप को बेहतर बनाने के लिए गुमनाम उपयोग डेटा और क्रैश रिपोर्ट भेजी जाती हैं; इनमें आपकी जन्म जानकारी कभी नहीं होती।"
+    "onboarding_consent_privacy_body_rn": "आपका नाम, जन्म तिथि, समय और स्थान केवल इसी डिवाइस पर रखे जाते हैं, क्लाउड बैकअप में शामिल नहीं होते, और विज्ञापन या एनालिटिक्स को कभी नहीं भेजे जाते। ऐप को बेहतर बनाने के लिए गुमनाम उपयोग डेटा और क्रैश रिपोर्ट भेजी जाती हैं; इनमें आपकी जन्म जानकारी कभी नहीं होती। शहर खोज केवल आपका टाइप किया हुआ शब्द हमारे सर्वर पर भेजती है, ताकि स्थान मिल सके।",
+    "network_offline_title": "इंटरनेट कनेक्शन नहीं है",
+    "network_offline_body": "ऐप इस्तेमाल करते रहने के लिए वाई-फ़ाई या मोबाइल डेटा चालू करें। ऑनलाइन होते ही यह संदेश अपने आप बंद हो जाएगा।",
+    "network_offline_settings": "सेटिंग्स खोलें",
+    "network_offline_retry": "फिर से कोशिश करें",
+    "place_search_credit": "स्थान: GeoNames (CC BY 4.0), Open-Meteo के ज़रिए"
   },
   "id": {
     "ad_collapse": "Ciutkan iklan",
@@ -4983,7 +5023,12 @@
     "lucky_cake_line_28": "Tanamlah harapan kecil hari ini dan rawatlah dengan lembut.",
     "lucky_cake_line_29": "Rumah yang rukun mengundang rezeki masuk.",
     "lucky_cake_line_30": "Jalan di depan lebih ramah daripada jalan di belakang.",
-    "onboarding_consent_privacy_body_rn": "Ortus Destiny bekerja secara offline. Nama, tanggal, jam, dan tempat lahir Anda hanya disimpan di perangkat ini, tidak disertakan dalam cadangan cloud, dan tidak pernah dikirim ke pengiklan atau layanan analitik. Data penggunaan dan laporan error anonim dikirim untuk membantu menyempurnakan aplikasi; isinya tidak pernah mencakup data kelahiran Anda."
+    "onboarding_consent_privacy_body_rn": "Nama, tanggal, jam, dan tempat lahir Anda hanya disimpan di perangkat ini, tidak disertakan dalam cadangan cloud, dan tidak pernah dikirim ke pengiklan atau layanan analitik. Data penggunaan dan laporan error anonim dikirim untuk membantu menyempurnakan aplikasi; isinya tidak pernah mencakup data kelahiran Anda. Pencarian kota hanya mengirim teks yang Anda ketik ke server kami untuk mencari tempat.",
+    "network_offline_title": "Tidak ada koneksi internet",
+    "network_offline_body": "Nyalakan Wi-Fi atau data seluler untuk terus memakai aplikasi. Pesan ini tertutup sendiri begitu koneksi kembali.",
+    "network_offline_settings": "Buka setelan",
+    "network_offline_retry": "Coba lagi",
+    "place_search_credit": "Data tempat: GeoNames (CC BY 4.0) melalui Open-Meteo"
   },
   "ko": {
     "ad_collapse": "광고 접기",
@@ -5537,7 +5582,12 @@
     "lucky_cake_line_28": "오늘 작은 희망을 심고 다정하게 가꿔 보세요.",
     "lucky_cake_line_29": "집안의 화목이 복을 문 안으로 불러들여요.",
     "lucky_cake_line_30": "앞으로의 길은 지나온 길보다 더 너그러워요.",
-    "onboarding_consent_privacy_body_rn": "Ortus Destiny는 오프라인으로 작동해요. 이름, 생년월일, 태어난 시간과 장소는 이 기기에만 저장되고, 클라우드 백업에서 제외되며, 광고주나 분석 서비스로 절대 전송되지 않아요. 앱 개선을 위해 익명 사용 데이터와 오류 보고서가 전송돼요. 출생 정보는 절대 포함되지 않아요."
+    "onboarding_consent_privacy_body_rn": "이름, 생년월일, 태어난 시간과 장소는 이 기기에만 저장되고, 클라우드 백업에서 제외되며, 광고주나 분석 서비스로 절대 전송되지 않아요. 앱 개선을 위해 익명 사용 데이터와 오류 보고서가 전송돼요. 출생 정보는 절대 포함되지 않아요. 도시 검색은 장소를 찾기 위해 입력한 글자만 저희 서버로 보내요.",
+    "network_offline_title": "인터넷에 연결되어 있지 않아요",
+    "network_offline_body": "앱을 계속 사용하려면 Wi-Fi나 모바일 데이터를 켜 주세요. 다시 연결되면 이 창은 자동으로 닫혀요.",
+    "network_offline_settings": "설정 열기",
+    "network_offline_retry": "다시 시도",
+    "place_search_credit": "장소 데이터: GeoNames (CC BY 4.0), Open-Meteo 제공"
   },
   "zh": {
     "ad_collapse": "收起广告",
@@ -6091,7 +6141,12 @@
     "lucky_cake_line_28": "今天种下一个小小的希望，温柔地照料它。",
     "lucky_cake_line_29": "家庭和睦，福气自会登门。",
     "lucky_cake_line_30": "前方的路比走过的路更温柔。",
-    "onboarding_consent_privacy_body_rn": "Ortus Destiny 可离线使用。你的姓名、出生日期、时间与地点仅保存在本设备上，不会纳入云备份，也绝不会发送给广告商或分析服务。为改进应用，会发送匿名使用数据和崩溃报告，其中绝不包含你的出生信息。"
+    "onboarding_consent_privacy_body_rn": "你的姓名、出生日期、时间与地点仅保存在本设备上，不会纳入云备份，也绝不会发送给广告商或分析服务。为改进应用，会发送匿名使用数据和崩溃报告，其中绝不包含你的出生信息。城市搜索只会把你输入的文字发送到我们的服务器，用于查找地点。",
+    "network_offline_title": "没有网络连接",
+    "network_offline_body": "请打开 Wi-Fi 或移动数据以继续使用应用。网络恢复后此提示会自动关闭。",
+    "network_offline_settings": "打开设置",
+    "network_offline_retry": "重试",
+    "place_search_credit": "地点数据：GeoNames（CC BY 4.0），经由 Open-Meteo"
   },
   "ar": {
     "ad_collapse": "طي الإعلان",
@@ -6645,7 +6700,12 @@
     "lucky_cake_line_28": "ازرع اليوم أملًا صغيرًا واعتنِ به برفق.",
     "lucky_cake_line_29": "الوئام في البيت يفتح الباب للخير والبركة.",
     "lucky_cake_line_30": "الطريق أمامك ألطف من الطريق الذي خلفك.",
-    "onboarding_consent_privacy_body_rn": "يعمل Ortus Destiny دون اتصال. يُخزَّن اسمك وتاريخ ميلادك وساعته ومكانه على هذا الجهاز فقط، ويُستثنى من النسخ الاحتياطي السحابي، ولا يُرسل أبدًا إلى المعلنين أو خدمات التحليل. تُرسل بيانات استخدام وتقارير أعطال مجهولة للمساعدة في تحسين التطبيق، ولا تتضمن أبدًا بيانات ميلادك."
+    "onboarding_consent_privacy_body_rn": "يُخزَّن اسمك وتاريخ ميلادك وساعته ومكانه على هذا الجهاز فقط، ويُستثنى من النسخ الاحتياطي السحابي، ولا يُرسل أبدًا إلى المعلنين أو خدمات التحليل. تُرسل بيانات استخدام وتقارير أعطال مجهولة للمساعدة في تحسين التطبيق، ولا تتضمن أبدًا بيانات ميلادك. يرسل البحث عن المدن النص الذي تكتبه فقط إلى خادمنا للعثور على الأماكن.",
+    "network_offline_title": "لا يوجد اتصال بالإنترنت",
+    "network_offline_body": "شغّل Wi-Fi أو بيانات الجوال لمتابعة استخدام التطبيق. ستُغلق هذه الرسالة تلقائيًا عند عودة الاتصال.",
+    "network_offline_settings": "فتح الإعدادات",
+    "network_offline_retry": "إعادة المحاولة",
+    "place_search_credit": "بيانات الأماكن: GeoNames (CC BY 4.0) عبر Open-Meteo"
   },
   "nl": {
     "ad_collapse": "Advertentie inklappen",
@@ -7199,7 +7259,12 @@
     "lucky_cake_line_28": "Zaai vandaag een beetje hoop en koester het zachtjes.",
     "lucky_cake_line_29": "Harmonie in huis nodigt het geluk uit om binnen te komen.",
     "lucky_cake_line_30": "De weg voor je is vriendelijker dan de weg achter je.",
-    "onboarding_consent_privacy_body_rn": "Ortus Destiny werkt offline. Je naam, geboortedatum, -tijd en -plaats worden alleen op dit apparaat opgeslagen, blijven buiten cloudback-ups en worden nooit naar adverteerders of analysediensten gestuurd. Anonieme gebruiksgegevens en crashrapporten worden verstuurd om de app te verbeteren; ze bevatten nooit je geboortegegevens."
+    "onboarding_consent_privacy_body_rn": "Je naam, geboortedatum, -tijd en -plaats worden alleen op dit apparaat opgeslagen, blijven buiten cloudback-ups en worden nooit naar adverteerders of analysediensten gestuurd. Anonieme gebruiksgegevens en crashrapporten worden verstuurd om de app te verbeteren; ze bevatten nooit je geboortegegevens. Het zoeken naar een stad stuurt alleen de tekst die je typt naar onze server om plaatsen te vinden.",
+    "network_offline_title": "Geen internetverbinding",
+    "network_offline_body": "Zet wifi of mobiele data aan om de app te blijven gebruiken. Deze melding sluit vanzelf zodra je weer online bent.",
+    "network_offline_settings": "Instellingen openen",
+    "network_offline_retry": "Opnieuw proberen",
+    "place_search_credit": "Plaatsen: GeoNames (CC BY 4.0) via Open-Meteo"
   },
   "bn": {
     "ad_collapse": "বিজ্ঞাপন ছোট করুন",
@@ -7753,6 +7818,11 @@
     "lucky_cake_line_28": "আজ একটি ছোট্ট আশার বীজ বুনুন, আর যত্ন করে লালন করুন।",
     "lucky_cake_line_29": "ঘরের শান্তি সৌভাগ্যকে দরজায় ডেকে আনে।",
     "lucky_cake_line_30": "সামনের পথ পেছনের পথের চেয়ে বেশি সদয়।",
-    "onboarding_consent_privacy_body_rn": "Ortus Destiny অফলাইনে কাজ করে। আপনার নাম, জন্মতারিখ, সময় ও স্থান শুধু এই ডিভাইসে রাখা হয়, ক্লাউড ব্যাকআপে যায় না, আর কখনো বিজ্ঞাপন বা অ্যানালিটিক্সে পাঠানো হয় না। অ্যাপ উন্নত করতে নামহীন ব্যবহারের ডেটা ও ক্র্যাশ রিপোর্ট পাঠানো হয়; এতে কখনো আপনার জন্মের তথ্য থাকে না।"
+    "onboarding_consent_privacy_body_rn": "আপনার নাম, জন্মতারিখ, সময় ও স্থান শুধু এই ডিভাইসে রাখা হয়, ক্লাউড ব্যাকআপে যায় না, আর কখনো বিজ্ঞাপন বা অ্যানালিটিক্সে পাঠানো হয় না। অ্যাপ উন্নত করতে নামহীন ব্যবহারের ডেটা ও ক্র্যাশ রিপোর্ট পাঠানো হয়; এতে কখনো আপনার জন্মের তথ্য থাকে না। শহর খোঁজার সময় শুধু আপনার টাইপ করা লেখাটি আমাদের সার্ভারে পাঠানো হয়, জায়গা খুঁজে পেতে।",
+    "network_offline_title": "ইন্টারনেট সংযোগ নেই",
+    "network_offline_body": "অ্যাপটি ব্যবহার চালিয়ে যেতে ওয়াই-ফাই বা মোবাইল ডেটা চালু করুন। আবার অনলাইনে এলে এই বার্তাটি নিজে থেকেই বন্ধ হবে।",
+    "network_offline_settings": "সেটিংস খুলুন",
+    "network_offline_retry": "আবার চেষ্টা করুন",
+    "place_search_credit": "স্থানের তথ্য: GeoNames (CC BY 4.0), Open-Meteo-এর মাধ্যমে"
   }
 }

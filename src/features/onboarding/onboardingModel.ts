@@ -1,6 +1,9 @@
 import {
   delay,
   fixedOffsetZone,
+  mergePlaces,
+  type OnlinePlaceSearch,
+  PlaceLookup,
   type ProfileRepository,
   type ResolvedBirth,
   searchPlaces,
@@ -35,17 +38,24 @@ export interface OnboardingOptions {
   readonly isEditing?: boolean;
   /** How the build waits between tasks; tests pass an instant one. */
   readonly wait?: (millis: number) => Promise<void>;
+  /** Online city search through our proxy; null or absent searches the built-in list only. */
+  readonly placeSearch?: OnlinePlaceSearch | null;
+  /** The app language sent with a city search (results come back in it). */
+  readonly language?: () => string;
 }
 
 /**
  * First-launch flow: consent, birth date, time, place, name, review, then the chart build that
- * saves the profile. Everything stays on the device. With `isEditing` it is the owner's later
+ * saves the profile. Everything stays on the device; only the text typed into the city search goes
+ * to our proxy when the build has one. With `isEditing` it is the owner's later
  * correction instead: the saved details are filled in, it opens on the date and saves only the profile.
  */
 export class OnboardingController {
   private readonly dates: BirthDates;
   private readonly isEditing: boolean;
   private readonly wait: (millis: number) => Promise<void>;
+  private readonly places: PlaceLookup;
+  private readonly language: () => string;
   private readonly listeners = new Set<() => void>();
   private current: OnboardingUiState;
   private job: Promise<void> | null = null;
@@ -54,6 +64,8 @@ export class OnboardingController {
   constructor(private readonly options: OnboardingOptions) {
     this.isEditing = options.isEditing ?? false;
     this.wait = options.wait ?? delay;
+    this.places = new PlaceLookup(options.placeSearch ?? null);
+    this.language = options.language ?? (() => 'en');
     this.dates = new BirthDates(options.today);
     const base = onboardingUiState({
       step: this.isEditing ? OnboardingStep.Date : OnboardingStep.Welcome,
@@ -85,6 +97,7 @@ export class OnboardingController {
   /** Stops a running build when the screen goes away, like clearing the Kotlin view model. */
   dispose(): void {
     this.disposed = true;
+    this.places.cancel();
   }
 
   /** Undoes `dispose` when React mounts the same screen again (Strict Mode). */
@@ -146,8 +159,13 @@ export class OnboardingController {
 
   readonly setTimeUnknown = (unknown: boolean): void => this.update((s) => ({ ...s, isTimeUnknown: unknown }));
 
-  readonly setPlaceQuery = (query: string): void =>
+  /** Built-in matches at once, then online ones added after a pause in typing. */
+  readonly setPlaceQuery = (query: string): void => {
     this.update((s) => ({ ...s, placeQuery: query, placeResults: searchPlaces(query) }));
+    this.places.lookup(query, this.language(), (online) =>
+      this.update((s) => (s.placeQuery === query ? { ...s, placeResults: mergePlaces(s.placeResults, online) } : s)),
+    );
+  };
 
   readonly selectPlace = (place: BirthPlace): void => this.update((s) => ({ ...s, place }));
 

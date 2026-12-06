@@ -1189,6 +1189,10 @@
     "Với Sao Kim ở Bảo Bình, bạn thường yêu như một người bạn trước tiên, coi trọng sự độc lập và kết nối chân thật. Gu của bạn độc đáo và có phần khác lối mòn, và bạn quý những người để bạn được là chính mình trọn vẹn.",
     "Với Sao Kim ở Song Ngư, bạn thường yêu bằng lòng trắc ẩn, trí tưởng tượng và một trái tim lãng mạn dịu dàng. Gu của bạn hướng về âm nhạc, nghệ thuật và vẻ đẹp mơ màng, và bạn trân trọng lòng tốt cùng sự kết nối giữa những tâm hồn."
   ],
+  "network_offline_body": "Hãy bật Wi-Fi hoặc dữ liệu di động để tiếp tục dùng ứng dụng. Thông báo này tự đóng khi có mạng trở lại.",
+  "network_offline_retry": "Thử lại",
+  "network_offline_settings": "Mở cài đặt",
+  "network_offline_title": "Không có kết nối mạng",
   "nine_star_bodies": [
     "Theo phong tục, La Hầu gắn với lời nói và giấy tờ. Hãy nói năng cẩn trọng, đọc kỹ hợp đồng, và giữ tháng Giêng, tháng Bảy âm lịch thật bình thản.",
     "Theo phong tục, Thổ Tú gắn với việc nhà và những va chạm nhỏ. Giữ kế hoạch đơn giản, chăm lo gia đình, và đi chậm trong tháng Tư, tháng Tám âm lịch.",
@@ -1252,7 +1256,7 @@
   "onboarding_consent_chart_title": "Dựng lá số từ ngày, giờ, nơi sinh",
   "onboarding_consent_cta": "Đồng ý và tiếp tục",
   "onboarding_consent_privacy_body": "Ortus Destiny hoạt động ngoại tuyến. Tên, ngày, giờ và nơi sinh chỉ lưu trên máy này, không nằm trong bản sao lưu đám mây và không bao giờ gửi cho quảng cáo hay phân tích. Số liệu sử dụng ẩn danh chỉ được gửi khi bạn bật.",
-  "onboarding_consent_privacy_body_rn": "Ortus Destiny hoạt động ngoại tuyến. Tên, ngày, giờ và nơi sinh chỉ lưu trên máy này, không nằm trong bản sao lưu đám mây và không bao giờ gửi cho quảng cáo hay phân tích. Số liệu sử dụng và báo lỗi ẩn danh được gửi để giúp cải thiện app, không bao giờ kèm thông tin ngày sinh của bạn.",
+  "onboarding_consent_privacy_body_rn": "Tên, ngày, giờ và nơi sinh chỉ lưu trên máy này, không nằm trong bản sao lưu đám mây và không bao giờ gửi cho quảng cáo hay phân tích. Số liệu sử dụng và báo lỗi ẩn danh được gửi để giúp cải thiện app, không bao giờ kèm thông tin ngày sinh của bạn. Ô tìm thành phố chỉ gửi chữ bạn gõ đến máy chủ của chúng tôi để tra địa danh.",
   "onboarding_consent_privacy_link": "Chính sách quyền riêng tư",
   "onboarding_consent_privacy_note": "Dữ liệu ngày sinh chỉ nằm trên máy này và không bao giờ chia sẻ cho bên quảng cáo. Bạn có thể xóa bất cứ lúc nào trong Cài đặt.",
   "onboarding_consent_required": "Bắt buộc",
@@ -1338,6 +1342,7 @@
   "onboarding_welcome_body": "Lịch âm, lá số và những điều ẩn sau ngày sinh của bạn",
   "onboarding_welcome_cta": "Bắt đầu",
   "palace_borrowed": "Cung này không có chính tinh (vô chính diệu). Theo cách luận truyền thống, cung mượn chính tinh của cung đối diện là {{p1}}, và ý nghĩa được đọc nhẹ hơn.",
+  "place_search_credit": "Dữ liệu địa danh: GeoNames (CC BY 4.0) qua Open-Meteo",
   "premium_activated": "Đã kích hoạt",
   "premium_back": "Quay lại",
   "premium_benefit_ads": "Không quảng cáo trong toàn app",

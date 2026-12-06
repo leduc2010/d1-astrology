@@ -1,7 +1,8 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 
-import { civilOfEpochDay, useServices } from '@/core/data';
+import { civilOfEpochDay, placeSearchFromEnv, useServices } from '@/core/data';
 import { todayEpochDay } from '@/core/model';
+import { getAppLanguage } from '@/i18n';
 
 import { OnboardingController } from './onboardingModel';
 import type { OnboardingUiState } from './onboardingState';
@@ -13,7 +14,15 @@ import type { OnboardingUiState } from './onboardingState';
 export function useOnboardingModel(isEditing = false): readonly [OnboardingController, OnboardingUiState] {
   const { settings, profile } = useServices();
   const [controller] = useState(
-    () => new OnboardingController({ settings, profile, isEditing, today: civilOfEpochDay(todayEpochDay()) }),
+    () =>
+      new OnboardingController({
+        settings,
+        profile,
+        isEditing,
+        today: civilOfEpochDay(todayEpochDay()),
+        placeSearch: placeSearchFromEnv(),
+        language: getAppLanguage,
+      }),
   );
   useEffect(() => {
     controller.resume();

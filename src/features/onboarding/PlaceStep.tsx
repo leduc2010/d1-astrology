@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { deepEqual, PlaceCatalog } from '@/core/data';
+import { deepEqual, hasOnlinePlaceSearch, PlaceCatalog } from '@/core/data';
 import type { BirthPlace } from '@/core/model';
 import { Reveal } from '@/core/ui';
 import {
@@ -35,7 +35,7 @@ export type PlaceStepProps = {
   onContinue: () => void;
 };
 
-/** S01-05: search the bundled place list, or type coordinates for anywhere else. */
+/** S01-05: search the bundled place list (plus our proxy when online), or type coordinates for anywhere else. */
 export function PlaceStep({ state, onQueryChange, onPlaceSelect, onCoordinates, onBack, onContinue }: PlaceStepProps) {
   const t = useT();
   const [showCoordinates, setShowCoordinates] = useState(false);
@@ -79,6 +79,11 @@ export function PlaceStep({ state, onQueryChange, onPlaceSelect, onCoordinates, 
           <Reveal index={4}>
             <PlaceList places={places} chosen={chosen} state={state} onPlaceSelect={onPlaceSelect} />
           </Reveal>
+        )}
+        {searching && hasOnlinePlaceSearch() && (
+          <OrtusText variant="footnote" color={c.textMuted}>
+            {t.tf('place_search_credit')}
+          </OrtusText>
         )}
         <OrtusLinkButton
           text={t.tf('onboarding_place_manual')}

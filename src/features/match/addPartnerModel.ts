@@ -1,4 +1,4 @@
-import { isSouthVietnam, PlaceCatalog, searchPlaces, type PartnerRepository } from '@/core/data';
+import { isSouthVietnam, mergePlaces, PlaceCatalog, searchPlaces, type PartnerRepository } from '@/core/data';
 import {
   birthClock,
   type BirthClock,
@@ -58,6 +58,8 @@ export type AddPartnerAction =
   | { readonly type: 'minute'; readonly minute: number }
   | { readonly type: 'timeUnknown'; readonly unknown: boolean }
   | { readonly type: 'placeQuery'; readonly query: string }
+  /** Online city search results for [query]; ignored once the query has changed. */
+  | { readonly type: 'onlinePlaces'; readonly query: string; readonly places: readonly BirthPlace[] }
   | { readonly type: 'place'; readonly place: BirthPlace }
   | { readonly type: 'gender'; readonly gender: Gender }
   | { readonly type: 'relationship'; readonly relationship: Relationship }
@@ -117,6 +119,8 @@ function reduce(dates: BirthDates, s: AddPartnerState, a: AddPartnerAction): Add
       return { ...s, isTimeUnknown: a.unknown };
     case 'placeQuery':
       return { ...s, placeQuery: a.query, placeResults: searchPlaces(a.query) };
+    case 'onlinePlaces':
+      return a.query === s.placeQuery ? { ...s, placeResults: mergePlaces(s.placeResults, a.places) } : s;
     case 'place':
       return { ...s, place: a.place };
     case 'gender':
