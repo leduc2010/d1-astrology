@@ -134,6 +134,12 @@ describe('exact alarms', () => {
     expect(mocked.requestExactAlarmPermissionsAsync).toHaveBeenCalledTimes(1);
   });
 
+  test('the ask after onboarding never opens the page', async () => {
+    exactAlarms(false);
+    await expect(requestLuckyCakePermission(texts, { exactAlarms: false })).resolves.toBe('granted');
+    expect(mocked.requestExactAlarmPermissionsAsync).not.toHaveBeenCalled();
+  });
+
   test('never opens the page when exact alarms are already allowed', async () => {
     exactAlarms(true);
     await requestLuckyCakePermission(texts);

@@ -35,7 +35,7 @@ import {
   setLeaveAppListener,
 } from '@/core/ui';
 import { DesignSystemProvider, StarfieldBackground, useOrtusFonts, useReducedMotion } from '@/designsystem';
-import { useLuckyCakeSync } from '@/features/luckyCake';
+import { useLuckyCakeFirstAsk, useLuckyCakeSync } from '@/features/luckyCake';
 import { NoNetworkGate } from '@/features/network';
 import { AppSplash } from '@/features/splash';
 import { AdsProvider, useAdManager, useAdsVersion, useAppOpenAfterSplash, useAppOpenOnResume } from 'rn-ads';
@@ -183,7 +183,10 @@ function AppRoot() {
           <DesignSystemProvider reducedMotion={settings.reducedMotion}>
             <SoundProvider enabled={settings.soundEnabled}>
               <StarfieldBackground style={styles.fill}>
-                <LuckyCakeSync enabled={settings.luckyCakeEnabled} />
+                <LuckyCakeSync
+                  enabled={settings.luckyCakeEnabled}
+                  active={splashDone && settings.onboardingCompleted && profile !== null}
+                />
                 <PremiumOfferedProvider value={PREMIUM_ENABLED && remote.premiumEnabled}>
                   <AdsProvider manager={ads.manager}>
                     <AdsLifecycle active={splashDone} returning={returning === true} />
@@ -210,9 +213,23 @@ function AppRoot() {
   );
 }
 
-/** Books (or clears) the morning lucky cake notifications; renders nothing. */
-function LuckyCakeSync({ enabled }: { enabled: boolean }) {
+/**
+ * Books (or clears) the morning lucky cake notifications, and asks for notifications once the main
+ * app is on screen (the lucky cake is on by default); renders nothing.
+ */
+function LuckyCakeSync({ enabled, active }: { enabled: boolean; active: boolean }) {
+  const { settings, ads } = useServices();
+  const save = useCallback(
+    (next: boolean) => {
+      settings.setLuckyCakeEnabled(next).catch(() => {
+        // Not saved: the next launch asks again, which the system answers without a prompt.
+      });
+    },
+    [settings],
+  );
+  const busy = useCallback(() => ads.manager.isShowingFullScreen || ads.manager.isLoadingForShow, [ads]);
   useLuckyCakeSync(enabled);
+  useLuckyCakeFirstAsk({ active, enabled, save, busy });
   return null;
 }
 

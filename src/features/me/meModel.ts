@@ -48,7 +48,7 @@ export const DEFAULT_ME_UI_STATE: MeUiState = Object.freeze({
   reducedMotion: false,
   weekStart: WeekStart.MONDAY,
   showLunarInCalendar: true,
-  luckyCakeEnabled: false,
+  luckyCakeEnabled: DEFAULT_SETTINGS.luckyCakeEnabled,
 });
 
 export interface MeSources {

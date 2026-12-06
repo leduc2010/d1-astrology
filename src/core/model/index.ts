@@ -237,7 +237,10 @@ export interface UserSettings {
   readonly language: string | null;
   /** How the Vedic chart is drawn. RN-only. */
   readonly vedicChartStyle: VedicChartStyle;
-  /** A local "lucky cake" notification every morning. RN-only. Off until the owner turns it on. */
+  /**
+   * A local "lucky cake" notification every morning. RN-only. On by default; the app asks for
+   * notifications once after onboarding, and a refusal turns it off.
+   */
   readonly luckyCakeEnabled: boolean;
 }
 
@@ -254,7 +257,7 @@ export const DEFAULT_SETTINGS: UserSettings = Object.freeze({
   matchAiConsent: false,
   language: null,
   vedicChartStyle: VedicChartStyle.NORTH,
-  luckyCakeEnabled: false,
+  luckyCakeEnabled: true,
 });
 
 const MS_PER_DAY = 86_400_000;

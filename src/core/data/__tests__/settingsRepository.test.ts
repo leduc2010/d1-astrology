@@ -60,15 +60,15 @@ describe('DataStoreSettingsRepository', () => {
     expect((await repo.load()).vedicChartStyle).toBe(VedicChartStyle.SOUTH);
   });
 
-  test('the lucky cake starts off and can be turned on and off', async () => {
+  test('the lucky cake starts on and can be turned off and on', async () => {
     const repo = repository();
-    expect((await repo.load()).luckyCakeEnabled).toBe(false);
-
-    await repo.setLuckyCakeEnabled(true);
     expect((await repo.load()).luckyCakeEnabled).toBe(true);
 
     await repo.setLuckyCakeEnabled(false);
     expect((await repo.load()).luckyCakeEnabled).toBe(false);
+
+    await repo.setLuckyCakeEnabled(true);
+    expect((await repo.load()).luckyCakeEnabled).toBe(true);
   });
 
   test('clear brings back the defaults', async () => {

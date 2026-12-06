@@ -15,12 +15,16 @@ export {
   requestLuckyCakePermission,
   syncLuckyCake,
   type LuckyCakePermission,
+  type LuckyCakePermissionOptions,
   type LuckyCakeTexts,
 } from './luckyCakeNotifications';
 export {
+  LUCKY_CAKE_FIRST_ASK_DELAY_MS,
   LUCKY_CAKE_SUPPORTED,
   luckyCakeTimeLabel,
+  useLuckyCakeFirstAsk,
   useLuckyCakeSync,
   useLuckyCakeToggle,
+  type LuckyCakeFirstAsk,
   type LuckyCakeToggle,
 } from './useLuckyCake';

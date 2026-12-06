@@ -66,12 +66,21 @@ async function ensureChannel(texts: Pick<LuckyCakeTexts, 'channelName' | 'channe
   });
 }
 
+export interface LuckyCakePermissionOptions {
+  /**
+   * Also open Android's "Alarms & reminders" page when it is not allowed yet. True when the owner
+   * taps the switch; the one ask after onboarding skips it, so no settings page opens by itself.
+   */
+  readonly exactAlarms?: boolean;
+}
+
 /**
- * Called only when the owner turns the lucky cake on: asks the system once if it still may.
- * A refusal is kept: nothing asks again until the owner taps the switch again.
+ * Asks the system once if it still may: when the owner turns the lucky cake on, and once after
+ * onboarding (it is on by default). A refusal is kept: nothing asks again on its own.
  */
 export async function requestLuckyCakePermission(
   texts: Pick<LuckyCakeTexts, 'channelName' | 'channelDescription'>,
+  { exactAlarms = true }: LuckyCakePermissionOptions = {},
 ): Promise<LuckyCakePermission> {
   if (!supported()) return 'blocked';
   await ensureChannel(texts);
@@ -84,7 +93,7 @@ export async function requestLuckyCakePermission(
           }),
         )
       : current;
-  if (answer === 'granted') await askExactAlarms();
+  if (answer === 'granted' && exactAlarms) await askExactAlarms();
   return answer;
 }
 
