@@ -7,6 +7,7 @@ import {
   LUCKY_CAKE_LINE_COUNT,
   LUCKY_CAKE_LINE_KEYS,
   luckyCakeLineKey,
+  luckyCakeTodayId,
   planLuckyCakeMornings,
 } from '../luckyCakePlan';
 
@@ -81,5 +82,17 @@ describe('planLuckyCakeMornings', () => {
     expect(Object.isFrozen(plan)).toBe(true);
     expect(Object.isFrozen(plan[0])).toBe(true);
     expect(planLuckyCakeMornings(new Date(2031, 0, 20), -2)).toHaveLength(0);
+  });
+});
+
+describe('luckyCakeTodayId', () => {
+  test('is the local date of now, before and after 08:00', () => {
+    expect(luckyCakeTodayId(new Date(2031, 0, 5, 6, 0))).toBe('lucky-cake-2031-01-05');
+    expect(luckyCakeTodayId(new Date(2031, 0, 5, 23, 59))).toBe('lucky-cake-2031-01-05');
+  });
+
+  test("matches the id the plan gives that morning", () => {
+    const early = new Date(2031, 0, 5, 7, 0);
+    expect(planLuckyCakeMornings(early)[0].id).toBe(luckyCakeTodayId(early));
   });
 });

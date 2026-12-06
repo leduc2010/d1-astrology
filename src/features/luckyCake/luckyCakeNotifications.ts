@@ -3,7 +3,12 @@ import { AndroidImportance, IosAuthorizationStatus } from 'expo-notifications';
 import { Platform } from 'react-native';
 
 import type { Helpers, StringKey } from '@/i18n';
-import { LUCKY_CAKE_ID_PREFIX, planLuckyCakeMornings, type LuckyCakeMorning } from './luckyCakePlan';
+import {
+  LUCKY_CAKE_ID_PREFIX,
+  luckyCakeTodayId,
+  planLuckyCakeMornings,
+  type LuckyCakeMorning,
+} from './luckyCakePlan';
 
 /** Android channel of the morning lucky cake; the owner can tune or silence it in system settings. */
 export const LUCKY_CAKE_CHANNEL_ID = 'lucky-cake';
@@ -71,11 +76,32 @@ export async function requestLuckyCakePermission(
   if (!supported()) return 'blocked';
   await ensureChannel(texts);
   const current = await readLuckyCakePermission();
-  if (current !== 'askable') return current;
-  const answer = await Notifications.requestPermissionsAsync({
-    ios: { allowAlert: true, allowSound: true, allowBadge: false },
-  });
-  return permissionOf(answer);
+  const answer =
+    current === 'askable'
+      ? permissionOf(
+          await Notifications.requestPermissionsAsync({
+            ios: { allowAlert: true, allowSound: true, allowBadge: false },
+          }),
+        )
+      : current;
+  if (answer === 'granted') await askExactAlarms();
+  return answer;
+}
+
+/**
+ * Android 12+: without "Alarms & reminders" the mornings are inexact alarms the system may hold up
+ * to an hour (Android 14+ denies it by default). Opens that settings page if it is not allowed yet
+ * and resolves when the owner comes back. Optional: a failure leaves the mornings inexact.
+ */
+async function askExactAlarms(): Promise<void> {
+  if (Platform.OS !== 'android') return;
+  try {
+    const exact = await Notifications.getExactAlarmPermissionsAsync();
+    if (exact.granted) return;
+    await Notifications.requestExactAlarmPermissionsAsync();
+  } catch {
+    // Settings page unavailable: the mornings stay inexact, notifications still work.
+  }
 }
 
 /** A lucky cake that arrives while the app is open still shows, quietly. Set once at start-up. */
@@ -122,7 +148,9 @@ async function runSync({ enabled, texts, now }: LuckyCakeSync): Promise<number> 
   await ensureChannel(texts);
   const mornings = planLuckyCakeMornings(now);
   await bookMornings(mornings, texts);
-  await cancelOwn(new Set(mornings.map((morning) => morning.id)));
+  // Today's morning is kept even once 08:00 has passed: without exact alarms Android may deliver it
+  // up to an hour late, and opening the app in that hour must not cancel it.
+  await cancelOwn(new Set([luckyCakeTodayId(now), ...mornings.map((morning) => morning.id)]));
   return mornings.length;
 }
 

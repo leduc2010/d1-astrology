@@ -39,6 +39,14 @@ const localDate = (date: Date): string =>
   `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
 
 /**
+ * The id of today's morning (local date of [now]), booked or not. A sync after 08:00 plans from
+ * tomorrow but must not cancel this one: an inexact alarm may still be waiting to be delivered.
+ */
+export function luckyCakeTodayId(now: Date): string {
+  return `${LUCKY_CAKE_ID_PREFIX}${localDate(now)}`;
+}
+
+/**
  * The next [count] mornings at 08:00 local time: today's if 08:00 is still ahead, else from tomorrow.
  * Built from local date parts, so a daylight-saving change keeps the clock time.
  */

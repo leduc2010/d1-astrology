@@ -19,6 +19,8 @@ jest.mock('expo-notifications', () => ({
   SchedulableTriggerInputTypes: { DATE: 'date' },
   getPermissionsAsync: jest.fn(),
   requestPermissionsAsync: jest.fn(),
+  getExactAlarmPermissionsAsync: jest.fn(),
+  requestExactAlarmPermissionsAsync: jest.fn(() => Promise.resolve({ granted: true })),
   setNotificationChannelAsync: jest.fn(() => Promise.resolve(null)),
   setNotificationHandler: jest.fn(),
   getAllScheduledNotificationsAsync: jest.fn(() => Promise.resolve([])),
@@ -34,6 +36,9 @@ const BLOCKED = { granted: false, canAskAgain: false, status: 'denied' };
 
 const permissions = (status: object) =>
   mocked.getPermissionsAsync.mockResolvedValue(status as Notifications.NotificationPermissionsStatus);
+
+const exactAlarms = (granted: boolean) =>
+  mocked.getExactAlarmPermissionsAsync.mockResolvedValue({ granted } as Notifications.PermissionResponse);
 
 const scheduled = (...ids: string[]) =>
   mocked.getAllScheduledNotificationsAsync.mockResolvedValue(
@@ -51,6 +56,7 @@ beforeEach(() => {
   setOs('android');
   scheduled();
   permissions(GRANTED);
+  exactAlarms(true);
 });
 
 afterAll(() => setOs(originalOs));
@@ -109,7 +115,80 @@ describe('permission', () => {
   });
 });
 
+describe('exact alarms', () => {
+  test('after a grant on Android, opens "Alarms & reminders" when not allowed yet', async () => {
+    permissions(ASKABLE);
+    mocked.requestPermissionsAsync.mockResolvedValue(GRANTED as Notifications.NotificationPermissionsStatus);
+    exactAlarms(false);
+
+    await expect(requestLuckyCakePermission(texts)).resolves.toBe('granted');
+
+    expect(mocked.requestExactAlarmPermissionsAsync).toHaveBeenCalledTimes(1);
+    const notifyOrder = mocked.requestPermissionsAsync.mock.invocationCallOrder[0];
+    expect(notifyOrder).toBeLessThan(mocked.requestExactAlarmPermissionsAsync.mock.invocationCallOrder[0]);
+  });
+
+  test('also asks when notifications were already allowed', async () => {
+    exactAlarms(false);
+    await expect(requestLuckyCakePermission(texts)).resolves.toBe('granted');
+    expect(mocked.requestExactAlarmPermissionsAsync).toHaveBeenCalledTimes(1);
+  });
+
+  test('never opens the page when exact alarms are already allowed', async () => {
+    exactAlarms(true);
+    await requestLuckyCakePermission(texts);
+    expect(mocked.requestExactAlarmPermissionsAsync).not.toHaveBeenCalled();
+  });
+
+  test('never asks without the notification permission', async () => {
+    exactAlarms(false);
+    permissions(ASKABLE);
+    mocked.requestPermissionsAsync.mockResolvedValue(BLOCKED as Notifications.NotificationPermissionsStatus);
+    await expect(requestLuckyCakePermission(texts)).resolves.toBe('blocked');
+    permissions(BLOCKED);
+    await expect(requestLuckyCakePermission(texts)).resolves.toBe('blocked');
+    expect(mocked.getExactAlarmPermissionsAsync).not.toHaveBeenCalled();
+    expect(mocked.requestExactAlarmPermissionsAsync).not.toHaveBeenCalled();
+  });
+
+  test('never asks on iOS', async () => {
+    setOs('ios');
+    exactAlarms(false);
+    await expect(requestLuckyCakePermission(texts)).resolves.toBe('granted');
+    expect(mocked.getExactAlarmPermissionsAsync).not.toHaveBeenCalled();
+    expect(mocked.requestExactAlarmPermissionsAsync).not.toHaveBeenCalled();
+  });
+
+  test('a failure still reports notifications as allowed', async () => {
+    exactAlarms(false);
+    mocked.requestExactAlarmPermissionsAsync.mockRejectedValueOnce(new Error('not declared'));
+    await expect(requestLuckyCakePermission(texts)).resolves.toBe('granted');
+
+    mocked.getExactAlarmPermissionsAsync.mockRejectedValueOnce(new Error('no alarm manager'));
+    await expect(requestLuckyCakePermission(texts)).resolves.toBe('granted');
+  });
+});
+
 describe('syncLuckyCake', () => {
+  test("a sync after 08:00 keeps today's morning that is still waiting", async () => {
+    const lateMorning = new Date(2031, 4, 9, 8, 30);
+    scheduled('lucky-cake-2031-05-08', 'lucky-cake-2031-05-09', 'lucky-cake-2031-05-10');
+
+    await syncLuckyCake({ enabled: true, texts, now: lateMorning });
+
+    const booked = mocked.scheduleNotificationAsync.mock.calls.map(([request]) => request.identifier);
+    expect(booked[0]).toBe('lucky-cake-2031-05-10');
+    expect(booked).not.toContain('lucky-cake-2031-05-09');
+    const cancelled = mocked.cancelScheduledNotificationAsync.mock.calls.map(([id]) => id);
+    expect(cancelled).toEqual(['lucky-cake-2031-05-08']);
+  });
+
+  test("turning it off still clears today's waiting morning", async () => {
+    scheduled('lucky-cake-2031-05-09');
+    await syncLuckyCake({ enabled: false, texts, now: new Date(2031, 4, 9, 8, 30) });
+    expect(mocked.cancelScheduledNotificationAsync).toHaveBeenCalledWith('lucky-cake-2031-05-09');
+  });
+
   test('books one notification per morning at 08:00 with the day line', async () => {
     await expect(syncLuckyCake({ enabled: true, texts, now: MORNING })).resolves.toBe(LUCKY_CAKE_DAYS_AHEAD);
 
