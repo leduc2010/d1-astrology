@@ -9,14 +9,12 @@ import { DEFAULT_SETTINGS, type UserSettings } from "@/core/model";
 import { saveQuietly, type ScreenModel } from "@/core/ui";
 
 export interface PrivacyUiState {
-  readonly personalizedTips: boolean;
   /** RN-only: Ask AI may send questions and a chart summary to the online guide. */
   readonly aiConsent: boolean;
   readonly erase: EraseStatus;
 }
 
 export const DEFAULT_PRIVACY_UI_STATE: PrivacyUiState = Object.freeze({
-  personalizedTips: false,
   aiConsent: false,
   erase: EraseStatus.Idle,
 });
@@ -28,13 +26,12 @@ export function privacyUiState(
   status: EraseStatus,
 ): PrivacyUiState {
   return Object.freeze({
-    personalizedTips: settings.personalizedTips,
     aiConsent: settings.aiConsent,
     erase: requested ? status : EraseStatus.Idle,
   });
 }
 
-/** Kotlin `PrivacyViewModel`: the consents left as switches (chart tips, Ask AI), and erase-all through the app-wide eraser. */
+/** Kotlin `PrivacyViewModel`: the consent left as a switch (Ask AI), and erase-all through the app-wide eraser. */
 export class PrivacyModel implements ScreenModel<PrivacyUiState> {
   private requested = false;
   private readonly ui: MutableState<PrivacyUiState>;
@@ -61,8 +58,6 @@ export class PrivacyModel implements ScreenModel<PrivacyUiState> {
   setAiConsent = (enabled: boolean): Promise<void> =>
     saveQuietly(() => this.settingsRepository.setAiConsent(enabled));
 
-  setPersonalizedTips = (enabled: boolean): Promise<void> =>
-    saveQuietly(() => this.settingsRepository.setPersonalizedTips(enabled));
 
   /** Erases everything through the app-wide [DataEraser], which outlives this screen. */
   eraseAll = (): Promise<void> => {

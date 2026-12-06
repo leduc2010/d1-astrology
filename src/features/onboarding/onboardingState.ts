@@ -60,7 +60,6 @@ export interface OnboardingUiState {
   readonly step: OnboardingStep;
   /** The owner correcting saved details rather than a first launch. */
   readonly isEditing: boolean;
-  readonly personalizedTips: boolean;
   readonly date: DateInput;
   readonly dateCheck: DateCheck | null;
   readonly years: readonly number[];
@@ -85,7 +84,6 @@ export function onboardingUiState(fields: Partial<OnboardingUiState> = {}): Onbo
   return {
     step: OnboardingStep.Welcome,
     isEditing: false,
-    personalizedTips: false,
     date: dateInput(),
     dateCheck: null,
     years: [],

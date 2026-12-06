@@ -28,7 +28,7 @@ import { PrivacyModel } from "./privacyModel";
 import { useScreenModel } from "@/core/ui";
 
 /**
- * S10-07: one switch per consent (RN: analytics and ad personalization have none, they are on), and a way to take everything off the device. Once everything
+ * S10-07: one switch per consent (RN: only Ask AI and ad choices; analytics and ads are on, chart tips are gone), and a way to take everything off the device. Once everything
  * is gone the root layout starts over at onboarding, so this screen does not navigate itself.
  */
 export function PrivacyScreen() {
@@ -54,6 +54,9 @@ export function PrivacyScreen() {
     };
   }, [services]);
 
+  // Ask AI and (where the law applies) ad choices are the only consent rows left.
+  const hasConsents = services.askAi !== null || adChoices;
+
   // A failed erase closes the sheet so its callout shows (Kotlin `LaunchedEffect(state.erase)`).
   const erase = () =>
     void model.eraseAll().then(() => {
@@ -72,43 +75,40 @@ export function PrivacyScreen() {
           />
         }
       >
-        <Reveal index={0}>
-          <SectionLabel text={t.tf("privacy_consents")} />
-        </Reveal>
-        <Reveal index={1}>
-          <OrtusCard contentPadding={OrtusSpacing.none}>
-            <OrtusListRow
-              title={t.tf("privacy_tips_title")}
-              subtitle={t.tf("privacy_tips_subtitle")}
-              trailing={RowTrailing.toggle(
-                state.personalizedTips,
-                (on) => void model.setPersonalizedTips(on),
-              )}
-              showDivider={services.askAi !== null || adChoices}
-            />
-            {services.askAi !== null ? (
-              <OrtusListRow
-                title={t.tf("privacy_ai_title")}
-                subtitle={t.tf("privacy_ai_subtitle")}
-                trailing={RowTrailing.toggle(
-                  state.aiConsent,
-                  (on) => void model.setAiConsent(on),
-                )}
-                showDivider={adChoices}
-              />
-            ) : null}
-            {adChoices ? (
-              <OrtusListRow
-                title={t.tf("privacy_ad_choices_title")}
-                subtitle={t.tf("privacy_ad_choices_subtitle")}
-                trailing={RowTrailing.Chevron}
-                onPress={() =>
-                  void services.ads.manager.showPrivacyOptions().catch(() => undefined)
-                }
-              />
-            ) : null}
-          </OrtusCard>
-        </Reveal>
+        {hasConsents ? (
+          <Reveal index={0}>
+            <SectionLabel text={t.tf("privacy_consents")} />
+          </Reveal>
+        ) : null}
+        {hasConsents ? (
+          <Reveal index={1}>
+            <OrtusCard contentPadding={OrtusSpacing.none}>
+              {services.askAi !== null ? (
+                <OrtusListRow
+                  title={t.tf("privacy_ai_title")}
+                  subtitle={t.tf("privacy_ai_subtitle")}
+                  trailing={RowTrailing.toggle(
+                    state.aiConsent,
+                    (on) => void model.setAiConsent(on),
+                  )}
+                  showDivider={adChoices}
+                />
+              ) : null}
+              {adChoices ? (
+                <OrtusListRow
+                  title={t.tf("privacy_ad_choices_title")}
+                  subtitle={t.tf("privacy_ad_choices_subtitle")}
+                  trailing={RowTrailing.Chevron}
+                  onPress={() =>
+                    void services.ads.manager
+                      .showPrivacyOptions()
+                      .catch(() => undefined)
+                  }
+                />
+              ) : null}
+            </OrtusCard>
+          </Reveal>
+        ) : null}
         <Reveal index={2}>
           <OrtusCallout
             text={t.tf("privacy_on_device")}

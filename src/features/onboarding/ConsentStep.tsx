@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { Reveal } from '@/core/ui';
 import {
@@ -12,7 +12,6 @@ import {
   OrtusIcons,
   OrtusLinkButton,
   OrtusSpacing,
-  OrtusStroke,
   OrtusText,
 } from '@/designsystem';
 import { useT } from '@/i18n';
@@ -22,13 +21,12 @@ import { ContinueButton, StepScaffold } from './StepScaffold';
 
 export type ConsentStepProps = {
   state: OnboardingUiState;
-  onTipsChange: (enabled: boolean) => void;
   onBack: () => void;
   onContinue: () => void;
 };
 
-/** S01-02: what the app needs (always on) and what the user may allow. */
-export function ConsentStep({ state, onTipsChange, onBack, onContinue }: ConsentStepProps) {
+/** S01-02: what the app needs (always on). RN: no optional consents are asked here. */
+export function ConsentStep({ state, onBack, onContinue }: ConsentStepProps) {
   const t = useT();
   const [showPrivacy, setShowPrivacy] = useState(false);
   return (
@@ -50,13 +48,6 @@ export function ConsentStep({ state, onTipsChange, onBack, onContinue }: Consent
               onCheckedChange={null}
               description={t.tf('onboarding_consent_chart_body')}
               badge={t.tf('onboarding_consent_required')}
-            />
-            <View style={styles.divider} />
-            <OrtusCheckboxRow
-              title={t.tf('onboarding_consent_tips_title')}
-              checked={state.personalizedTips}
-              onCheckedChange={onTipsChange}
-              description={t.tf('onboarding_consent_tips_body')}
             />
           </OrtusCard>
         </Reveal>
@@ -83,6 +74,5 @@ export function ConsentStep({ state, onTipsChange, onBack, onContinue }: Consent
 }
 
 const styles = StyleSheet.create({
-  divider: { height: OrtusStroke.hairline, backgroundColor: c.divider },
   sheetBody: { paddingBottom: OrtusSpacing.xl },
 });

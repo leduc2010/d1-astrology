@@ -37,18 +37,14 @@ describe("PrivacyViewModel", () => {
   test("each consent switches on its own", async () => {
     const model = subscribed();
 
-    await model.setPersonalizedTips(true);
-    expect(model.state.current()).toEqual({
-      ...DEFAULT_PRIVACY_UI_STATE,
-      personalizedTips: true,
-    });
-
     await model.setAiConsent(true);
-    await model.setPersonalizedTips(false);
     expect(model.state.current()).toEqual({
       ...DEFAULT_PRIVACY_UI_STATE,
       aiConsent: true,
     });
+
+    await model.setAiConsent(false);
+    expect(model.state.current()).toEqual(DEFAULT_PRIVACY_UI_STATE);
   });
 
   test("erase forgets everyone, the owner and every setting", async () => {
