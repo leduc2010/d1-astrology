@@ -66,9 +66,12 @@
         {
           "icon": "./assets/notification-icon.png",
           "color": "#D8B46A",
+          "largeIcon": "./assets/lucky-cake/lucky-cake-icon.png",
           "enableRemoteNotifications": false
         }
-      ]
+      ],
+      "expo-asset",
+      "./plugins/withLuckyCakePicture"
     ],
     "scheme": "ortusdestiny",
     "backgroundColor": "#0B0820",

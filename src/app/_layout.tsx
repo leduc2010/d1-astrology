@@ -35,7 +35,7 @@ import {
   setLeaveAppListener,
 } from '@/core/ui';
 import { DesignSystemProvider, StarfieldBackground, useOrtusFonts, useReducedMotion } from '@/designsystem';
-import { useLuckyCakeFirstAsk, useLuckyCakeSync } from '@/features/luckyCake';
+import { useLuckyCakeFirstAsk, useLuckyCakeOpen, useLuckyCakeSync } from '@/features/luckyCake';
 import { NoNetworkGate } from '@/features/network';
 import { AppSplash } from '@/features/splash';
 import { AdsProvider, useAdManager, useAdsVersion, useAppOpenAfterSplash, useAppOpenOnResume } from 'rn-ads';
@@ -47,7 +47,7 @@ import {
   type LanguageCode,
   setAppLanguage,
 } from '@/i18n';
-import { Paths, restartAtOnboarding } from '@/navigation/routes';
+import { navigateToLuckyCake, Paths, restartAtOnboarding } from '@/navigation/routes';
 import { SoundProvider } from '@/sound';
 
 /** Whether this build sells Premium at all (Kotlin `BuildConfig.PREMIUM_ENABLED`, off by default). */
@@ -214,8 +214,9 @@ function AppRoot() {
 }
 
 /**
- * Books (or clears) the morning lucky cake notifications, and asks for notifications once the main
- * app is on screen (the lucky cake is on by default); renders nothing.
+ * Books (or clears) the morning lucky cake notifications, asks for notifications once the main app
+ * is on screen (the lucky cake is on by default), and opens a morning's page when its notification
+ * is tapped; renders nothing.
  */
 function LuckyCakeSync({ enabled, active }: { enabled: boolean; active: boolean }) {
   const { settings, ads } = useServices();
@@ -230,6 +231,7 @@ function LuckyCakeSync({ enabled, active }: { enabled: boolean; active: boolean 
   const busy = useCallback(() => ads.manager.isShowingFullScreen || ads.manager.isLoadingForShow, [ads]);
   useLuckyCakeSync(enabled);
   useLuckyCakeFirstAsk({ active, enabled, save, busy });
+  useLuckyCakeOpen(active, navigateToLuckyCake);
   return null;
 }
 

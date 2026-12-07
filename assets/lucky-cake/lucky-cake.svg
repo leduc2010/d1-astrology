@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="512" viewBox="0 0 1024 512">
+  <!-- The morning lucky cake (a fortune cookie with its slip), drawn for Ortus Destiny in the app palette.
+       Rendered to lucky-cake.jpg (1024x512, Android big picture, iOS attachment, the in-app page) and
+       lucky-cake-icon.png (512x512 centre crop, the Android large icon) by `npm run art:lucky-cake`. -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="72%">
+      <stop offset="0" stop-color="#3A2A86"/>
+      <stop offset="0.55" stop-color="#1D1548"/>
+      <stop offset="1" stop-color="#0B0820"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#F1DDAE" stop-opacity="0.42"/>
+      <stop offset="0.6" stop-color="#D8B46A" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#D8B46A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lobeL" x1="0.1" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#FBE3A6"/>
+      <stop offset="0.45" stop-color="#EDBE68"/>
+      <stop offset="1" stop-color="#B9772F"/>
+    </linearGradient>
+    <linearGradient id="lobeR" x1="0.9" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#F6D58C"/>
+      <stop offset="0.5" stop-color="#E2A94F"/>
+      <stop offset="1" stop-color="#A9692A"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7A4718"/>
+      <stop offset="1" stop-color="#A66A2C"/>
+    </linearGradient>
+    <linearGradient id="slip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFDF6"/>
+      <stop offset="1" stop-color="#EFE6CF"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0.35" y1="0" x2="1" y2="0.2">
+      <stop offset="0" stop-color="#7A4718" stop-opacity="0"/>
+      <stop offset="1" stop-color="#7A4718" stop-opacity="0.38"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-300%" width="160%" height="700%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="512" fill="url(#bg)"/>
+  <ellipse cx="512" cy="262" rx="330" ry="210" fill="url(#halo)"/>
+
+  <!-- Stars -->
+  <g fill="#F2EDFF">
+    <circle cx="118" cy="92" r="2.4" opacity="0.8"/>
+    <circle cx="214" cy="402" r="1.8" opacity="0.6"/>
+    <circle cx="300" cy="64" r="1.6" opacity="0.7"/>
+    <circle cx="742" cy="70" r="2" opacity="0.7"/>
+    <circle cx="884" cy="146" r="2.6" opacity="0.8"/>
+    <circle cx="930" cy="392" r="1.8" opacity="0.6"/>
+    <circle cx="806" cy="448" r="1.5" opacity="0.5"/>
+    <circle cx="64" cy="300" r="1.6" opacity="0.6"/>
+    <circle cx="420" cy="470" r="1.4" opacity="0.5"/>
+    <circle cx="618" cy="40" r="1.4" opacity="0.6"/>
+  </g>
+  <g fill="#F1DDAE">
+    <path d="M190 160 l5 14 l14 5 l-14 5 l-5 14 l-5 -14 l-14 -5 l14 -5 z" opacity="0.9"/>
+    <path d="M836 280 l4 11 l11 4 l-11 4 l-4 11 l-4 -11 l-11 -4 l11 -4 z" opacity="0.85"/>
+    <path d="M700 118 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 z" opacity="0.8"/>
+    <path d="M330 412 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 z" opacity="0.7"/>
+  </g>
+
+  <!-- Shadow under the cookie -->
+  <ellipse cx="512" cy="372" rx="230" ry="20" fill="#050312" opacity="0.55" filter="url(#soft)"/>
+
+  <!-- Body: one dome, folded at the bottom centre, both wing tips curling down -->
+  <path d="M292 322 C 296 222, 390 146, 512 146 C 634 146, 728 222, 732 322
+           C 694 302, 646 298, 604 314 C 572 326, 540 330, 512 300
+           C 484 330, 452 326, 420 314 C 378 298, 330 302, 292 322 Z" fill="url(#lobeL)"/>
+  <!-- The right wing turns away from the light -->
+  <path d="M292 322 C 296 222, 390 146, 512 146 C 634 146, 728 222, 732 322
+           C 694 302, 646 298, 604 314 C 572 326, 540 330, 512 300
+           C 484 330, 452 326, 420 314 C 378 298, 330 302, 292 322 Z" fill="url(#shade)"/>
+  <!-- Crease down the middle -->
+  <path d="M512 160 C 500 200, 500 250, 512 296" stroke="#9A5F24" stroke-width="5" fill="none"
+        stroke-linecap="round" opacity="0.45"/>
+  <!-- Rim light along the dome -->
+  <path d="M312 268 C 330 200, 410 158, 500 152" stroke="#FFF1C9" stroke-width="7" fill="none"
+        stroke-linecap="round" opacity="0.7"/>
+  <!-- Inner lips of the wings -->
+  <path d="M300 318 C 340 296, 392 294, 430 308" stroke="#FCE6AE" stroke-width="5" fill="none"
+        stroke-linecap="round" opacity="0.7"/>
+  <path d="M724 318 C 684 296, 632 294, 594 308" stroke="#F3D594" stroke-width="5" fill="none"
+        stroke-linecap="round" opacity="0.55"/>
+  <!-- The opening under the fold -->
+  <path d="M462 318 C 484 302, 498 292, 512 288 C 526 292, 540 302, 562 318
+           C 544 332, 526 334, 512 318 C 498 334, 480 332, 462 318 Z" fill="url(#fold)"/>
+
+  <!-- Texture -->
+  <g fill="#9A5F24" opacity="0.25">
+    <circle cx="396" cy="220" r="3"/>
+    <circle cx="430" cy="262" r="2.5"/>
+    <circle cx="452" cy="200" r="2.2"/>
+    <circle cx="370" cy="262" r="2"/>
+    <circle cx="610" cy="226" r="3"/>
+    <circle cx="646" cy="262" r="2.5"/>
+    <circle cx="582" cy="196" r="2.2"/>
+    <circle cx="590" cy="270" r="2"/>
+  </g>
+
+  <!-- The slip, coming out of the opening -->
+  <g transform="rotate(14 512 316)">
+    <rect x="506" y="304" width="290" height="44" rx="4" fill="url(#slip)"/>
+    <rect x="566" y="318" width="140" height="5" rx="2.5" fill="#B88C47" opacity="0.55"/>
+    <rect x="566" y="330" width="104" height="5" rx="2.5" fill="#B88C47" opacity="0.4"/>
+    <path d="M752 316 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z" fill="#E0614A"/>
+  </g>
+</svg>

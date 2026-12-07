@@ -1,0 +1,35 @@
+diff --git a/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/presentation/builders/ExpoNotificationBuilder.kt b/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/presentation/builders/ExpoNotificationBuilder.kt
+index 769b552..113e2bf 100644
+--- a/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/presentation/builders/ExpoNotificationBuilder.kt
++++ b/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/presentation/builders/ExpoNotificationBuilder.kt
+@@ -158,9 +158,30 @@ open class ExpoNotificationBuilder(
+     } else {
+       builder.setLargeIcon(largeIcon)
+     }
++    // Ortus Destiny: a drawable named in data.androidBigPicture is shown when the notification is
++    // expanded; the large icon stays the collapsed thumbnail.
++    bigPictureOf(notificationContent.body)?.let { picture ->
++      builder.setStyle(
++        NotificationCompat.BigPictureStyle()
++          .bigPicture(picture)
++          .bigLargeIcon(null as Bitmap?)
++      )
++    }
+     return builder.build()
+   }
+ 
++  private fun bigPictureOf(data: org.json.JSONObject?): Bitmap? {
++    val name = data?.optString("androidBigPicture").orEmpty()
++    if (name.isEmpty()) return null
++    return try {
++      val id = context.resources.getIdentifier(name, "drawable", context.packageName)
++      if (id == 0) null else BitmapFactory.decodeResource(context.resources, id)
++    } catch (e: Exception) {
++      Log.e("expo-notifications", "Could not load the big picture $name.", e)
++      null
++    }
++  }
++
+   private fun applySoundsAndVibrations(content: INotificationContent, builder: NotificationCompat.Builder) {
+     val shouldPlaySound = shouldPlaySound()
+     val shouldVibrate = shouldVibrate()

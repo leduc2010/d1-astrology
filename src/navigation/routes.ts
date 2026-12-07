@@ -37,6 +37,7 @@ export const Paths = {
   paywall: '/premium/paywall',
   myPlan: '/premium/plan',
   aiSupport: '/ai-support',
+  luckyCake: '/lucky-cake/[date]',
 } as const;
 
 /** Bottom-bar order. */
@@ -63,6 +64,11 @@ export function navigateToDayFor(date: CivilDate, purpose: string, people: reado
 export function navigateToGoodDays(purpose?: string, people?: readonly string[]): void {
   const params = { ...(purpose ? { purpose } : {}), ...(people && people.length > 0 ? { people: people.join(',') } : {}) };
   router.push(Object.keys(params).length > 0 ? { pathname: Paths.goodDays, params } : Paths.goodDays);
+}
+
+/** One morning's lucky cake, opened from its notification. RN-only. */
+export function navigateToLuckyCake(date: CivilDate): void {
+  router.push({ pathname: Paths.luckyCake, params: { date: isoDate(date) } });
 }
 
 export function navigateToChart(kind: ChartKind): void {

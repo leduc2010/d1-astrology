@@ -1,13 +1,20 @@
 import { todayEpochDay } from '@/core/model';
 import en from '@/i18n/locales/en.json';
 import { STRING_KEYS } from '@/i18n/generated/keys';
+import vi from '@/i18n/locales/vi.json';
+import { Paths } from '@/navigation/routes';
 import {
   LUCKY_CAKE_DAYS_AHEAD,
   LUCKY_CAKE_HOUR,
   LUCKY_CAKE_LINE_COUNT,
   LUCKY_CAKE_LINE_KEYS,
+  LUCKY_CAKE_TIP_KEYS,
+  luckyCakeDayOfUrl,
+  luckyCakeEpochDay,
   luckyCakeLineKey,
+  luckyCakeTipKey,
   luckyCakeTodayId,
+  luckyCakeUrl,
   planLuckyCakeMornings,
 } from '../luckyCakePlan';
 
@@ -94,5 +101,49 @@ describe('luckyCakeTodayId', () => {
   test("matches the id the plan gives that morning", () => {
     const early = new Date(2031, 0, 5, 7, 0);
     expect(planLuckyCakeMornings(early)[0].id).toBe(luckyCakeTodayId(early));
+  });
+});
+
+describe('lucky cake tips', () => {
+  test('one tip per line, each with English and Vietnamese text of its own', () => {
+    expect(LUCKY_CAKE_TIP_KEYS).toHaveLength(LUCKY_CAKE_LINE_COUNT);
+    const english = en as unknown as Record<string, string>;
+    const vietnamese = vi as unknown as Record<string, string>;
+    for (const key of LUCKY_CAKE_TIP_KEYS) {
+      expect(STRING_KEYS).toContain(key);
+      expect(english[key]).toBeTruthy();
+      expect(vietnamese[key]).toBeTruthy();
+      expect(vietnamese[key]).not.toBe(english[key]);
+    }
+    expect(new Set(LUCKY_CAKE_TIP_KEYS.map((key) => english[key])).size).toBe(LUCKY_CAKE_LINE_COUNT);
+  });
+
+  test("a day's tip goes with that day's line", () => {
+    for (const epochDay of [-3, 0, 7, 29, 30, 20_000]) {
+      expect(luckyCakeTipKey(epochDay).slice(-2)).toBe(luckyCakeLineKey(epochDay).slice(-2));
+    }
+  });
+});
+
+describe('lucky cake page link', () => {
+  test('is the expo-router page of that day and reads back', () => {
+    const day = { year: 2031, month: 5, day: 9 };
+    expect(luckyCakeUrl(day)).toBe('/lucky-cake/2031-05-09');
+    expect(luckyCakeUrl(day)).toBe(Paths.luckyCake.replace('[date]', '2031-05-09'));
+    expect(luckyCakeDayOfUrl('/lucky-cake/2031-05-09')).toEqual(day);
+  });
+
+  test('anything else is no lucky cake day', () => {
+    for (const url of [undefined, null, 42, '', '/day/2031-05-09', '/lucky-cake/2031-02-30', '/lucky-cake/x']) {
+      expect(luckyCakeDayOfUrl(url)).toBeNull();
+    }
+  });
+
+  test('each morning links to its own local day and line', () => {
+    for (const morning of planLuckyCakeMornings(new Date(2031, 0, 30, 9, 0))) {
+      expect(morning.id).toBe(`lucky-cake-${luckyCakeUrl(morning.day).slice('/lucky-cake/'.length)}`);
+      expect(luckyCakeEpochDay(morning.day)).toBe(todayEpochDay(morning.date));
+      expect(luckyCakeLineKey(luckyCakeEpochDay(morning.day))).toBe(morning.lineKey);
+    }
   });
 });

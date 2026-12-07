@@ -3,15 +3,26 @@ import { AndroidImportance, IosAuthorizationStatus } from 'expo-notifications';
 import { Platform } from 'react-native';
 
 import type { Helpers, StringKey } from '@/i18n';
+import { luckyCakeAttachmentUri } from './luckyCakePicture';
 import {
   LUCKY_CAKE_ID_PREFIX,
   luckyCakeTodayId,
+  luckyCakeUrl,
   planLuckyCakeMornings,
   type LuckyCakeMorning,
 } from './luckyCakePlan';
 
 /** Android channel of the morning lucky cake; the owner can tune or silence it in system settings. */
 export const LUCKY_CAKE_CHANNEL_ID = 'lucky-cake';
+/** The notification category carrying the "See the tip" button. */
+export const LUCKY_CAKE_CATEGORY_ID = 'lucky-cake';
+/** The button's action; a tap on it, like a tap on the notification, opens that day's page. */
+export const LUCKY_CAKE_ACTION_OPEN = 'lucky-cake-open';
+/**
+ * Android drawable shown when the notification is expanded: put in by `plugins/withLuckyCakePicture`,
+ * drawn by the expo-notifications patch from `data.androidBigPicture`.
+ */
+export const LUCKY_CAKE_ANDROID_PICTURE = 'lucky_cake_picture';
 
 /** Whether the app may post notifications: allowed, may still be asked, or refused for good. */
 export type LuckyCakePermission = 'granted' | 'askable' | 'blocked';
@@ -21,6 +32,8 @@ export interface LuckyCakeTexts {
   readonly title: string;
   readonly channelName: string;
   readonly channelDescription: string;
+  /** The notification's button. */
+  readonly openAction: string;
   readonly line: (key: StringKey) => string;
 }
 
@@ -29,6 +42,7 @@ export function luckyCakeTexts(t: Pick<Helpers, 'tf'>): LuckyCakeTexts {
     title: t.tf('lucky_cake_title'),
     channelName: t.tf('lucky_cake_channel_name'),
     channelDescription: t.tf('lucky_cake_channel_description'),
+    openAction: t.tf('lucky_cake_action_open'),
     line: (key: StringKey) => t.tf(key),
   });
 }
@@ -155,6 +169,7 @@ async function runSync({ enabled, texts, now }: LuckyCakeSync): Promise<number> 
     return 0;
   }
   await ensureChannel(texts);
+  await ensureCategory(texts);
   const mornings = planLuckyCakeMornings(now);
   await bookMornings(mornings, texts);
   // Today's morning is kept even once 08:00 has passed: without exact alarms Android may deliver it
@@ -163,11 +178,44 @@ async function runSync({ enabled, texts, now }: LuckyCakeSync): Promise<number> 
   return mornings.length;
 }
 
+/** The "See the tip" button, set again on each sync so it follows the app language. */
+async function ensureCategory(texts: Pick<LuckyCakeTexts, 'openAction'>): Promise<void> {
+  await Notifications.setNotificationCategoryAsync(LUCKY_CAKE_CATEGORY_ID, [
+    { identifier: LUCKY_CAKE_ACTION_OPEN, buttonTitle: texts.openAction, options: { opensAppToForeground: true } },
+  ]);
+}
+
+/**
+ * What one morning shows: the line, the picture (Android: the drawable named in the data; iOS: a
+ * file attachment) and the button; `data.url` is the page a tap opens.
+ */
+async function morningContent(
+  morning: LuckyCakeMorning,
+  texts: LuckyCakeTexts,
+): Promise<Notifications.NotificationContentInput> {
+  const content: Notifications.NotificationContentInput = {
+    title: texts.title,
+    body: texts.line(morning.lineKey),
+    categoryIdentifier: LUCKY_CAKE_CATEGORY_ID,
+    data: {
+      url: luckyCakeUrl(morning.day),
+      ...(Platform.OS === 'android' ? { androidBigPicture: LUCKY_CAKE_ANDROID_PICTURE } : {}),
+    },
+  };
+  if (Platform.OS !== 'ios') return content;
+  const picture = await luckyCakeAttachmentUri(morning.id);
+  if (picture === null) return content;
+  return {
+    ...content,
+    attachments: [{ identifier: 'lucky-cake', url: picture, type: null, typeHint: 'public.jpeg' }],
+  };
+}
+
 async function bookMornings(mornings: readonly LuckyCakeMorning[], texts: LuckyCakeTexts): Promise<void> {
   for (const morning of mornings) {
     await Notifications.scheduleNotificationAsync({
       identifier: morning.id,
-      content: { title: texts.title, body: texts.line(morning.lineKey) },
+      content: await morningContent(morning, texts),
       trigger: {
         type: Notifications.SchedulableTriggerInputTypes.DATE,
         date: morning.date,

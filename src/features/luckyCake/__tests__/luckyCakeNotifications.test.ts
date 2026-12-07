@@ -4,7 +4,11 @@ import { Platform } from 'react-native';
 
 import type { StringKey } from '@/i18n';
 import { LUCKY_CAKE_DAYS_AHEAD } from '../luckyCakePlan';
+import { luckyCakeAttachmentUri } from '../luckyCakePicture';
 import {
+  LUCKY_CAKE_ACTION_OPEN,
+  LUCKY_CAKE_ANDROID_PICTURE,
+  LUCKY_CAKE_CATEGORY_ID,
   LUCKY_CAKE_CHANNEL_ID,
   luckyCakeTexts,
   readLuckyCakePermission,
@@ -22,13 +26,19 @@ jest.mock('expo-notifications', () => ({
   getExactAlarmPermissionsAsync: jest.fn(),
   requestExactAlarmPermissionsAsync: jest.fn(() => Promise.resolve({ granted: true })),
   setNotificationChannelAsync: jest.fn(() => Promise.resolve(null)),
+  setNotificationCategoryAsync: jest.fn(() => Promise.resolve(null)),
   setNotificationHandler: jest.fn(),
   getAllScheduledNotificationsAsync: jest.fn(() => Promise.resolve([])),
   cancelScheduledNotificationAsync: jest.fn(() => Promise.resolve()),
   scheduleNotificationAsync: jest.fn((request: { identifier: string }) => Promise.resolve(request.identifier)),
 }));
 
+jest.mock('../luckyCakePicture', () => ({
+  luckyCakeAttachmentUri: jest.fn((id: string) => Promise.resolve(`file:///cache/lucky-cake/${id}.jpg`)),
+}));
+
 const mocked = jest.mocked(Notifications);
+const attachment = jest.mocked(luckyCakeAttachmentUri);
 
 const GRANTED = { granted: true, canAskAgain: true, status: 'granted' };
 const ASKABLE = { granted: false, canAskAgain: true, status: 'undetermined' };
@@ -66,6 +76,7 @@ describe('luckyCakeTexts', () => {
     expect(texts.title).toBe('[lucky_cake_title]');
     expect(texts.channelName).toBe('[lucky_cake_channel_name]');
     expect(texts.line('lucky_cake_line_07')).toBe('[lucky_cake_line_07]');
+    expect(texts.openAction).toBe('[lucky_cake_action_open]');
   });
 });
 
@@ -282,5 +293,81 @@ describe('syncLuckyCake', () => {
 
     expect(mocked.getAllScheduledNotificationsAsync).not.toHaveBeenCalled();
     expect(mocked.scheduleNotificationAsync).not.toHaveBeenCalled();
+  });
+});
+
+describe('rich content', () => {
+  const firstContent = () => mocked.scheduleNotificationAsync.mock.calls[0]![0].content;
+
+  test('sets the "See the tip" button in the app language before booking', async () => {
+    await syncLuckyCake({ enabled: true, texts, now: MORNING });
+
+    expect(mocked.setNotificationCategoryAsync).toHaveBeenCalledWith(LUCKY_CAKE_CATEGORY_ID, [
+      {
+        identifier: LUCKY_CAKE_ACTION_OPEN,
+        buttonTitle: '[lucky_cake_action_open]',
+        options: { opensAppToForeground: true },
+      },
+    ]);
+    expect(mocked.setNotificationCategoryAsync.mock.invocationCallOrder[0]).toBeLessThan(
+      mocked.scheduleNotificationAsync.mock.invocationCallOrder[0]!,
+    );
+  });
+
+  test('each morning carries the button, its own page link and, on Android, the big picture', async () => {
+    await syncLuckyCake({ enabled: true, texts, now: MORNING });
+
+    const requests = mocked.scheduleNotificationAsync.mock.calls.map(([request]) => request);
+    expect(requests[0]!.content).toEqual({
+      title: '[lucky_cake_title]',
+      body: expect.stringMatching(/^\[lucky_cake_line_\d\d\]$/),
+      categoryIdentifier: LUCKY_CAKE_CATEGORY_ID,
+      data: { url: '/lucky-cake/2031-05-09', androidBigPicture: LUCKY_CAKE_ANDROID_PICTURE },
+    });
+    expect(requests[1]!.content.data).toEqual(expect.objectContaining({ url: '/lucky-cake/2031-05-10' }));
+    for (const request of requests) {
+      expect(request.content.data!.url).toBe(`/lucky-cake/${request.identifier!.slice('lucky-cake-'.length)}`);
+    }
+    expect(attachment).not.toHaveBeenCalled();
+  });
+
+  test('on iOS the picture is a file attachment, one copy per morning', async () => {
+    setOs('ios');
+
+    await syncLuckyCake({ enabled: true, texts, now: MORNING });
+
+    expect(firstContent()).toEqual(
+      expect.objectContaining({
+        categoryIdentifier: LUCKY_CAKE_CATEGORY_ID,
+        data: { url: '/lucky-cake/2031-05-09' },
+        attachments: [
+          {
+            identifier: 'lucky-cake',
+            url: 'file:///cache/lucky-cake/lucky-cake-2031-05-09.jpg',
+            type: null,
+            typeHint: 'public.jpeg',
+          },
+        ],
+      }),
+    );
+    expect(attachment).toHaveBeenCalledTimes(LUCKY_CAKE_DAYS_AHEAD);
+    expect(new Set(attachment.mock.calls.map(([id]) => id)).size).toBe(LUCKY_CAKE_DAYS_AHEAD);
+  });
+
+  test('on iOS a picture that cannot be copied still books the morning, without it', async () => {
+    setOs('ios');
+    attachment.mockResolvedValueOnce(null);
+
+    await expect(syncLuckyCake({ enabled: true, texts, now: MORNING })).resolves.toBe(LUCKY_CAKE_DAYS_AHEAD);
+
+    expect(firstContent().attachments).toBeUndefined();
+    expect(firstContent().body).toEqual(expect.stringMatching(/^\[lucky_cake_line_\d\d\]$/));
+  });
+
+  test('turning it off sets no button and copies no picture', async () => {
+    setOs('ios');
+    await syncLuckyCake({ enabled: false, texts, now: MORNING });
+    expect(mocked.setNotificationCategoryAsync).not.toHaveBeenCalled();
+    expect(attachment).not.toHaveBeenCalled();
   });
 });

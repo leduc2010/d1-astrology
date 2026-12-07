@@ -12,15 +12,17 @@
     "@react-native-masked-view/masked-view": "0.3.2",
     "eslint-config-expo": "~58.0.4",
     "expo": "~58.0.22",
+    "expo-asset": "~58.0.21",
     "expo-audio": "~58.0.11",
     "expo-constants": "~58.0.14",
+    "expo-file-system": "~58.0.16",
     "expo-font": "~58.0.11",
     "expo-haptics": "~58.0.7",
     "expo-linking": "~58.0.15",
     "expo-localization": "~58.0.5",
     "expo-navigation-bar": "~58.0.4",
     "expo-network": "~58.0.6",
-    "expo-notifications": "~58.1.7",
+    "expo-notifications": "58.1.7",
     "expo-router": "~58.0.29",
     "expo-sharing": "~58.0.24",
     "expo-splash-screen": "~58.0.12",
@@ -64,7 +66,8 @@
     "check": "tsc --noEmit && expo lint && jest",
     "i18n:convert": "node scripts/convert-strings.mjs",
     "fonts:han": "sh scripts/subset-han-font.sh",
-    "i18n:merge": "node scripts/merge-rn-strings.mjs"
+    "i18n:merge": "node scripts/merge-rn-strings.mjs",
+    "art:lucky-cake": "node scripts/render-lucky-cake.mjs"
   },
   "private": true,
   "jest": {
@@ -87,6 +90,15 @@
     "staticFeatureFlags": {
       "ANDROID_SYNCHRONOUSLY_UPDATE_UI_PROPS": true,
       "IOS_SYNCHRONOUSLY_UPDATE_UI_PROPS": true
+    }
+  },
+  "expo": {
+    "autolinking": {
+      "android": {
+        "buildFromSource": [
+          "expo-notifications"
+        ]
+      }
     }
   }
 }

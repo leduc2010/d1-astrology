@@ -1,4 +1,5 @@
 import { todayEpochDay } from '@/core/model';
+import { type CivilDate, isoDate, parseIsoDate } from '@/engine';
 import type { StringKey } from '@/i18n';
 
 /** Local hour of the morning lucky cake (device time). */
@@ -21,10 +22,40 @@ export const LUCKY_CAKE_LINE_KEYS: readonly StringKey[] = Object.freeze(
   Array.from({ length: LUCKY_CAKE_LINE_COUNT }, (_, i) => `lucky_cake_line_${pad2(i + 1)}` as StringKey),
 );
 
+/** The small step that goes with each line, `lucky_cake_tip_01` … `lucky_cake_tip_30`, shown on its page. */
+export const LUCKY_CAKE_TIP_KEYS: readonly StringKey[] = Object.freeze(
+  Array.from({ length: LUCKY_CAKE_LINE_COUNT }, (_, i) => `lucky_cake_tip_${pad2(i + 1)}` as StringKey),
+);
+
+const lineIndex = (epochDay: number): number =>
+  ((epochDay % LUCKY_CAKE_LINE_COUNT) + LUCKY_CAKE_LINE_COUNT) % LUCKY_CAKE_LINE_COUNT;
+
 /** The line of a given local day: one after another, so two days in a row never repeat. */
 export function luckyCakeLineKey(epochDay: number): StringKey {
-  const index = ((epochDay % LUCKY_CAKE_LINE_COUNT) + LUCKY_CAKE_LINE_COUNT) % LUCKY_CAKE_LINE_COUNT;
-  return LUCKY_CAKE_LINE_KEYS[index];
+  return LUCKY_CAKE_LINE_KEYS[lineIndex(epochDay)];
+}
+
+/** The small step for the same day as [luckyCakeLineKey]. */
+export function luckyCakeTipKey(epochDay: number): StringKey {
+  return LUCKY_CAKE_TIP_KEYS[lineIndex(epochDay)];
+}
+
+/** Days since 1970-01-01 of a calendar date, the same count the mornings are planned with. */
+export function luckyCakeEpochDay(date: CivilDate): number {
+  return todayEpochDay(new Date(date.year, date.month - 1, date.day));
+}
+
+/** The page a morning opens (expo-router path): `/lucky-cake/2031-05-09`. */
+export const LUCKY_CAKE_PATH_PREFIX = '/lucky-cake/';
+
+export function luckyCakeUrl(date: CivilDate): string {
+  return `${LUCKY_CAKE_PATH_PREFIX}${isoDate(date)}`;
+}
+
+/** The day of a lucky cake page path, or null for anything else. */
+export function luckyCakeDayOfUrl(url: unknown): CivilDate | null {
+  if (typeof url !== 'string' || !url.startsWith(LUCKY_CAKE_PATH_PREFIX)) return null;
+  return parseIsoDate(url.slice(LUCKY_CAKE_PATH_PREFIX.length));
 }
 
 export interface LuckyCakeMorning {
@@ -32,6 +63,8 @@ export interface LuckyCakeMorning {
   readonly id: string;
   /** 08:00 device time that day. */
   readonly date: Date;
+  /** The local calendar day, for the page the notification opens. */
+  readonly day: CivilDate;
   readonly lineKey: StringKey;
 }
 
@@ -60,6 +93,7 @@ export function planLuckyCakeMornings(now: Date, count: number = LUCKY_CAKE_DAYS
       return Object.freeze({
         id: `${LUCKY_CAKE_ID_PREFIX}${localDate(date)}`,
         date,
+        day: Object.freeze({ year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate() }),
         lineKey: luckyCakeLineKey(todayEpochDay(date)),
       });
     }),
